@@ -1,12 +1,15 @@
-"""Indoor Plant Disease Detection System (UI Prototype)
+"""Indoor Plant Disease Detection System desktop application.
 
-Tkinter-only, frame-based navigation with placeholder model inference.
-No real AI logic is included yet.
+Tkinter-only, frame-based navigation with local TensorFlow/Keras inference,
+camera capture support, staged AI analysis loading, and a premium result view.
 """
 
+import re
+import threading
+import time
 import tkinter as tk
 from pathlib import Path
-from tkinter import filedialog, messagebox
+from tkinter import filedialog, messagebox, ttk
 
 import numpy as np
 import tensorflow as tf
@@ -38,6 +41,17 @@ MODEL_PATH = BASE_DIR / "outputs" / "model_baseline.h5"
 DATASET_TRAIN_DIR = BASE_DIR / "dataset" / "train"
 CAPTURE_DIR = BASE_DIR / "outputs" / "captured"
 IMG_SIZE = (224, 224)
+TOP_PREDICTION_COUNT = 3
+
+ANALYSIS_STEPS = [
+    ("Preparing image...", 18),
+    ("Extracting leaf features...", 38),
+    ("Detecting disease patterns...", 58),
+    ("Comparing with trained model...", 78),
+    ("Generating diagnosis...", 95),
+]
+ANALYSIS_MIN_DURATION_MS = 2800
+ANALYSIS_TICK_MS = 90
 
 # Confidence threshold used to decide if a prediction is reliable.
 # If the top predicted score is below this, we show a fallback state.
@@ -122,6 +136,7 @@ THEME = {
     "border": "#D7DFE9",
     "border_strong": "#C2CCDA",
     "accent": "#0EA5E9",
+    "primary_soft": "#DBEAFE",
     # Chips / badges
     "chip_bg": "#E0F2FE",
     "chip_fg": "#075985",
@@ -131,6 +146,8 @@ THEME = {
     "status_ok_bg": "#DCFCE7",
     "status_warn": "#B45309",
     "status_warn_bg": "#FFEDD5",
+    "status_danger": "#B91C1C",
+    "status_danger_bg": "#FEE2E2",
     "error_bg": "#FEE2E2",
     "error_fg": "#B91C1C",
     # Soft warning palette for fallback UI
@@ -138,6 +155,12 @@ THEME = {
     "warn_border": "#FDBA74",
     "warn_fg": "#9A3412",
     "warn_badge_bg": "#FFEDD5",
+    # Data visualization colors
+    "metric_track": "#E2E8F0",
+    "metric_fill": "#2563EB",
+    "healthy_fill": "#16A34A",
+    "attention_fill": "#F59E0B",
+    "critical_fill": "#DC2626",
     # Footer styling
     "footer_bg": "#F1F5F9",
     "footer_text": "#0F172A",
@@ -155,6 +178,7 @@ FONTS = {
     "kicker": ("Segoe UI Semibold", 10),
     "page_title": ("Segoe UI Semibold", 24),
     "section_title": ("Segoe UI Semibold", 13),
+    "section_title_large": ("Segoe UI Semibold", 15),
     "subtitle": ("Segoe UI", 12),
     "body": ("Segoe UI", 12),
     "body_small": ("Segoe UI", 11),
@@ -177,6 +201,178 @@ LAYOUT = {
     "appbar_pad_x": 20,
     "appbar_pad_y": 12,
 }
+
+DISEASE_INFO_RULES = [
+    (
+        ("healthy",),
+        {
+            "description": "The leaf does not show strong visual patterns associated with the trained disease classes.",
+            "symptoms": "Color is relatively uniform, tissue appears stable, and no major lesions or abnormal spots are visible.",
+            "treatment": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+            "next_steps": [
+                "Maintain the current care routine.",
+                "Monitor the plant over the next few days.",
+                "Retest only if new symptoms appear.",
+            ],
+        },
+    ),
+    (
+        ("powdery_mildew", "powdery mildew"),
+        {
+            "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+            "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+            "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+            "next_steps": [
+                "Trim visibly infected leaves.",
+                "Increase spacing and airflow around the plant.",
+                "Avoid wetting the leaf surface repeatedly.",
+            ],
+        },
+    ),
+    (
+        ("rust",),
+        {
+            "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+            "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+            "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+            "next_steps": [
+                "Inspect both sides of the leaf.",
+                "Dispose of infected foliage safely.",
+                "Reduce moisture sitting on leaves.",
+            ],
+        },
+    ),
+    (
+        ("apple_scab", "scab"),
+        {
+            "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+            "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+            "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+            "next_steps": [
+                "Separate heavily affected leaves.",
+                "Keep the plant area clean and dry.",
+                "Track whether new leaves remain symptom-free.",
+            ],
+        },
+    ),
+    (
+        ("black_rot", "rot"),
+        {
+            "description": "Rot-style diseases often damage leaf tissue quickly and may be associated with dark lesions or decaying areas.",
+            "symptoms": "Darkened patches, tissue breakdown, circular lesions, and visible expansion of infected areas.",
+            "treatment": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+            "next_steps": [
+                "Trim infected tissue if practical.",
+                "Check watering frequency and drainage.",
+                "Monitor nearby leaves for rapid spread.",
+            ],
+        },
+    ),
+    (
+        ("bacterial_spot", "bacterial spot"),
+        {
+            "description": "Bacterial spot produces water-soaked or dark lesions that can enlarge and merge into larger damaged regions.",
+            "symptoms": "Small dark spots, yellow halos, wet-looking lesions, and leaf surface damage.",
+            "treatment": "Remove infected leaves, avoid splashing water, and improve sanitation around the plant.",
+            "next_steps": [
+                "Limit direct water splash on foliage.",
+                "Isolate the plant if multiple leaves are affected.",
+                "Disinfect tools after pruning.",
+            ],
+        },
+    ),
+    (
+        ("blight",),
+        {
+            "description": "Blight refers to aggressive tissue damage that can spread rapidly and significantly reduce plant health.",
+            "symptoms": "Large brown lesions, yellowing, drying patches, and fast decline of affected leaf areas.",
+            "treatment": "Remove infected leaves promptly, improve environmental conditions, and watch for rapid progression.",
+            "next_steps": [
+                "Inspect surrounding leaves immediately.",
+                "Reduce overcrowding and trapped humidity.",
+                "Retake a clear image if symptoms worsen.",
+            ],
+        },
+    ),
+    (
+        ("leaf_mold", "leaf mold"),
+        {
+            "description": "Leaf mold appears in humid environments and often affects the underside of leaves before major visible decline.",
+            "symptoms": "Yellow patches, fuzzy or mold-like growth, and uneven discoloration on leaf surfaces.",
+            "treatment": "Lower humidity around the plant, improve airflow, and remove the most affected leaves.",
+            "next_steps": [
+                "Increase ventilation in the growing area.",
+                "Avoid overcrowding between plants.",
+                "Check the underside of other leaves.",
+            ],
+        },
+    ),
+    (
+        ("septoria",),
+        {
+            "description": "Septoria leaf spot causes many small lesions that can spread across the foliage and weaken the plant.",
+            "symptoms": "Numerous small circular spots, gray-brown centers, and yellowing around damaged areas.",
+            "treatment": "Remove heavily infected leaves and keep foliage dry to reduce further spread.",
+            "next_steps": [
+                "Prune the most damaged leaves first.",
+                "Improve light and airflow around the plant.",
+                "Check if lesions are multiplying quickly.",
+            ],
+        },
+    ),
+    (
+        ("spider_mites", "mite"),
+        {
+            "description": "Spider mite damage can mimic disease by causing stippling, discoloration, and surface weakening.",
+            "symptoms": "Fine speckling, pale patches, webbing in severe cases, and leaf dullness.",
+            "treatment": "Inspect the underside of leaves, isolate the plant, and improve routine monitoring for pests.",
+            "next_steps": [
+                "Inspect leaf undersides closely.",
+                "Clean surrounding surfaces.",
+                "Repeat diagnosis after follow-up treatment.",
+            ],
+        },
+    ),
+    (
+        ("target_spot",),
+        {
+            "description": "Target spot typically forms concentric lesions and makes leaves appear patchy and stressed.",
+            "symptoms": "Circular lesions with ring-like patterns, browning, and localized tissue collapse.",
+            "treatment": "Remove affected leaves, keep foliage dry, and monitor whether the spot pattern continues to expand.",
+            "next_steps": [
+                "Photograph the leaf again after 2 to 3 days.",
+                "Watch for ring-like spot expansion.",
+                "Avoid prolonged leaf wetness.",
+            ],
+        },
+    ),
+    (
+        ("mosaic_virus", "yellow_leaf_curl_virus", "virus"),
+        {
+            "description": "Virus-related classes often show color distortion, curling, or mosaic patterns rather than isolated fungal lesions.",
+            "symptoms": "Leaf curling, mosaic color variation, distortion, yellowing, and irregular growth.",
+            "treatment": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+            "next_steps": [
+                "Separate the plant from healthy specimens.",
+                "Inspect new leaves for distortion.",
+                "Sanitize hands and tools after handling.",
+            ],
+        },
+    ),
+    (
+        ("greening", "haunglongbing"),
+        {
+            "description": "Greening-type symptoms are associated with discoloration and long-term plant decline.",
+            "symptoms": "Uneven yellowing, blotchy patterns, and gradual reduction in leaf vitality.",
+            "treatment": "Monitor closely, isolate if needed, and document changes in new growth over time.",
+            "next_steps": [
+                "Track symptom progression on new leaves.",
+                "Avoid moving the plant near healthy plants.",
+                "Retest with another clear leaf image.",
+            ],
+        },
+    ),
+]
 
 # -----------------------------
 # Prediction placeholder
@@ -209,7 +405,37 @@ def build_fallback_result(
         "message": safe_message,
         "tips": safe_tips,
         "image_source": image_path or "No image selected",
+        "top_predictions": [],
     }
+
+
+def humanize_label(text: str) -> str:
+    """Convert folder-style labels into reader-friendly text."""
+    cleaned = text.replace("___", " - ").replace("_", " ")
+    cleaned = cleaned.replace(",", " ").replace("(", " ").replace(")", " ")
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
+    return cleaned.title()
+
+
+def format_class_name(raw_name: str) -> str:
+    """Format a class label for polished report display."""
+    if "___" not in raw_name:
+        return humanize_label(raw_name)
+
+    plant, condition = raw_name.split("___", 1)
+    plant_text = humanize_label(plant)
+    condition_text = humanize_label(condition)
+
+    if "healthy" in condition.lower():
+        return f"{plant_text} Healthy"
+    return f"{plant_text} - {condition_text}"
+
+
+def get_condition_fragment(disease_name: str) -> str:
+    """Return the condition portion of a class label for rule matching."""
+    if "___" in disease_name:
+        return disease_name.split("___", 1)[1].lower()
+    return disease_name.lower()
 
 
 def get_confidence_level(confidence: float) -> str:
@@ -241,6 +467,121 @@ def format_confidence(confidence: float) -> str:
         percent = 100.0
 
     return f"{percent:.{CONFIDENCE_DECIMALS}f}% ({level})"
+
+
+def format_percent(confidence: float) -> str:
+    """Return a compact percentage string for charts and mini-bars."""
+    percent = confidence * 100.0
+    if confidence < 1.0:
+        rounded = round(percent, CONFIDENCE_DECIMALS)
+        if rounded >= 100.0:
+            percent = CONFIDENCE_DISPLAY_CAP
+        else:
+            percent = rounded
+    else:
+        percent = 100.0
+    return f"{percent:.{CONFIDENCE_DECIMALS}f}%"
+
+
+def get_confidence_color(confidence: float) -> str:
+    """Return a color for confidence bars."""
+    if confidence >= CONFIDENCE_BANDS["high"]:
+        return THEME["healthy_fill"]
+    if confidence >= CONFIDENCE_BANDS["moderate"]:
+        return THEME["attention_fill"]
+    return THEME["critical_fill"]
+
+
+def get_disease_profile(disease_name: str) -> dict:
+    """Return educational disease information for the result screen."""
+    fragment = get_condition_fragment(disease_name)
+    normalized = fragment.replace(" ", "_")
+
+    for keywords, profile in DISEASE_INFO_RULES:
+        if any(keyword in normalized for keyword in keywords):
+            return profile
+
+    return {
+        "description": "The model detected a trained disease class, but a detailed knowledge entry has not been added for this exact label yet.",
+        "symptoms": "Look for unusual spots, discoloration, texture changes, curling, or damaged tissue on the leaf surface.",
+        "treatment": "Keep the plant under observation, isolate it if symptoms spread, and consider follow-up review with clearer images.",
+        "next_steps": [
+            "Retake a clear close-up image if needed.",
+            "Watch for symptom changes on nearby leaves.",
+            "Use routine plant care and monitoring.",
+        ],
+    }
+
+
+def build_top_predictions(probabilities: np.ndarray, class_names: list[str]) -> list[dict]:
+    """Return the top-N predictions from a probability vector."""
+    if probabilities.size == 0 or not class_names:
+        return []
+
+    max_items = min(TOP_PREDICTION_COUNT, probabilities.size, len(class_names))
+    top_indices = np.argsort(probabilities)[::-1][:max_items]
+    top_predictions = []
+
+    for rank, index in enumerate(top_indices, start=1):
+        confidence = float(probabilities[index])
+        raw_name = class_names[index]
+        top_predictions.append(
+            {
+                "rank": rank,
+                "class_name": raw_name,
+                "display_name": format_class_name(raw_name),
+                "confidence": confidence,
+                "confidence_display": format_percent(confidence),
+                "level": get_confidence_level(confidence),
+            }
+        )
+
+    return top_predictions
+
+
+def estimate_health_score(disease_name: str, confidence: float) -> tuple[int, str, str]:
+    """Convert a diagnosis into a simple visual plant health score."""
+    fragment = get_condition_fragment(disease_name)
+
+    if "healthy" in fragment:
+        score = min(99, 90 + int(confidence * 8))
+    else:
+        severity_base = 58
+        if any(token in fragment for token in ("virus", "curl", "mosaic", "greening")):
+            severity_base = 32
+        elif any(token in fragment for token in ("late_blight", "early_blight", "black_rot", "rot")):
+            severity_base = 38
+        elif any(token in fragment for token in ("rust", "mold", "leaf_blight", "leaf_scorch")):
+            severity_base = 46
+        elif any(token in fragment for token in ("spot", "mites", "mildew", "scab")):
+            severity_base = 56
+
+        score = max(18, min(78, severity_base - int(confidence * 10)))
+
+    if score >= 85:
+        return score, "Strong", THEME["healthy_fill"]
+    if score >= 60:
+        return score, "Stable", THEME["attention_fill"]
+    if score >= 40:
+        return score, "At Risk", "#F97316"
+    return score, "Critical", THEME["critical_fill"]
+
+
+def build_interpretation(disease_name: str, confidence: float) -> str:
+    """Create a concise explanation for the diagnosis report."""
+    display_name = format_class_name(disease_name)
+    level = get_confidence_level(confidence).lower()
+
+    if "healthy" in get_condition_fragment(disease_name):
+        return (
+            f"The AI model found the strongest match with {display_name}. "
+            f"This appears to be a {level}-risk result, which suggests the leaf does not show major visible disease patterns."
+        )
+
+    return (
+        f"The AI model matched the image most strongly with {display_name}. "
+        f"This is a {level}-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes."
+    )
 
 
 def load_model():
@@ -290,8 +631,10 @@ def predict_disease(image_path: str) -> dict:
 
         # Run prediction
         preds = model.predict(image_array, verbose=0)
-        pred_index = int(np.argmax(preds[0]))
-        confidence = float(np.max(preds[0]))
+        probabilities = np.asarray(preds[0], dtype=np.float32)
+        top_predictions = build_top_predictions(probabilities, CLASS_NAMES)
+        pred_index = int(np.argmax(probabilities))
+        confidence = float(np.max(probabilities))
 
         # IMPORTANT:
         # A classifier will always output a class, even for unrelated images.
@@ -330,18 +673,30 @@ def predict_disease(image_path: str) -> dict:
                 ),
             )
 
-        health_status = "Healthy" if "healthy" in disease_name.lower() else "Diseased"
+        health_status = "Healthy" if "healthy" in disease_name.lower() else "Needs Attention"
         advice = get_advice_for_class(disease_name)
+        disease_profile = get_disease_profile(disease_name)
+        health_score, health_score_label, health_score_color = estimate_health_score(
+            disease_name, confidence
+        )
 
         return {
             "is_error": False,
             "disease_name": disease_name,
+            "display_name": format_class_name(disease_name),
             # Keep the raw numeric confidence for logic and debugging
             "confidence_value": confidence,
             # Use a professional, user-friendly display string in the UI
             "confidence_display": format_confidence(confidence),
             "health_status": health_status,
+            "health_score": health_score,
+            "health_score_label": health_score_label,
+            "health_score_color": health_score_color,
             "advice": advice,
+            "interpretation": build_interpretation(disease_name, confidence),
+            "top_predictions": top_predictions,
+            "disease_info": disease_profile,
+            "next_steps": list(disease_profile.get("next_steps", []))[:3],
             "image_source": image_path,
         }
     except Exception as exc:
@@ -351,14 +706,8 @@ def predict_disease(image_path: str) -> dict:
 
 def get_advice_for_class(disease_name: str) -> str:
     """Generate simple advice text based on the predicted class."""
-    name = disease_name.lower()
-    if "healthy" in name:
-        return "Plant looks healthy. Keep regular care and monitoring."
-    if "powdery" in name:
-        return "Isolate the plant, remove infected leaves, and improve air flow."
-    if "rust" in name:
-        return "Remove infected leaves and avoid overhead watering."
-    return "Monitor the plant and consider basic treatment or expert advice."
+    profile = get_disease_profile(disease_name)
+    return str(profile.get("treatment", "Monitor the plant and consider basic treatment or expert advice."))
 
 
 # -----------------------------
@@ -421,6 +770,25 @@ def build_chip(parent, text: str, bg: str | None = None, fg: str | None = None) 
         padx=10,
         pady=4,
     )
+
+
+def build_bullet_list(parent, items: list[str], *, wraplength: int, bg: str, fg: str) -> list[tk.Label]:
+    """Create a reusable bullet list for cards and tips."""
+    labels = []
+    for item in items:
+        label = tk.Label(
+            parent,
+            text=f"- {item}",
+            font=FONTS["body"],
+            bg=bg,
+            fg=fg,
+            wraplength=wraplength,
+            justify="left",
+            anchor="w",
+        )
+        label.pack(fill="x", anchor="w", pady=(0, 4))
+        labels.append(label)
+    return labels
 
 
 class PrimaryButton(tk.Button):
@@ -502,6 +870,125 @@ class Card(tk.Frame):
             pady=pad_value,
             bd=0,
         )
+
+
+class MeterBar(tk.Frame):
+    """Canvas-based progress bar used for metrics and confidence visuals."""
+
+    def __init__(
+        self,
+        parent,
+        title: str,
+        *,
+        value: float = 0.0,
+        value_text: str = "",
+        fill: str | None = None,
+        bg: str | None = None,
+        height: int = 12,
+    ):
+        super().__init__(parent, bg=bg or parent.cget("bg"))
+        self.fill = fill or THEME["metric_fill"]
+        self.track = THEME["metric_track"]
+        self.value = max(0.0, min(100.0, value))
+        self.height = height
+
+        header = tk.Frame(self, bg=self.cget("bg"))
+        header.pack(fill="x")
+        self.title_label = tk.Label(
+            header,
+            text=title,
+            font=FONTS["body_small"],
+            bg=self.cget("bg"),
+            fg=THEME["muted"],
+            anchor="w",
+        )
+        self.title_label.pack(side="left")
+        self.value_label = tk.Label(
+            header,
+            text=value_text,
+            font=FONTS["body_small"],
+            bg=self.cget("bg"),
+            fg=THEME["text"],
+            anchor="e",
+        )
+        self.value_label.pack(side="right")
+
+        self.canvas = tk.Canvas(
+            self,
+            height=self.height,
+            bg=self.cget("bg"),
+            highlightthickness=0,
+            bd=0,
+            relief="flat",
+        )
+        self.canvas.pack(fill="x", pady=(6, 0))
+        self.canvas.bind("<Configure>", self._redraw)
+
+    def set_value(self, value: float, *, value_text: str = "", fill: str | None = None):
+        self.value = max(0.0, min(100.0, value))
+        if value_text:
+            self.value_label.config(text=value_text)
+        if fill:
+            self.fill = fill
+        self._redraw()
+
+    def _redraw(self, _event=None):
+        width = max(10, self.canvas.winfo_width())
+        self.canvas.delete("all")
+        self.canvas.create_rectangle(0, 0, width, self.height, fill=self.track, outline=self.track)
+        fill_width = max(0, int(width * (self.value / 100.0)))
+        self.canvas.create_rectangle(0, 0, fill_width, self.height, fill=self.fill, outline=self.fill)
+
+
+class PredictionRow(tk.Frame):
+    """Single row for the top prediction ranking list."""
+
+    def __init__(self, parent):
+        super().__init__(parent, bg=parent.cget("bg"))
+        self.rank_label = tk.Label(
+            self,
+            text="1",
+            font=FONTS["chip"],
+            bg=THEME["primary_soft"],
+            fg=THEME["primary"],
+            padx=8,
+            pady=4,
+            width=3,
+        )
+        self.rank_label.grid(row=0, column=0, rowspan=2, sticky="n")
+
+        self.name_label = tk.Label(
+            self,
+            text="-",
+            font=FONTS["body"],
+            bg=self.cget("bg"),
+            fg=THEME["text"],
+            justify="left",
+            anchor="w",
+            wraplength=230,
+        )
+        self.name_label.grid(row=0, column=1, sticky="ew", padx=(10, 10))
+
+        self.score_label = tk.Label(
+            self,
+            text="-",
+            font=FONTS["body_small"],
+            bg=self.cget("bg"),
+            fg=THEME["muted"],
+            anchor="e",
+        )
+        self.score_label.grid(row=0, column=2, sticky="e")
+
+        self.bar = MeterBar(self, "", bg=self.cget("bg"), value=0.0, value_text="", height=10)
+        self.bar.title_label.master.pack_forget()
+        self.bar.grid(row=1, column=1, columnspan=2, sticky="ew", padx=(10, 0), pady=(5, 0))
+        self.columnconfigure(1, weight=1)
+
+    def update_row(self, rank: int, name: str, confidence: float):
+        self.rank_label.config(text=str(rank))
+        self.name_label.config(text=name)
+        self.score_label.config(text=format_percent(confidence))
+        self.bar.set_value(confidence * 100.0, fill=get_confidence_color(confidence))
 
 
 def get_capture_path() -> Path:
@@ -618,6 +1105,12 @@ class BaseScreen(tk.Frame):
         )
         self.content.columnconfigure(0, weight=1)
 
+    def on_show(self):
+        """Optional lifecycle hook called when a screen is shown."""
+
+    def on_hide(self):
+        """Optional lifecycle hook called before a screen is hidden."""
+
 
 # -----------------------------
 # Main application
@@ -641,10 +1134,12 @@ class App(tk.Tk):
         self.geometry(f"{start_w}x{start_h}+{x}+{y}")
         self.minsize(980, 680)
         self.configure(bg=THEME["bg"])
+        self._setup_progress_styles()
 
         # Shared app state
         self.selected_image_path = ""
         self.prediction_result = {}
+        self.current_frame_name = ""
 
         # Shared layout: header (top), body (middle), footer (bottom).
         # Use grid to guarantee header/footer remain visible.
@@ -769,7 +1264,7 @@ class App(tk.Tk):
         # Store frames in a dictionary for easy navigation
         self.frames = {}
         print("[UI] Initializing screens...")
-        for FrameClass in (WelcomeScreen, HomeScreen, PreviewScreen, ResultScreen):
+        for FrameClass in (WelcomeScreen, HomeScreen, PreviewScreen, AnalysisScreen, ResultScreen):
             try:
                 frame = FrameClass(parent=container, controller=self)
             except Exception as exc:
@@ -783,8 +1278,12 @@ class App(tk.Tk):
     def show_frame(self, name: str):
         """Raise the selected frame to the top and let it refresh itself."""
         print(f"[UI] Showing screen: {name}")
+        previous = self.frames.get(self.current_frame_name)
+        if previous is not None and hasattr(previous, "on_hide"):
+            previous.on_hide()
         frame = self.frames[name]
         frame.tkraise()
+        self.current_frame_name = name
         if hasattr(frame, "on_show"):
             frame.on_show()
 
@@ -797,6 +1296,23 @@ class App(tk.Tk):
     def run_prediction(self):
         """Run prediction and store the result."""
         self.prediction_result = predict_disease(self.selected_image_path)
+
+    def _setup_progress_styles(self):
+        """Configure ttk styles used by analysis progress indicators."""
+        style = ttk.Style(self)
+        try:
+            style.theme_use("clam")
+        except tk.TclError:
+            pass
+        style.configure(
+            "Analysis.Horizontal.TProgressbar",
+            troughcolor=THEME["secondary"],
+            background=THEME["primary"],
+            bordercolor=THEME["secondary"],
+            lightcolor=THEME["primary"],
+            darkcolor=THEME["primary"],
+            thickness=14,
+        )
 
 
 # -----------------------------
@@ -841,7 +1357,7 @@ class WelcomeScreen(BaseScreen):
             hero,
             text=(
                 "A premium desktop experience for fast, accurate, and private "
-                "plant disease detection. Built for students, designed to impress."
+                "plant disease detection. Built for students, designed to impress in demos."
             ),
             font=FONTS["hero_subtitle"],
             bg=THEME["hero_bg"],
@@ -854,7 +1370,8 @@ class WelcomeScreen(BaseScreen):
         chip_row = tk.Frame(hero, bg=THEME["hero_bg"])
         chip_row.pack(anchor="w", pady=(0, 18))
         build_chip(chip_row, "On-device AI").pack(side="left", padx=(0, 8))
-        build_chip(chip_row, "Fast results").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Top-3 ranking").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Camera + upload").pack(side="left", padx=(0, 8))
         build_chip(chip_row, "Private by design").pack(side="left")
 
         PrimaryButton(
@@ -891,10 +1408,10 @@ class WelcomeScreen(BaseScreen):
         ).pack(anchor="w", pady=(0, 8))
 
         benefits_list = [
-            "Premium diagnosis reports with modern UI.",
-            "Professional confidence scoring and guidance.",
+            "Premium diagnosis reports with staged AI loading.",
+            "Professional confidence scoring with visual bars.",
             "Support for invalid/non-leaf images.",
-            "Clear next steps to help the plant recover.",
+            "Educational disease information for viva demos.",
         ]
         for item in benefits_list:
             tk.Label(
@@ -923,7 +1440,7 @@ class WelcomeScreen(BaseScreen):
         for step in [
             "Upload a clear photo of one leaf.",
             "Preview and confirm the image.",
-            "Review the diagnosis and advice.",
+            "Watch the AI analysis sequence and review the report.",
         ]:
             tk.Label(
                 steps,
@@ -945,7 +1462,7 @@ class HomeScreen(BaseScreen):
         header = build_page_header(
             self.content,
             title="Start Diagnosis",
-            subtitle="Upload or capture a clear leaf photo to run the AI model.",
+            subtitle="Upload or capture a clear leaf photo to launch the AI diagnosis workspace.",
             kicker="Diagnosis Workspace",
         )
         header.grid(row=0, column=0, sticky="ew")
@@ -1030,6 +1547,7 @@ class HomeScreen(BaseScreen):
             "Keep one leaf centered and in focus.",
             "Avoid shadows, glare, or clutter.",
             "Supported: JPG, PNG, JPEG, BMP.",
+            "The app generates a premium AI report after analysis.",
         ]
         for tip in tips:
             tk.Label(
@@ -1110,8 +1628,8 @@ class HomeScreen(BaseScreen):
 
         for step in [
             "Preview the image to confirm clarity.",
-            "Run the AI model to analyze the leaf.",
-            "Review the diagnosis, confidence, and advice.",
+            "Run the staged AI analysis workflow.",
+            "Review diagnosis, health score, and top-3 predictions.",
         ]:
             tk.Label(
                 flow_card,
@@ -1457,9 +1975,275 @@ class PreviewScreen(BaseScreen):
         if not path.is_file():
             messagebox.showinfo("No Image", "Please upload a valid image file first.")
             return
-        # Run placeholder prediction using the real selected image path
-        self.controller.run_prediction()
-        self.controller.show_frame("ResultScreen")
+        self.controller.show_frame("AnalysisScreen")
+
+
+class AnalysisScreen(BaseScreen):
+    def __init__(self, parent, controller: App):
+        super().__init__(parent, controller, center_vertically=True)
+        self._analysis_after_id = None
+        self._analysis_start_ms = 0.0
+        self._analysis_token = 0
+        self._worker_done = False
+        self._worker_result = None
+        self._progress_value = 0.0
+        self._preview_photo = None
+
+        main_row = tk.Frame(self.content, bg=THEME["bg"])
+        main_row.grid(row=0, column=0, sticky="ew")
+        main_row.columnconfigure(0, weight=3)
+        main_row.columnconfigure(1, weight=2)
+
+        analysis_card = Card(main_row, pad=28, bg=THEME["surface_alt"])
+        analysis_card.grid(row=0, column=0, sticky="ew", padx=(0, 14))
+        analysis_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            analysis_card,
+            text="AI ANALYSIS IN PROGRESS",
+            font=FONTS["kicker"],
+            bg=THEME["surface_alt"],
+            fg=THEME["accent"],
+        ).pack(anchor="w")
+
+        tk.Label(
+            analysis_card,
+            text="Generating a premium diagnosis report",
+            font=FONTS["page_title"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(8, 8))
+
+        tk.Label(
+            analysis_card,
+            text=(
+                "The application is preparing the image, extracting visual features, "
+                "comparing with the trained model, and building a polished report."
+            ),
+            font=FONTS["subtitle"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(0, 18))
+
+        chip_row = tk.Frame(analysis_card, bg=THEME["surface_alt"])
+        chip_row.pack(anchor="w", pady=(0, 18))
+        build_chip(chip_row, "Local inference").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Feature extraction").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Result ranking").pack(side="left")
+
+        self.progress_label = tk.Label(
+            analysis_card,
+            text="0%",
+            font=FONTS["metric_big"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+            anchor="w",
+        )
+        self.progress_label.pack(anchor="w")
+
+        self.progressbar = ttk.Progressbar(
+            analysis_card,
+            orient="horizontal",
+            mode="determinate",
+            style="Analysis.Horizontal.TProgressbar",
+            maximum=100,
+            value=0,
+        )
+        self.progressbar.pack(fill="x", pady=(8, 14))
+
+        self.status_label = tk.Label(
+            analysis_card,
+            text=ANALYSIS_STEPS[0][0],
+            font=FONTS["section_title_large"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+            anchor="w",
+        )
+        self.status_label.pack(anchor="w")
+
+        self.status_hint = tk.Label(
+            analysis_card,
+            text="Please wait while the AI model completes the staged analysis flow.",
+            font=FONTS["body"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        )
+        self.status_hint.pack(anchor="w", pady=(8, 0))
+
+        side_stack = tk.Frame(main_row, bg=THEME["bg"])
+        side_stack.grid(row=0, column=1, sticky="nsew")
+        side_stack.columnconfigure(0, weight=1)
+
+        preview_card = Card(side_stack, pad=18)
+        preview_card.grid(row=0, column=0, sticky="ew")
+        preview_card.columnconfigure(0, weight=1)
+        tk.Label(
+            preview_card,
+            text="Selected image",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 10))
+
+        self.preview_box = tk.Frame(
+            preview_card,
+            bg=THEME["surface_alt"],
+            highlightbackground=THEME["border_strong"],
+            highlightthickness=2,
+            width=320,
+            height=180,
+        )
+        self.preview_box.pack(fill="x")
+        self.preview_box.pack_propagate(False)
+        self.preview_label = tk.Label(
+            self.preview_box,
+            text="No preview",
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            font=FONTS["body"],
+        )
+        self.preview_label.pack(expand=True)
+
+        self.file_hint = tk.Label(
+            preview_card,
+            text="Image source: -",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_side"],
+            justify="left",
+            anchor="w",
+        )
+        self.file_hint.pack(fill="x", pady=(10, 0))
+
+        pipeline_card = Card(side_stack, pad=18)
+        pipeline_card.grid(row=1, column=0, sticky="ew", pady=(14, 0))
+        pipeline_card.columnconfigure(0, weight=1)
+        tk.Label(
+            pipeline_card,
+            text="Analysis pipeline",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+        build_bullet_list(
+            pipeline_card,
+            [
+                "Image preprocessing to match training input size.",
+                "Model feature extraction and class scoring.",
+                "Top prediction ranking and report generation.",
+            ],
+            wraplength=LAYOUT["text_wrap_side"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+        )
+
+    def on_show(self):
+        self.start_analysis()
+
+    def on_hide(self):
+        if self._analysis_after_id is not None:
+            self.after_cancel(self._analysis_after_id)
+            self._analysis_after_id = None
+
+    def start_analysis(self):
+        """Start the staged loading flow and run prediction in a background thread."""
+        image_path = self.controller.selected_image_path
+        path = Path(image_path)
+
+        if not path.is_file():
+            self.controller.prediction_result = build_fallback_result(
+                "Selected image path is invalid before analysis screen.",
+                image_path,
+                title="Analysis Unavailable",
+                message="Please return to the previous screen and select a valid image.",
+            )
+            self.controller.show_frame("ResultScreen")
+            return
+
+        self._analysis_token += 1
+        token = self._analysis_token
+        self._worker_done = False
+        self._worker_result = None
+        self._progress_value = 0.0
+        self._analysis_start_ms = time.perf_counter() * 1000.0
+        self.progressbar["value"] = 0
+        self.progress_label.config(text="0%")
+        self.status_label.config(text=ANALYSIS_STEPS[0][0])
+        self.status_hint.config(
+            text="Please wait while the AI model completes the staged analysis flow."
+        )
+        self._update_preview_card(path)
+
+        worker = threading.Thread(
+            target=self._run_prediction_worker,
+            args=(token,),
+            daemon=True,
+        )
+        worker.start()
+        self._tick_analysis(token)
+
+    def _update_preview_card(self, path: Path):
+        self.file_hint.config(text=f"Image source: {path.name}")
+        if PIL_AVAILABLE and path.is_file():
+            image = Image.open(path).convert("RGB")
+            image.thumbnail((300, 160))
+            self._preview_photo = ImageTk.PhotoImage(image)
+            self.preview_label.config(image=self._preview_photo, text="")
+        else:
+            self.preview_label.config(image="", text="Preview unavailable")
+
+    def _run_prediction_worker(self, token: int):
+        result = predict_disease(self.controller.selected_image_path)
+        if token == self._analysis_token:
+            self._worker_result = result
+            self._worker_done = True
+
+    def _tick_analysis(self, token: int):
+        if token != self._analysis_token:
+            return
+
+        elapsed = (time.perf_counter() * 1000.0) - self._analysis_start_ms
+        phase_duration = ANALYSIS_MIN_DURATION_MS / len(ANALYSIS_STEPS)
+        step_index = min(len(ANALYSIS_STEPS) - 1, int(elapsed // phase_duration))
+        status_text, target_progress = ANALYSIS_STEPS[step_index]
+        self.status_label.config(text=status_text)
+
+        if self._progress_value < target_progress:
+            self._progress_value = min(target_progress, self._progress_value + 2.6)
+
+        self.progressbar["value"] = self._progress_value
+        self.progress_label.config(text=f"{int(self._progress_value)}%")
+
+        if self._worker_done and elapsed >= ANALYSIS_MIN_DURATION_MS and self._progress_value >= 95:
+            self.progressbar["value"] = 100
+            self.progress_label.config(text="100%")
+            self.status_label.config(text="Diagnosis report ready")
+            self.status_hint.config(
+                text="Finalizing result cards, confidence ranking, and plant health indicators..."
+            )
+            self.controller.prediction_result = self._worker_result or build_fallback_result(
+                "Prediction worker did not return a result.",
+                self.controller.selected_image_path,
+            )
+            self._analysis_after_id = self.after(
+                300,
+                lambda: self.controller.show_frame("ResultScreen"),
+            )
+            return
+
+        self._analysis_after_id = self.after(
+            ANALYSIS_TICK_MS,
+            lambda: self._tick_analysis(token),
+        )
 
 
 class ResultScreen(BaseScreen):
@@ -1468,26 +2252,58 @@ class ResultScreen(BaseScreen):
 
         header = build_page_header(
             self.content,
-            title="Diagnosis Result",
-            subtitle="Review the prediction details and recommended next steps.",
-            kicker="Diagnosis Report",
+            title="Diagnosis Report",
+            subtitle="Review the AI diagnosis, confidence ranking, plant health score, and recommended next steps.",
+            kicker="AI Result",
         )
         header.grid(row=0, column=0, sticky="ew")
-        # Result area should size to content to avoid tall empty cards.
-        self.content.rowconfigure(1, weight=0)
+        self.content.rowconfigure(1, weight=1)
 
-        result_wrapper = tk.Frame(self.content, bg=THEME["bg"])
-        result_wrapper.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
-        result_wrapper.columnconfigure(0, weight=1)
-        result_wrapper.rowconfigure(1, weight=0)
+        # Keep the report content scrollable so the action buttons remain visible
+        # on smaller laptop screens.
+        scroll_shell = tk.Frame(self.content, bg=THEME["bg"])
+        scroll_shell.grid(row=1, column=0, sticky="nsew", pady=(LAYOUT["section_gap"], 0))
+        scroll_shell.rowconfigure(0, weight=1)
+        scroll_shell.columnconfigure(0, weight=1)
 
-        # Top hero banner for the result state
-        self.hero_card = Card(result_wrapper, pad=24, bg=THEME["surface_alt"])
+        self.result_canvas = tk.Canvas(
+            scroll_shell,
+            bg=THEME["bg"],
+            highlightthickness=0,
+            bd=0,
+            relief="flat",
+        )
+        self.result_canvas.grid(row=0, column=0, sticky="nsew")
+
+        self.result_scrollbar = tk.Scrollbar(
+            scroll_shell,
+            orient="vertical",
+            command=self.result_canvas.yview,
+        )
+        self.result_scrollbar.grid(row=0, column=1, sticky="ns", padx=(10, 0))
+        self.result_canvas.configure(yscrollcommand=self.result_scrollbar.set)
+
+        self.result_wrapper = tk.Frame(self.result_canvas, bg=THEME["bg"])
+        self.result_wrapper.columnconfigure(0, weight=1)
+        self.result_wrapper.rowconfigure(1, weight=0)
+        self.result_canvas_window = self.result_canvas.create_window(
+            (0, 0),
+            window=self.result_wrapper,
+            anchor="nw",
+        )
+        self.result_wrapper.bind("<Configure>", self._update_scroll_region)
+        self.result_canvas.bind("<Configure>", self._sync_scroll_width)
+        self.result_canvas.bind("<Enter>", self._bind_mousewheel)
+        self.result_canvas.bind("<Leave>", self._unbind_mousewheel)
+
+        self.hero_card = Card(self.result_wrapper, pad=24, bg=THEME["surface_alt"])
         self.hero_card.grid(row=0, column=0, sticky="ew")
         self.hero_card.columnconfigure(0, weight=1)
 
+        badge_row = tk.Frame(self.hero_card, bg=THEME["surface_alt"])
+        badge_row.pack(fill="x")
         self.hero_badge = tk.Label(
-            self.hero_card,
+            badge_row,
             text="",
             font=FONTS["chip"],
             bg=THEME["chip_bg"],
@@ -1499,7 +2315,7 @@ class ResultScreen(BaseScreen):
             padx=10,
             pady=4,
         )
-        self.hero_badge.pack(anchor="w", pady=(0, 8))
+        self.hero_badge.pack(side="left")
 
         self.hero_title = tk.Label(
             self.hero_card,
@@ -1524,20 +2340,27 @@ class ResultScreen(BaseScreen):
         )
         self.hero_subtitle.pack(fill="x", pady=(6, 0))
 
-        # Success layout
-        self.success_frame = tk.Frame(result_wrapper, bg=THEME["bg"])
+        self.success_frame = tk.Frame(self.result_wrapper, bg=THEME["bg"])
         self.success_frame.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
         self.success_frame.columnconfigure(0, weight=3, uniform="result")
         self.success_frame.columnconfigure(1, weight=2, uniform="result")
 
-        self.diagnosis_card = Card(self.success_frame)
-        self.diagnosis_card.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        left_col = tk.Frame(self.success_frame, bg=THEME["bg"])
+        left_col.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        left_col.columnconfigure(0, weight=1)
+
+        right_col = tk.Frame(self.success_frame, bg=THEME["bg"])
+        right_col.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        right_col.columnconfigure(0, weight=1)
+
+        self.diagnosis_card = Card(left_col)
+        self.diagnosis_card.grid(row=0, column=0, sticky="ew")
         self.diagnosis_card.columnconfigure(0, weight=1)
 
         tk.Label(
             self.diagnosis_card,
             text="Detected Condition",
-            font=FONTS["section_title"],
+            font=FONTS["section_title_large"],
             bg=THEME["surface"],
             fg=THEME["text"],
         ).pack(anchor="w", pady=(0, 6))
@@ -1554,20 +2377,12 @@ class ResultScreen(BaseScreen):
         )
         self.disease_label.pack(fill="x", pady=(0, 6))
 
-        self.status_badge = tk.Label(
-            self.diagnosis_card,
-            text="",
-            font=FONTS["chip"],
-            bg=THEME["secondary"],
-            fg=THEME["text"],
-            bd=0,
-            relief="flat",
-            highlightthickness=1,
-            highlightbackground=THEME["border"],
-            padx=10,
-            pady=4,
-        )
-        self.status_badge.pack(anchor="w", pady=(0, 12))
+        status_row = tk.Frame(self.diagnosis_card, bg=THEME["surface"])
+        status_row.pack(anchor="w", pady=(0, 12))
+        self.status_badge = build_chip(status_row, "Status")
+        self.status_badge.pack(side="left", padx=(0, 8))
+        self.level_badge = build_chip(status_row, "Confidence")
+        self.level_badge.pack(side="left")
 
         tk.Label(
             self.diagnosis_card,
@@ -1589,14 +2404,99 @@ class ResultScreen(BaseScreen):
         )
         self.interpretation_label.pack(fill="x")
 
-        self.metrics_card = Card(self.success_frame)
-        self.metrics_card.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        self.info_card = Card(left_col, bg=THEME["surface_alt"])
+        self.info_card.grid(row=1, column=0, sticky="ew", pady=(14, 0))
+        self.info_card.columnconfigure(0, weight=1)
+        tk.Label(
+            self.info_card,
+            text="Disease Information",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.info_description = tk.Label(
+            self.info_card,
+            text="-",
+            font=FONTS["body"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        )
+        self.info_description.pack(fill="x")
+
+        self.info_symptoms = tk.Label(
+            self.info_card,
+            text="-",
+            font=FONTS["body"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        )
+        self.info_symptoms.pack(fill="x", pady=(8, 0))
+
+        self.info_treatment = tk.Label(
+            self.info_card,
+            text="-",
+            font=FONTS["body"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        )
+        self.info_treatment.pack(fill="x", pady=(8, 0))
+
+        self.action_plan_card = Card(left_col)
+        self.action_plan_card.grid(row=2, column=0, sticky="ew", pady=(14, 0))
+        self.action_plan_card.columnconfigure(0, weight=1)
+        tk.Label(
+            self.action_plan_card,
+            text="Recommended Advice and Next Steps",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.advice_label = tk.Label(
+            self.action_plan_card,
+            text="Advice: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        )
+        self.advice_label.pack(fill="x")
+
+        self.next_step_labels = []
+        for _ in range(3):
+            label = tk.Label(
+                self.action_plan_card,
+                text="",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                wraplength=LAYOUT["text_wrap_narrow"],
+                justify="left",
+                anchor="w",
+            )
+            label.pack(fill="x", pady=(4, 0))
+            self.next_step_labels.append(label)
+
+        self.metrics_card = Card(right_col)
+        self.metrics_card.grid(row=0, column=0, sticky="ew")
         self.metrics_card.columnconfigure(0, weight=1)
 
         tk.Label(
             self.metrics_card,
             text="Key Metrics",
-            font=FONTS["section_title"],
+            font=FONTS["section_title_large"],
             bg=THEME["surface"],
             fg=THEME["text"],
         ).pack(anchor="w", pady=(0, 8))
@@ -1620,15 +2520,6 @@ class ResultScreen(BaseScreen):
         )
         self.confidence_value.pack(anchor="w", pady=(2, 10))
 
-        tk.Label(
-            self.metrics_card,
-            text="Health Status",
-            font=FONTS["body_small"],
-            bg=THEME["surface"],
-            fg=THEME["muted"],
-            anchor="w",
-        ).pack(anchor="w")
-
         self.health_value = tk.Label(
             self.metrics_card,
             text="-",
@@ -1639,9 +2530,70 @@ class ResultScreen(BaseScreen):
         )
         self.health_value.pack(anchor="w", pady=(2, 0))
 
-        self.summary_note = tk.Label(
+        self.health_meter = MeterBar(
             self.metrics_card,
-            text="Based on visible patterns in the uploaded image.",
+            "Health Score",
+            value=0.0,
+            value_text="-",
+            bg=THEME["surface"],
+            height=12,
+        )
+        self.health_meter.pack(fill="x", pady=(12, 0))
+
+        self.source_label = tk.Label(
+            self.metrics_card,
+            text="Image source: -",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_side"],
+            justify="left",
+            anchor="w",
+        )
+        self.source_label.pack(fill="x", pady=(12, 0))
+
+        self.top_predictions_card = Card(right_col, bg=THEME["surface_alt"])
+        self.top_predictions_card.grid(row=1, column=0, sticky="ew", pady=(14, 0))
+        self.top_predictions_card.columnconfigure(0, weight=1)
+        tk.Label(
+            self.top_predictions_card,
+            text="Top 3 Predictions",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
+
+        tk.Label(
+            self.top_predictions_card,
+            text="A ranked view of the strongest model matches for the selected image.",
+            font=FONTS["body_small"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_side"],
+            justify="left",
+            anchor="w",
+        ).pack(fill="x", pady=(0, 10))
+
+        self.prediction_rows = []
+        for _ in range(TOP_PREDICTION_COUNT):
+            row = PredictionRow(self.top_predictions_card)
+            row.pack(fill="x", pady=(0, 10))
+            self.prediction_rows.append(row)
+
+        self.summary_card = Card(right_col)
+        self.summary_card.grid(row=2, column=0, sticky="ew", pady=(14, 0))
+        self.summary_card.columnconfigure(0, weight=1)
+        tk.Label(
+            self.summary_card,
+            text="What to Do Next",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.summary_note = tk.Label(
+            self.summary_card,
+            text="Use the health score, confidence ranking, and disease information together when explaining the result.",
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
@@ -1649,34 +2601,9 @@ class ResultScreen(BaseScreen):
             justify="left",
             anchor="w",
         )
-        self.summary_note.pack(fill="x", anchor="w", pady=(10, 0))
+        self.summary_note.pack(fill="x", anchor="w")
 
-        self.advice_card = Card(self.success_frame)
-        self.advice_card.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(16, 0))
-        self.advice_card.columnconfigure(0, weight=1)
-
-        tk.Label(
-            self.advice_card,
-            text="Recommended Advice",
-            font=FONTS["section_title"],
-            bg=THEME["surface"],
-            fg=THEME["text"],
-        ).pack(anchor="w", pady=(0, 6))
-
-        self.advice_label = tk.Label(
-            self.advice_card,
-            text="Advice: -",
-            font=FONTS["body"],
-            bg=THEME["surface"],
-            fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
-            justify="left",
-            anchor="w",
-        )
-        self.advice_label.pack(fill="x")
-
-        # Fallback layout (matches the modern style)
-        self.fallback_frame = tk.Frame(result_wrapper, bg=THEME["bg"])
+        self.fallback_frame = tk.Frame(self.result_wrapper, bg=THEME["bg"])
         self.fallback_frame.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
         self.fallback_frame.columnconfigure(0, weight=2)
         self.fallback_frame.columnconfigure(1, weight=1)
@@ -1716,9 +2643,9 @@ class ResultScreen(BaseScreen):
         self.fallback_file_label = tk.Label(
             self.fallback_summary_card,
             text="File: -",
-            font=FONTS["body"],
+            font=FONTS["body_small"],
             bg=THEME["warn_bg"],
-            fg=THEME["muted"],
+            fg=THEME["warn_fg"],
             justify="left",
             wraplength=LAYOUT["text_wrap_narrow"],
             anchor="w",
@@ -1774,6 +2701,7 @@ class ResultScreen(BaseScreen):
 
     def on_show(self):
         """Update results when the screen becomes visible."""
+        self.result_canvas.yview_moveto(0.0)
         self.update_result()
 
     def update_result(self):
@@ -1796,6 +2724,7 @@ class ResultScreen(BaseScreen):
             )
             self.hero_title.config(text=result.get("title", "Analysis Unavailable"))
             self.hero_subtitle.config(text=result.get("message", ""))
+            self.fallback_message.config(text=result.get("message", ""))
 
             selected_path = Path(self.controller.selected_image_path) if self.controller.selected_image_path else None
             if selected_path and selected_path.is_file():
@@ -1814,16 +2743,17 @@ class ResultScreen(BaseScreen):
             self.success_frame.grid()
 
             self.hero_badge.config(
-                text="Analysis Complete",
+                text="Diagnosis Ready",
                 bg=THEME["chip_bg"],
                 fg=THEME["chip_fg"],
             )
-            self.hero_title.config(text="Diagnosis Ready")
+            display_name = result.get("display_name", format_class_name(result["disease_name"]))
+            self.hero_title.config(text=display_name)
             self.hero_subtitle.config(
-                text="Review the detected condition, confidence level, and recommended next steps."
+                text="The AI model completed local analysis and generated a ranked diagnosis report for the selected leaf image."
             )
 
-            disease_name = result["disease_name"].replace("_", " ").title()
+            disease_name = display_name
             self.disease_label.config(text=disease_name)
             status_text = result.get("health_status", "")
             confidence_text = result.get(
@@ -1831,31 +2761,89 @@ class ResultScreen(BaseScreen):
                 format_confidence(result.get("confidence_value", 0.0)),
             )
             self.confidence_value.config(text=confidence_text)
-            self.health_value.config(text=status_text)
-            self.advice_label.config(text=result["advice"])
+            self.health_value.config(text=f"Health Status: {status_text}")
+            self.advice_label.config(text=f"Recommended advice: {result['advice']}")
+            self.source_label.config(
+                text=f"Image source: {Path(result.get('image_source', '')).name if result.get('image_source') else '-'}"
+            )
+            self.health_meter.set_value(
+                float(result.get("health_score", 0)),
+                value_text=(
+                    f"{int(result.get('health_score', 0))}/100 - "
+                    f"{result.get('health_score_label', '-')}"
+                ),
+                fill=result.get("health_score_color", THEME["metric_fill"]),
+            )
+
+            info = result.get("disease_info", {})
+            self.info_description.config(text=f"Description: {info.get('description', '-')}")
+            self.info_symptoms.config(text=f"Common symptoms: {info.get('symptoms', '-')}")
+            self.info_treatment.config(text=f"General treatment: {info.get('treatment', '-')}")
+
+            next_steps = result.get("next_steps", [])
+            for index, label in enumerate(self.next_step_labels):
+                step_text = next_steps[index] if index < len(next_steps) else ""
+                label.config(text=f"- {step_text}" if step_text else "")
 
             status = status_text.lower()
             if "healthy" in status:
                 badge_bg = THEME["status_ok_bg"]
                 badge_fg = THEME["status_ok"]
                 badge_text = "Healthy"
-                interpretation = (
-                    "The model did not detect visible disease patterns on the leaf. "
-                    "Continue regular care and keep monitoring the plant."
+                summary_text = (
+                    "This image looks healthy within the scope of the trained model. "
+                    "Continue regular monitoring and retest if new visible symptoms appear."
                 )
             else:
                 badge_bg = THEME["status_warn_bg"]
                 badge_fg = THEME["status_warn"]
                 badge_text = "Needs Attention"
-                interpretation = (
-                    f"The model detected patterns consistent with {disease_name}. "
-                    "Review the advice below and monitor the plant closely."
+                summary_text = (
+                    "Use the diagnosis, health score, and top-3 ranking together. "
+                    "If symptoms spread or change quickly, capture a new leaf image for comparison."
                 )
 
             self.status_badge.config(text=badge_text, bg=badge_bg, fg=badge_fg)
-            self.interpretation_label.config(text=interpretation)
+            self.level_badge.config(
+                text=f"{get_confidence_level(result.get('confidence_value', 0.0))} Confidence"
+            )
+            self.interpretation_label.config(text=result.get("interpretation", ""))
+            self.summary_note.config(text=summary_text)
 
-            # "What to do next" section removed per request.
+            top_predictions = result.get("top_predictions", [])
+            for index, row in enumerate(self.prediction_rows):
+                if index < len(top_predictions):
+                    item = top_predictions[index]
+                    row.update_row(
+                        int(item["rank"]),
+                        str(item["display_name"]),
+                        float(item["confidence"]),
+                    )
+                else:
+                    row.update_row(index + 1, "-", 0.0)
+
+        self.after(10, lambda: self.result_canvas.yview_moveto(0.0))
+
+    def _update_scroll_region(self, _event=None):
+        """Update canvas scroll bounds after content changes."""
+        self.result_canvas.configure(scrollregion=self.result_canvas.bbox("all"))
+
+    def _sync_scroll_width(self, event):
+        """Keep the scrollable result content matched to the visible canvas width."""
+        self.result_canvas.itemconfigure(self.result_canvas_window, width=event.width)
+
+    def _bind_mousewheel(self, _event=None):
+        self.result_canvas.bind_all("<MouseWheel>", self._on_mousewheel)
+
+    def _unbind_mousewheel(self, _event=None):
+        self.result_canvas.unbind_all("<MouseWheel>")
+
+    def _on_mousewheel(self, event):
+        if self.currently_visible():
+            self.result_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
+
+    def currently_visible(self) -> bool:
+        return self.controller.current_frame_name == self.__class__.__name__
 
 
 # -----------------------------
