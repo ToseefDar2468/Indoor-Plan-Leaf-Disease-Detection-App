@@ -10,6 +10,7 @@ from tkinter import filedialog, messagebox
 
 import numpy as np
 import tensorflow as tf
+from datetime import datetime
 
 try:
     from PIL import Image, ImageTk
@@ -19,72 +20,228 @@ except ImportError:
     ImageTk = None
     PIL_AVAILABLE = False
 
+try:
+    import cv2
+    OPENCV_AVAILABLE = True
+except ImportError:
+    cv2 = None
+    OPENCV_AVAILABLE = False
+
 # -----------------------------
 # Configuration
 # -----------------------------
 
 APP_TITLE = "Indoor Plant Disease Detection"
 
-# Update CLASS_NAMES to match the class folder names used in training.
-# Example:
-# CLASS_NAMES = ["healthy", "powdery_mildew", "rust"]
-CLASS_NAMES = [
-    "healthy",
-    "powdery_mildew",
-    "rust",
-]
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "outputs" / "model_baseline.h5"
+DATASET_TRAIN_DIR = BASE_DIR / "dataset" / "train"
+CAPTURE_DIR = BASE_DIR / "outputs" / "captured"
 IMG_SIZE = (224, 224)
 
+# Confidence threshold used to decide if a prediction is reliable.
+# If the top predicted score is below this, we show a fallback state.
+# You can tune this value based on model quality and desired strictness.
+CONFIDENCE_THRESHOLD = 0.70
+
+# Confidence display settings (UI only)
+# These values control how we label confidence for a professional display.
+CONFIDENCE_BANDS = {
+    "high": 0.85,
+    "moderate": 0.65,
+}
+# If rounding would show 100.0% but the raw value is < 1.0, cap the display.
+CONFIDENCE_DISPLAY_CAP = 99.9
+CONFIDENCE_DECIMALS = 1
+
+# Name of the class folder used for non-leaf/invalid images.
+NON_LEAF_LABEL = "non_leaf"
+
 _MODEL_CACHE = None
+_CLASS_NAMES_ERROR = ""
+
+# -----------------------------
+# Class name loading
+# -----------------------------
+
+def load_class_names() -> list:
+    """Load class names from dataset/train folders.
+
+    This mirrors the typical training behavior where folder names are sorted
+    alphabetically (A-Z) to map class indices consistently.
+    """
+    global _CLASS_NAMES_ERROR
+
+    if not DATASET_TRAIN_DIR.exists():
+        _CLASS_NAMES_ERROR = (
+            f"Dataset folder not found at: {DATASET_TRAIN_DIR.resolve()}"
+        )
+        print(f"[Data] Warning: {_CLASS_NAMES_ERROR}")
+        return []
+
+    class_folders = [p.name for p in DATASET_TRAIN_DIR.iterdir() if p.is_dir()]
+    class_folders = sorted(class_folders)
+
+    if not class_folders:
+        _CLASS_NAMES_ERROR = (
+            f"No class folders found in: {DATASET_TRAIN_DIR.resolve()}"
+        )
+        print(f"[Data] Warning: {_CLASS_NAMES_ERROR}")
+        return []
+
+    print(f"[Data] Classes detected ({len(class_folders)}): {class_folders}")
+    return class_folders
+
+
+# Update CLASS_NAMES automatically from dataset/train
+CLASS_NAMES = load_class_names()
 
 # -----------------------------
 # UI Theme
 # -----------------------------
 
 THEME = {
-    "bg": "#F4F7F2",
+    # Brighter, higher-contrast foundation
+    "bg": "#F5F7FC",
     "surface": "#FFFFFF",
-    "hero_bg": "#E8F3EC",
+    "surface_alt": "#EEF2FF",
+    "hero_bg": "#E6F0FF",
+    # Bold app bar for strong visual hierarchy
+    "appbar_bg": "#0F172A",
+    "appbar_text": "#F8FAFC",
+    "appbar_muted": "#CBD5E1",
+    # Core text colors (higher contrast)
     "text": "#0F172A",
-    "muted": "#5F6B6A",
-    "primary": "#2F7D32",
-    "primary_hover": "#266528",
-    "secondary": "#E6ECEF",
-    "secondary_hover": "#D9E0E5",
-    "border": "#D6DEE0",
-    "accent": "#0F5132",
-    "status_ok": "#2E7D32",
+    "muted": "#475569",
+    # Action colors
+    "primary": "#2563EB",
+    "primary_hover": "#1D4ED8",
+    "secondary": "#E2E8F0",
+    "secondary_hover": "#CBD5E1",
+    # Borders and accents
+    "border": "#D7DFE9",
+    "border_strong": "#C2CCDA",
+    "accent": "#0EA5E9",
+    # Chips / badges
+    "chip_bg": "#E0F2FE",
+    "chip_fg": "#075985",
+    "chip_border": "#BAE6FD",
+    # Status colors
+    "status_ok": "#15803D",
+    "status_ok_bg": "#DCFCE7",
     "status_warn": "#B45309",
-    "error_bg": "#FDECEC",
+    "status_warn_bg": "#FFEDD5",
+    "error_bg": "#FEE2E2",
     "error_fg": "#B91C1C",
+    # Soft warning palette for fallback UI
+    "warn_bg": "#FFF7ED",
+    "warn_border": "#FDBA74",
+    "warn_fg": "#9A3412",
+    "warn_badge_bg": "#FFEDD5",
+    # Footer styling
+    "footer_bg": "#F1F5F9",
+    "footer_text": "#0F172A",
+    "footer_muted": "#64748B",
 }
 
 FONTS = {
-    "app_large": ("Segoe UI", 26, "bold"),
-    "app_small": ("Segoe UI", 11, "bold"),
-    "page_title": ("Segoe UI", 20, "bold"),
-    "section_title": ("Segoe UI", 13, "bold"),
-    "subtitle": ("Segoe UI", 11),
-    "body": ("Segoe UI", 10),
-    "button": ("Segoe UI", 11, "bold"),
-    "button_secondary": ("Segoe UI", 10, "bold"),
+    "app_brand": ("Segoe UI Semibold", 14),
+    "app_tagline": ("Segoe UI", 10),
+    "hero_title": ("Segoe UI Semibold", 36),
+    "hero_subtitle": ("Segoe UI", 13),
+    "app_large": ("Segoe UI Semibold", 30),
+    "display": ("Segoe UI Semibold", 26),
+    "app_small": ("Segoe UI Semibold", 12),
+    "kicker": ("Segoe UI Semibold", 10),
+    "page_title": ("Segoe UI Semibold", 24),
+    "section_title": ("Segoe UI Semibold", 13),
+    "subtitle": ("Segoe UI", 12),
+    "body": ("Segoe UI", 12),
+    "body_small": ("Segoe UI", 11),
+    "metric": ("Segoe UI Semibold", 16),
+    "metric_big": ("Segoe UI Semibold", 20),
+    "button": ("Segoe UI Semibold", 12),
+    "button_secondary": ("Segoe UI Semibold", 11),
+    "chip": ("Segoe UI Semibold", 9),
 }
 
 LAYOUT = {
-    "page_pad_x": 48,
-    "page_pad_y": 28,
+    "page_pad_x": 12,
+    "page_pad_y": 24,
     "section_gap": 20,
-    "card_pad": 22,
-    "text_wrap": 680,
-    "content_width": 760,
+    "card_pad": 20,
+    "text_wrap": 820,
+    "text_wrap_narrow": 580,
+    "text_wrap_side": 400,
+    "content_width": 980,
+    "appbar_pad_x": 20,
+    "appbar_pad_y": 12,
 }
 
 # -----------------------------
 # Prediction placeholder
 # -----------------------------
+
+def build_fallback_result(
+    reason: str,
+    image_path: str = "",
+    title: str | None = None,
+    message: str | None = None,
+    tips: list | None = None,
+) -> dict:
+    """Create a user-friendly fallback result for failed predictions."""
+    # Log technical details for debugging only (not shown to users).
+    print(f"[Predict] Fallback triggered: {reason}")
+    safe_title = title or "We Could Not Analyze This Image"
+    safe_message = message or (
+        "The selected image could not be analyzed confidently. "
+        "This may happen if the image is unclear, unsupported, or the model "
+        "could not determine a valid result."
+    )
+    safe_tips = tips or [
+        "Use a clear, well-lit photo.",
+        "Make sure the leaf is visible and centered.",
+        "Try a different image or retake the photo.",
+    ]
+    return {
+        "is_error": True,
+        "title": safe_title,
+        "message": safe_message,
+        "tips": safe_tips,
+        "image_source": image_path or "No image selected",
+    }
+
+
+def get_confidence_level(confidence: float) -> str:
+    """Convert a numeric confidence score into a friendly label."""
+    if confidence >= CONFIDENCE_BANDS["high"]:
+        return "High"
+    if confidence >= CONFIDENCE_BANDS["moderate"]:
+        return "Moderate"
+    return "Low"
+
+
+def format_confidence(confidence: float) -> str:
+    """Format confidence for UI display with a professional label.
+
+    Softmax probabilities can appear overconfident (very close to 1.0),
+    so we cap the display just below 100% unless it is truly 1.0.
+    """
+    level = get_confidence_level(confidence)
+    percent = confidence * 100.0
+
+    # Avoid showing 100.0% unless the prediction is exactly 1.0
+    if confidence < 1.0:
+        rounded = round(percent, CONFIDENCE_DECIMALS)
+        if rounded >= 100.0:
+            percent = CONFIDENCE_DISPLAY_CAP
+        else:
+            percent = rounded
+    else:
+        percent = 100.0
+
+    return f"{percent:.{CONFIDENCE_DECIMALS}f}% ({level})"
+
 
 def load_model():
     """Load and cache the TensorFlow/Keras model safely."""
@@ -98,7 +255,8 @@ def load_model():
                 f"Resolved path: {resolved_path}\n"
                 "Expected location: outputs/model_baseline.h5 (project root)."
             )
-        _MODEL_CACHE = tf.keras.models.load_model(MODEL_PATH)
+        # Inference-only app: skip compilation to avoid unused training metrics warnings.
+        _MODEL_CACHE = tf.keras.models.load_model(MODEL_PATH, compile=False)
     return _MODEL_CACHE
 
 
@@ -114,6 +272,10 @@ def predict_disease(image_path: str) -> dict:
     try:
         if not image_path or not Path(image_path).is_file():
             raise FileNotFoundError("No valid image file selected.")
+
+        if not CLASS_NAMES:
+            reason = _CLASS_NAMES_ERROR or "CLASS_NAMES is empty or not configured."
+            raise ValueError(reason)
 
         if not PIL_AVAILABLE:
             raise ImportError("Pillow is required to load images.")
@@ -131,29 +293,60 @@ def predict_disease(image_path: str) -> dict:
         pred_index = int(np.argmax(preds[0]))
         confidence = float(np.max(preds[0]))
 
+        # IMPORTANT:
+        # A classifier will always output a class, even for unrelated images.
+        # This is why we apply a confidence threshold: if the model is not
+        # confident enough, we show a professional fallback instead of a
+        # potentially misleading diagnosis.
+        if confidence < CONFIDENCE_THRESHOLD:
+            return build_fallback_result(
+                reason=(
+                    f"Low confidence ({confidence:.4f}) below threshold "
+                    f"({CONFIDENCE_THRESHOLD:.2f})."
+                ),
+                image_path=image_path,
+                title="Analysis Unavailable",
+                message=(
+                    "The uploaded image could not be analyzed confidently. "
+                    "Please upload a clear image of a single plant leaf."
+                ),
+            )
+
         if pred_index >= len(CLASS_NAMES):
             raise ValueError("Predicted class index is out of range.")
 
         disease_name = CLASS_NAMES[pred_index]
+
+        # If the model explicitly predicts "non_leaf", treat it as an invalid image.
+        # This avoids showing a disease result for personal photos or unrelated images.
+        if disease_name.lower() == NON_LEAF_LABEL:
+            return build_fallback_result(
+                reason="Predicted class is non_leaf.",
+                image_path=image_path,
+                title="Analysis Unavailable",
+                message=(
+                    "The uploaded image does not appear to be a plant leaf. "
+                    "Please upload a clear image of a single plant leaf."
+                ),
+            )
+
         health_status = "Healthy" if "healthy" in disease_name.lower() else "Diseased"
         advice = get_advice_for_class(disease_name)
 
         return {
+            "is_error": False,
             "disease_name": disease_name,
-            "confidence": f"{confidence * 100:.2f}%",
+            # Keep the raw numeric confidence for logic and debugging
+            "confidence_value": confidence,
+            # Use a professional, user-friendly display string in the UI
+            "confidence_display": format_confidence(confidence),
             "health_status": health_status,
             "advice": advice,
             "image_source": image_path,
         }
     except Exception as exc:
         # Return a safe, user-friendly error result
-        return {
-            "disease_name": "Prediction Error",
-            "confidence": "-",
-            "health_status": "Unknown",
-            "advice": f"Could not run prediction: {exc}",
-            "image_source": image_path or "No image selected",
-        }
+        return build_fallback_result(str(exc), image_path)
 
 
 def get_advice_for_class(disease_name: str) -> str:
@@ -172,17 +365,19 @@ def get_advice_for_class(disease_name: str) -> str:
 # UI helpers
 # -----------------------------
 
-def build_page_header(parent, title: str, subtitle: str) -> tk.Frame:
-    """Create a consistent page header with app title, page title, and subtitle."""
+def build_page_header(parent, title: str, subtitle: str, kicker: str = "") -> tk.Frame:
+    """Create a consistent, modern page header with a kicker, title, and subtitle."""
     frame = tk.Frame(parent, bg=THEME["bg"])
+    frame.columnconfigure(0, weight=1)
 
-    tk.Label(
-        frame,
-        text=APP_TITLE,
-        font=FONTS["app_small"],
-        bg=THEME["bg"],
-        fg=THEME["muted"],
-    ).pack()
+    if kicker:
+        tk.Label(
+            frame,
+            text=kicker.upper(),
+            font=FONTS["kicker"],
+            bg=THEME["bg"],
+            fg=THEME["accent"],
+        ).pack(anchor="w")
 
     tk.Label(
         frame,
@@ -190,7 +385,9 @@ def build_page_header(parent, title: str, subtitle: str) -> tk.Frame:
         font=FONTS["page_title"],
         bg=THEME["bg"],
         fg=THEME["text"],
-    ).pack(pady=(6, 0))
+        justify="left",
+        anchor="w",
+    ).pack(anchor="w", pady=(6, 0))
 
     tk.Label(
         frame,
@@ -199,10 +396,31 @@ def build_page_header(parent, title: str, subtitle: str) -> tk.Frame:
         bg=THEME["bg"],
         fg=THEME["muted"],
         wraplength=LAYOUT["text_wrap"],
-        justify="center",
-    ).pack(pady=(8, 0))
+        justify="left",
+        anchor="w",
+    ).pack(anchor="w", pady=(8, 0))
+
+    # Accent line to reinforce section hierarchy and improve visibility.
+    tk.Frame(frame, bg=THEME["accent"], height=3, width=72).pack(anchor="w", pady=(10, 0))
 
     return frame
+
+
+def build_chip(parent, text: str, bg: str | None = None, fg: str | None = None) -> tk.Label:
+    """Create a small, premium-looking badge for status or metadata."""
+    return tk.Label(
+        parent,
+        text=text,
+        font=FONTS["chip"],
+        bg=bg or THEME["chip_bg"],
+        fg=fg or THEME["chip_fg"],
+        bd=0,
+        relief="flat",
+        highlightthickness=1,
+        highlightbackground=THEME["chip_border"],
+        padx=10,
+        pady=4,
+    )
 
 
 class PrimaryButton(tk.Button):
@@ -220,7 +438,8 @@ class PrimaryButton(tk.Button):
             activeforeground="white",
             relief="flat",
             bd=0,
-            padx=18,
+            highlightthickness=0,
+            padx=20,
             pady=12,
             cursor="hand2",
         )
@@ -251,7 +470,9 @@ class SecondaryButton(tk.Button):
             activeforeground=THEME["text"],
             relief="flat",
             bd=0,
-            padx=16,
+            highlightbackground=THEME["border"],
+            highlightthickness=1,
+            padx=18,
             pady=10,
             cursor="hand2",
         )
@@ -273,11 +494,86 @@ class Card(tk.Frame):
         super().__init__(
             parent,
             bg=bg or THEME["surface"],
-            highlightbackground=THEME["border"],
+            highlightbackground=THEME["border_strong"],
+            highlightcolor=THEME["border_strong"],
             highlightthickness=1,
+            relief="flat",
             padx=pad_value,
             pady=pad_value,
+            bd=0,
         )
+
+
+def get_capture_path() -> Path:
+    """Generate a clean file path for a captured camera image."""
+    CAPTURE_DIR.mkdir(parents=True, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    return CAPTURE_DIR / f"capture_{timestamp}.jpg"
+
+
+def capture_image_from_camera() -> tuple[str, str]:
+    """Open the webcam and capture a single frame.
+
+    Returns:
+        (image_path, error_message)
+        - image_path is an empty string if capture was canceled.
+        - error_message is empty if everything worked.
+    """
+    if not OPENCV_AVAILABLE:
+        return "", "OpenCV is not installed. Install with: pip install opencv-python"
+
+    cap = cv2.VideoCapture(0)
+    if not cap.isOpened():
+        return "", "No camera was detected or the camera is unavailable."
+
+    window_title = "Capture Image - Press SPACE to capture | ESC to cancel"
+    print("[Camera] Starting live preview. Press SPACE to capture, ESC to cancel.")
+
+    saved_path = ""
+    error_message = ""
+
+    try:
+        while True:
+            ret, frame = cap.read()
+            if not ret:
+                error_message = "Unable to read from the camera."
+                break
+
+            # Display clear instructions on the live preview.
+            cv2.putText(
+                frame,
+                "Press SPACE to capture | ESC to cancel",
+                (10, 30),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA,
+            )
+
+            cv2.imshow(window_title, frame)
+            key = cv2.waitKey(1) & 0xFF
+
+            if key == 27:  # ESC
+                print("[Camera] Capture canceled by user.")
+                break
+            if key == 32:  # SPACE
+                capture_path = get_capture_path()
+                if cv2.imwrite(str(capture_path), frame):
+                    saved_path = str(capture_path)
+                    print(f"[Camera] Captured image saved to: {saved_path}")
+                else:
+                    error_message = "Failed to save the captured image."
+                break
+    finally:
+        cap.release()
+        cv2.destroyAllWindows()
+
+    if error_message:
+        print(f"[Camera] Error: {error_message}")
+        return "", error_message
+
+    return saved_path, ""
 
 
 class BaseScreen(tk.Frame):
@@ -288,24 +584,38 @@ class BaseScreen(tk.Frame):
         self.body = tk.Frame(self, bg=THEME["bg"])
         self.body.pack(fill="both", expand=True)
         self.body.columnconfigure(0, weight=1)
-
         if center_vertically:
+            # Center content between header and footer.
             self.body.rowconfigure(0, weight=1)
             self.body.rowconfigure(2, weight=1)
             content_row = 1
+            self.body.rowconfigure(content_row, weight=0)
         else:
-            self.body.rowconfigure(0, weight=1)
+            # Keep content aligned to the top of the body area.
             content_row = 0
+            self.body.rowconfigure(content_row, weight=1)
 
-        self.content = tk.Frame(self.body, bg=THEME["bg"], width=LAYOUT["content_width"])
+        # NOTE:
+        # Do NOT disable geometry propagation here. A previous version used
+        # grid_propagate(False) with no explicit height, which collapsed this
+        # frame's height to ~0 and resulted in a blank window.
+
+        # Centered page container: keeps content at a controlled max width.
+        self.page = tk.Frame(self.body, bg=THEME["bg"])
+        self.page.grid(row=content_row, column=0, sticky="nsew")
+        self.page.rowconfigure(0, weight=1)
+        self.page.columnconfigure(0, weight=1)
+        self.page.columnconfigure(1, weight=0, minsize=LAYOUT["content_width"])
+        self.page.columnconfigure(2, weight=1)
+
+        self.content = tk.Frame(self.page, bg=THEME["bg"])
         self.content.grid(
-            row=content_row,
-            column=0,
+            row=0,
+            column=1,
             padx=LAYOUT["page_pad_x"],
             pady=LAYOUT["page_pad_y"],
-            sticky="n",
+            sticky="nsew",
         )
-        self.content.grid_propagate(False)
         self.content.columnconfigure(0, weight=1)
 
 
@@ -318,24 +628,153 @@ class App(tk.Tk):
         super().__init__()
 
         self.title("Indoor Plant Disease Detection - Edge AI")
-        self.geometry("960x680")
-        self.minsize(820, 620)
+        # Desktop-friendly window size (adaptive to the user's screen)
+        screen_w = self.winfo_screenwidth()
+        screen_h = self.winfo_screenheight()
+        start_w = int(screen_w * 0.84)
+        start_h = int(screen_h * 0.86)
+        # Keep a sensible minimum size for readability
+        start_w = max(start_w, 980)
+        start_h = max(start_h, 680)
+        x = (screen_w - start_w) // 2
+        y = (screen_h - start_h) // 2
+        self.geometry(f"{start_w}x{start_h}+{x}+{y}")
+        self.minsize(980, 680)
         self.configure(bg=THEME["bg"])
 
         # Shared app state
         self.selected_image_path = ""
         self.prediction_result = {}
 
-        # A container that holds all screens
-        container = tk.Frame(self, bg=THEME["bg"])
-        container.pack(fill="both", expand=True)
+        # Shared layout: header (top), body (middle), footer (bottom).
+        # Use grid to guarantee header/footer remain visible.
+        self.grid_rowconfigure(0, weight=0)
+        self.grid_rowconfigure(1, weight=1)
+        self.grid_rowconfigure(2, weight=0)
+        self.grid_columnconfigure(0, weight=1)
+
+        # Shared header (visible on all screens)
+        appbar = tk.Frame(
+            self,
+            bg=THEME["appbar_bg"],
+            highlightbackground=THEME["border"],
+            highlightthickness=1,
+        )
+        appbar.grid(row=0, column=0, sticky="ew")
+        appbar.columnconfigure(0, weight=1)
+        appbar.columnconfigure(1, weight=0)
+
+        brand_block = tk.Frame(appbar, bg=THEME["appbar_bg"])
+        brand_block.grid(
+            row=0,
+            column=0,
+            sticky="w",
+            padx=LAYOUT["appbar_pad_x"],
+            pady=LAYOUT["appbar_pad_y"],
+        )
+
+        tk.Label(
+            brand_block,
+            text=APP_TITLE,
+            font=FONTS["app_brand"],
+            bg=THEME["appbar_bg"],
+            fg=THEME["appbar_text"],
+        ).pack(anchor="w")
+
+        tk.Label(
+            brand_block,
+            text="Edge AI - Private on-device analysis",
+            font=FONTS["app_tagline"],
+            bg=THEME["appbar_bg"],
+            fg=THEME["appbar_muted"],
+        ).pack(anchor="w")
+
+        meta_block = tk.Frame(appbar, bg=THEME["appbar_bg"])
+        meta_block.grid(
+            row=0,
+            column=1,
+            sticky="e",
+            padx=LAYOUT["appbar_pad_x"],
+            pady=LAYOUT["appbar_pad_y"],
+        )
+
+        build_chip(meta_block, "Student Edition", bg="#1E293B", fg="#E2E8F0").pack(
+            side="right",
+            padx=(0, 8),
+        )
+        build_chip(meta_block, "Offline Ready", bg="#0B3B5F", fg="#E0F2FE").pack(
+            side="right", padx=(0, 8)
+        )
+
+        # Main body area: centered screen content lives here (between header/footer).
+        self.body_area = tk.Frame(self, bg=THEME["bg"])
+        self.body_area.grid(row=1, column=0, sticky="nsew")
+        self.body_area.rowconfigure(0, weight=1)
+        self.body_area.columnconfigure(0, weight=1)
+
+        # A simple container that holds all screens (no scrolling).
+        container = tk.Frame(self.body_area, bg=THEME["bg"])
+        container.grid(row=0, column=0, sticky="nsew")
         container.rowconfigure(0, weight=1)
         container.columnconfigure(0, weight=1)
 
+        # Shared footer (visible on all screens)
+        footer = tk.Frame(
+            self,
+            bg=THEME["footer_bg"],
+            highlightbackground=THEME["border"],
+            highlightthickness=1,
+        )
+        footer.grid(row=2, column=0, sticky="ew")
+        footer.columnconfigure(0, weight=1)
+        footer.columnconfigure(1, weight=0)
+
+        footer_left = tk.Frame(footer, bg=THEME["footer_bg"])
+        footer_left.grid(
+            row=0,
+            column=0,
+            sticky="w",
+            padx=LAYOUT["appbar_pad_x"],
+            pady=(6, 6),
+        )
+        tk.Label(
+            footer_left,
+            text=APP_TITLE,
+            font=FONTS["app_small"],
+            bg=THEME["footer_bg"],
+            fg=THEME["footer_text"],
+        ).pack(anchor="w")
+        tk.Label(
+            footer_left,
+            text="AI-powered plant diagnosis - Offline ready",
+            font=FONTS["body_small"],
+            bg=THEME["footer_bg"],
+            fg=THEME["footer_muted"],
+        ).pack(anchor="w")
+
+        tk.Label(
+            footer,
+            text="Student Edition",
+            font=FONTS["body_small"],
+            bg=THEME["footer_bg"],
+            fg=THEME["footer_muted"],
+        ).grid(
+            row=0,
+            column=1,
+            sticky="e",
+            padx=LAYOUT["appbar_pad_x"],
+            pady=(6, 6),
+        )
+
         # Store frames in a dictionary for easy navigation
         self.frames = {}
+        print("[UI] Initializing screens...")
         for FrameClass in (WelcomeScreen, HomeScreen, PreviewScreen, ResultScreen):
-            frame = FrameClass(parent=container, controller=self)
+            try:
+                frame = FrameClass(parent=container, controller=self)
+            except Exception as exc:
+                print(f"[UI] Failed to create {FrameClass.__name__}: {exc}")
+                raise
             self.frames[FrameClass.__name__] = frame
             frame.grid(row=0, column=0, sticky="nsew")
 
@@ -343,10 +782,11 @@ class App(tk.Tk):
 
     def show_frame(self, name: str):
         """Raise the selected frame to the top and let it refresh itself."""
+        print(f"[UI] Showing screen: {name}")
         frame = self.frames[name]
+        frame.tkraise()
         if hasattr(frame, "on_show"):
             frame.on_show()
-        frame.tkraise()
 
     def set_image_path(self, image_path: str):
         """Set the current image path for preview and prediction."""
@@ -365,91 +805,197 @@ class App(tk.Tk):
 
 class WelcomeScreen(BaseScreen):
     def __init__(self, parent, controller: App):
+        # Keep the welcome content centered for a balanced hero layout.
         super().__init__(parent, controller, center_vertically=True)
 
-        hero = Card(self.content, pad=30, bg=THEME["hero_bg"])
-        hero.grid(row=0, column=0, sticky="ew")
+        hero_row = tk.Frame(self.content, bg=THEME["bg"])
+        # Keep the hero area sized to its content (avoid vertical stretching).
+        hero_row.grid(row=0, column=0, sticky="ew")
+        hero_row.columnconfigure(0, weight=3)
+        hero_row.columnconfigure(1, weight=2)
+
+        hero = Card(hero_row, pad=32, bg=THEME["hero_bg"])
+        hero.grid(row=0, column=0, sticky="ew", padx=(0, 14))
         hero.columnconfigure(0, weight=1)
 
         tk.Label(
             hero,
-            text="Welcome",
-            font=FONTS["section_title"],
+            text="AI Plant Diagnostics",
+            font=FONTS["kicker"],
             bg=THEME["hero_bg"],
             fg=THEME["accent"],
-        ).pack(pady=(0, 8))
+        ).pack(anchor="w")
 
         tk.Label(
             hero,
             text=APP_TITLE,
-            font=FONTS["app_large"],
+            font=FONTS["hero_title"],
             bg=THEME["hero_bg"],
             fg=THEME["text"],
-            justify="center",
-        ).pack(pady=(0, 10))
+            justify="left",
+            anchor="w",
+            wraplength=LAYOUT["text_wrap_narrow"],
+        ).pack(anchor="w", pady=(10, 12))
 
         tk.Label(
             hero,
             text=(
-                "Detect indoor plant leaf diseases with a modern desktop interface "
-                "built for fast, reliable edge inference."
+                "A premium desktop experience for fast, accurate, and private "
+                "plant disease detection. Built for students, designed to impress."
             ),
-            font=FONTS["subtitle"],
+            font=FONTS["hero_subtitle"],
             bg=THEME["hero_bg"],
             fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
-            justify="center",
-        ).pack(pady=(0, 18))
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(0, 16))
+
+        chip_row = tk.Frame(hero, bg=THEME["hero_bg"])
+        chip_row.pack(anchor="w", pady=(0, 18))
+        build_chip(chip_row, "On-device AI").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Fast results").pack(side="left", padx=(0, 8))
+        build_chip(chip_row, "Private by design").pack(side="left")
 
         PrimaryButton(
             hero,
-            text="Get Started",
+            text="Start Diagnosis",
             command=lambda: controller.show_frame("HomeScreen"),
             width=18,
-        ).pack(pady=(0, 8))
+        ).pack(anchor="w", pady=(0, 12))
 
         tk.Label(
             hero,
-            text="No account needed. Upload an image to begin.",
+            text="No account required. Your images stay on this device.",
             font=FONTS["body"],
             bg=THEME["hero_bg"],
             fg=THEME["muted"],
-        ).pack()
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w")
+
+        info_stack = tk.Frame(hero_row, bg=THEME["bg"])
+        info_stack.grid(row=0, column=1, sticky="ew")
+        info_stack.columnconfigure(0, weight=1)
+
+        benefits = Card(info_stack)
+        benefits.grid(row=0, column=0, sticky="ew")
+        benefits.columnconfigure(0, weight=1)
+
+        tk.Label(
+            benefits,
+            text="What you get",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        benefits_list = [
+            "Premium diagnosis reports with modern UI.",
+            "Professional confidence scoring and guidance.",
+            "Support for invalid/non-leaf images.",
+            "Clear next steps to help the plant recover.",
+        ]
+        for item in benefits_list:
+            tk.Label(
+                benefits,
+                text=f"- {item}",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                justify="left",
+                anchor="w",
+                wraplength=LAYOUT["text_wrap_side"],
+            ).pack(fill="x", anchor="w", pady=(0, 4))
+
+        steps = Card(info_stack)
+        steps.grid(row=1, column=0, sticky="ew", pady=(16, 0))
+        steps.columnconfigure(0, weight=1)
+
+        tk.Label(
+            steps,
+            text="Three-step workflow",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        for step in [
+            "Upload a clear photo of one leaf.",
+            "Preview and confirm the image.",
+            "Review the diagnosis and advice.",
+        ]:
+            tk.Label(
+                steps,
+                text=f"- {step}",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                justify="left",
+                anchor="w",
+                wraplength=LAYOUT["text_wrap_side"],
+            ).pack(fill="x", anchor="w", pady=(0, 4))
 
 
 class HomeScreen(BaseScreen):
     def __init__(self, parent, controller: App):
-        super().__init__(parent, controller)
+        # Keep the start diagnosis content vertically balanced like Welcome.
+        super().__init__(parent, controller, center_vertically=True)
 
         header = build_page_header(
             self.content,
             title="Start Diagnosis",
             subtitle="Upload or capture a clear leaf photo to run the AI model.",
+            kicker="Diagnosis Workspace",
         )
         header.grid(row=0, column=0, sticky="ew")
+        # Keep the main row sized to content so cards don't grow vertically.
+        self.content.rowconfigure(1, weight=0)
 
-        action_card = Card(self.content)
-        action_card.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        # Main desktop-friendly layout: upload actions + guidance panel
+        main_row = tk.Frame(self.content, bg=THEME["bg"])
+        main_row.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        main_row.columnconfigure(0, weight=1, uniform="home_col")
+        main_row.columnconfigure(1, weight=1, uniform="home_col")
+        main_row.rowconfigure(0, weight=0)
+
+        left_col = tk.Frame(main_row, bg=THEME["bg"])
+        left_col.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        left_col.columnconfigure(0, weight=1)
+        left_col.rowconfigure(0, weight=0)
+        left_col.rowconfigure(1, weight=0)
+
+        right_col = tk.Frame(main_row, bg=THEME["bg"])
+        right_col.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        right_col.columnconfigure(0, weight=1)
+        right_col.rowconfigure(0, weight=0)
+        right_col.rowconfigure(1, weight=0)
+
+        action_card = Card(left_col)
+        action_card.grid(row=0, column=0, sticky="ew")
         action_card.columnconfigure(0, weight=1)
 
         tk.Label(
             action_card,
-            text="Choose how you want to add an image",
+            text="Upload a leaf image",
             font=FONTS["section_title"],
             bg=THEME["surface"],
             fg=THEME["text"],
-        ).pack(pady=(0, 8))
+        ).pack(anchor="w", pady=(0, 6))
 
         tk.Label(
             action_card,
-            text="Supported formats: JPG, PNG, JPEG, BMP",
+            text="Choose a clear photo of a single leaf for the most accurate diagnosis.",
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
-        ).pack(pady=(0, 18))
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        ).pack(fill="x", pady=(0, 14))
 
         button_row = tk.Frame(action_card, bg=THEME["surface"])
-        button_row.pack(fill="x")
+        button_row.pack(fill="x", pady=(0, 2))
         button_row.columnconfigure(0, weight=1)
         button_row.columnconfigure(1, weight=1)
 
@@ -467,18 +1013,116 @@ class HomeScreen(BaseScreen):
         )
         capture_btn.grid(row=0, column=1, sticky="ew", padx=(8, 0))
 
+        guide_card = Card(right_col)
+        guide_card.grid(row=0, column=0, sticky="ew")
+        guide_card.columnconfigure(0, weight=1)
+
         tk.Label(
-            self.content,
-            text=(
-                "Tip: Use a well-lit, close-up photo of a single leaf "
-                "for higher accuracy."
-            ),
+            guide_card,
+            text="Capture guidelines",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
+
+        tips = [
+            "Use a clear, well-lit image.",
+            "Keep one leaf centered and in focus.",
+            "Avoid shadows, glare, or clutter.",
+            "Supported: JPG, PNG, JPEG, BMP.",
+        ]
+        for tip in tips:
+            tk.Label(
+                guide_card,
+                text=f"- {tip}",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                justify="left",
+                wraplength=LAYOUT["text_wrap_side"],
+                anchor="w",
+            ).pack(fill="x", anchor="w", pady=(0, 3))
+
+        status_card = Card(left_col)
+        status_card.grid(row=1, column=0, sticky="ew", pady=(14, 0))
+        status_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            status_card,
+            text="Model readiness",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.class_count_label = tk.Label(
+            status_card,
+            text="Classes loaded: -",
             font=FONTS["body"],
-            bg=THEME["bg"],
+            bg=THEME["surface"],
             fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
-            justify="center",
-        ).grid(row=2, column=0, pady=(LAYOUT["section_gap"], 0))
+            anchor="w",
+        )
+        self.class_count_label.pack(anchor="w")
+
+        self.dataset_status_label = tk.Label(
+            status_card,
+            text="Dataset: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            anchor="w",
+        )
+        self.dataset_status_label.pack(anchor="w", pady=(4, 0))
+
+        self.model_status_label = tk.Label(
+            status_card,
+            text="Model file: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            anchor="w",
+        )
+        self.model_status_label.pack(anchor="w", pady=(4, 0))
+
+        tk.Label(
+            status_card,
+            text="Images are processed locally within the desktop app.",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(10, 0))
+
+        flow_card = Card(right_col)
+        flow_card.grid(row=1, column=0, sticky="ew", pady=(14, 0))
+        flow_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            flow_card,
+            text="What happens next",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        for step in [
+            "Preview the image to confirm clarity.",
+            "Run the AI model to analyze the leaf.",
+            "Review the diagnosis, confidence, and advice.",
+        ]:
+            tk.Label(
+                flow_card,
+                text=f"- {step}",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                justify="left",
+                wraplength=LAYOUT["text_wrap_side"],
+                anchor="w",
+            ).pack(fill="x", anchor="w", pady=(0, 3))
 
     def upload_image(self):
         """Open file dialog to select an image."""
@@ -495,57 +1139,74 @@ class HomeScreen(BaseScreen):
         self.controller.show_frame("PreviewScreen")
 
     def capture_image(self):
-        """Placeholder for camera capture (not implemented yet)."""
-        messagebox.showinfo(
-            "Not Implemented",
-            "Camera capture is not implemented yet. Please upload an image.",
-        )
+        """Capture an image using the device webcam."""
+        image_path, error_message = capture_image_from_camera()
+
+        if error_message:
+            messagebox.showwarning(
+                "Camera Unavailable",
+                (
+                    "We could not access the camera. "
+                    "Please check that a webcam is connected and available."
+                ),
+            )
+            print(f"[Camera] {error_message}")
+            return
+
+        if not image_path:
+            # User canceled the capture window; no further action needed.
+            return
+
+        self.controller.set_image_path(image_path)
+        self.controller.show_frame("PreviewScreen")
+
+    def on_show(self):
+        """Refresh model status indicators when returning to Home."""
+        class_count = len(CLASS_NAMES)
+        if class_count:
+            self.class_count_label.config(text=f"Classes loaded: {class_count}")
+            self.dataset_status_label.config(text="Dataset: ready")
+        else:
+            self.class_count_label.config(text="Classes loaded: unavailable")
+            self.dataset_status_label.config(text="Dataset: missing or empty")
+
+        if MODEL_PATH.exists():
+            self.model_status_label.config(text="Model file: ready")
+        else:
+            self.model_status_label.config(text="Model file: missing")
 
 
 class PreviewScreen(BaseScreen):
     def __init__(self, parent, controller: App):
         super().__init__(parent, controller)
         self.preview_photo = None
+        self._original_image = None
 
-        header = build_page_header(
+        self.header = build_page_header(
             self.content,
             title="Preview Image",
             subtitle="Confirm the selected image before running analysis.",
+            kicker="Image Review",
         )
-        header.grid(row=0, column=0, sticky="ew")
+        self.header.grid(row=0, column=0, sticky="ew")
+        # Keep preview/content rows sized to content (avoid vertical stretch).
+        for row_index in range(0, 5):
+            self.content.rowconfigure(row_index, weight=0)
 
+        # Row 2: Large image preview container (full width)
         preview_card = Card(self.content)
-        preview_card.grid(row=1, column=0, sticky="nsew", pady=(LAYOUT["section_gap"], 0))
+        preview_card.grid(row=1, column=0, sticky="ew", pady=(12, 0))
         preview_card.columnconfigure(0, weight=1)
-
-        tk.Label(
-            preview_card,
-            text="Selected Leaf Image",
-            font=FONTS["section_title"],
-            bg=THEME["surface"],
-            fg=THEME["text"],
-        ).pack(pady=(0, 10))
-
-        self.file_label = tk.Label(
-            preview_card,
-            text="Selected file: -",
-            font=FONTS["body"],
-            bg=THEME["surface"],
-            fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
-            justify="center",
-        )
-        self.file_label.pack(pady=(0, 12))
 
         self.preview_box = tk.Frame(
             preview_card,
-            bg=THEME["surface"],
-            highlightbackground=THEME["border"],
-            highlightthickness=1,
-            width=380,
+            bg=THEME["surface_alt"],
+            highlightbackground=THEME["border_strong"],
+            highlightthickness=2,
+            width=500,
             height=300,
         )
-        self.preview_box.pack(pady=(0, 12))
+        self.preview_box.pack(fill="x", expand=False, pady=(0, 8))
         self.preview_box.pack_propagate(False)
 
         self.image_label = tk.Label(
@@ -554,8 +1215,8 @@ class PreviewScreen(BaseScreen):
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
-            wraplength=300,
             justify="center",
+            anchor="center",
         )
 
         self.empty_state = tk.Frame(self.preview_box, bg=THEME["surface"])
@@ -570,11 +1231,11 @@ class PreviewScreen(BaseScreen):
 
         self.empty_subtitle = tk.Label(
             self.empty_state,
-            text="Upload a leaf photo to preview it here.",
+            text="Upload a clear leaf photo to review it here before analysis.",
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
-            wraplength=260,
+            wraplength=320,
             justify="center",
         )
         self.empty_subtitle.pack()
@@ -587,30 +1248,122 @@ class PreviewScreen(BaseScreen):
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
-            justify="center",
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
+            anchor="w",
         )
-        self.preview_note.pack()
+        self.preview_note.pack(fill="x")
 
-        action_row = tk.Frame(self.content, bg=THEME["bg"])
-        action_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
-        action_row.columnconfigure(0, weight=1)
-        action_row.columnconfigure(1, weight=1)
+        # Row 3: Image Review + Quality Checklist
+        self.info_row = tk.Frame(self.content, bg=THEME["bg"])
+        self.info_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        self.info_row.columnconfigure(0, weight=1)
+        self.info_row.columnconfigure(1, weight=1)
+
+        review_card = Card(self.info_row)
+        review_card.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        review_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            review_card,
+            text="Image Review",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        self.file_name_label = tk.Label(
+            review_card,
+            text="File name: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            justify="left",
+            wraplength=LAYOUT["text_wrap_side"],
+            anchor="w",
+        )
+        self.file_name_label.pack(fill="x", anchor="w")
+
+        self.file_size_label = tk.Label(
+            review_card,
+            text="File size: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            justify="left",
+            wraplength=LAYOUT["text_wrap_side"],
+            anchor="w",
+        )
+        self.file_size_label.pack(fill="x", anchor="w")
+
+        self.image_dim_label = tk.Label(
+            review_card,
+            text="Image size: -",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            justify="left",
+            wraplength=LAYOUT["text_wrap_side"],
+            anchor="w",
+        )
+        self.image_dim_label.pack(fill="x", anchor="w", pady=(0, 10))
+
+        checklist_card = Card(self.info_row)
+        checklist_card.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        checklist_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            checklist_card,
+            text="Quality Checklist",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        checklist = [
+            "Leaf is centered and fills most of the frame.",
+            "Photo is bright and in focus.",
+            "No heavy shadows or glare on the leaf.",
+            "Background is clean and uncluttered.",
+        ]
+        for item in checklist:
+            tk.Label(
+                checklist_card,
+                text=f"- {item}",
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                justify="left",
+                wraplength=LAYOUT["text_wrap_side"],
+                anchor="w",
+            ).pack(fill="x", anchor="w", pady=(0, 4))
+
+        # Row 4: Action buttons
+        self.action_row = tk.Frame(self.content, bg=THEME["bg"])
+        self.action_row.grid(row=3, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        # Ensure the action row has enough height so buttons don't collapse.
+        self.action_row.grid_rowconfigure(0, weight=1, minsize=48)
+        self.action_row.columnconfigure(0, weight=1)
+        self.action_row.columnconfigure(1, weight=1)
 
         SecondaryButton(
-            action_row,
+            self.action_row,
             text="Change Image",
             command=lambda: controller.show_frame("HomeScreen"),
         ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
 
         PrimaryButton(
-            action_row,
+            self.action_row,
             text="Analyze Image",
             command=self.analyze,
         ).grid(row=0, column=1, sticky="ew", padx=(8, 0))
 
+        # Resize the preview area when the window changes size.
+        self.controller.body_area.bind("<Configure>", self._on_resize)
+
     def on_show(self):
         """Refresh preview when the screen becomes visible."""
+        self._update_preview_layout()
         self.update_preview()
 
     def _show_empty_state(self, title: str, subtitle: str):
@@ -625,28 +1378,74 @@ class PreviewScreen(BaseScreen):
         self.image_label.config(image=self.preview_photo)
         self.image_label.pack(expand=True)
 
+    def _on_resize(self, _event):
+        """Keep the preview layout responsive to window size changes."""
+        self._update_preview_layout()
+
+    def _update_preview_layout(self):
+        """Update preview container size based on available body height."""
+        self.content.update_idletasks()
+        content_height = self.content.winfo_height()
+        if content_height <= 1:
+            return
+        # Reserve space for header, labels, info cards, and action row.
+        reserved = (
+            self.header.winfo_reqheight()
+            + self.preview_note.winfo_reqheight()
+            + self.info_row.winfo_reqheight()
+            + self.action_row.winfo_reqheight()
+        )
+        # Account for vertical gaps between sections.
+        gap_budget = (LAYOUT["section_gap"] * 3) + 32
+        available = content_height - reserved - gap_budget
+        # Use safe min/max caps so preview remains important but not oversized.
+        target_height = int(max(180, min(300, available)))
+        if target_height != self.preview_box.winfo_height():
+            self.preview_box.config(height=target_height)
+        self._refresh_preview_image()
+
+    def _refresh_preview_image(self):
+        """Resize the preview image to fit the current preview box."""
+        if not self._original_image or not PIL_AVAILABLE:
+            return
+        max_width = max(240, self.preview_box.winfo_width() - 24)
+        max_height = max(180, self.preview_box.winfo_height() - 24)
+        image = self._original_image.copy()
+        image.thumbnail((max_width, max_height))
+        self._show_image(image)
+
     def update_preview(self):
         """Show the selected image in the preview box."""
         source = self.controller.selected_image_path or ""
         path = Path(source) if source else None
 
         if path and path.is_file():
-            self.file_label.config(text=f"Selected file: {path.name}")
+            self.file_name_label.config(text=f"File name: {path.name}")
+            file_size_kb = path.stat().st_size / 1024
+            self.file_size_label.config(text=f"File size: {file_size_kb:.1f} KB")
         else:
-            self.file_label.config(text="Selected file: -")
+            self.file_name_label.config(text="File name: -")
+            self.file_size_label.config(text="File size: -")
 
         if path and path.is_file() and PIL_AVAILABLE:
-            image = Image.open(path).convert("RGB")
-            image.thumbnail((340, 260))
-            self._show_image(image)
+            self._original_image = Image.open(path).convert("RGB")
+            self.image_dim_label.config(
+                text=f"Image size: {self._original_image.width} x {self._original_image.height}px"
+            )
+            # Resize to fit the preview box while preserving aspect ratio.
+            self._refresh_preview_image()
             self.preview_note.config(text="Images are resized to 224x224 for analysis.")
         elif path and path.is_file() and not PIL_AVAILABLE:
+            self._original_image = None
+            self.image_dim_label.config(text="Image size: -")
             self._show_empty_state(
                 "Preview unavailable",
                 "Install Pillow to preview images: pip install Pillow",
             )
             self.preview_note.config(text="")
         else:
+            self._original_image = None
+            self.image_dim_label.config(text="Image size: -")
             self._show_empty_state(
                 "No image selected",
                 "Upload a leaf photo to preview it here.",
@@ -671,96 +1470,290 @@ class ResultScreen(BaseScreen):
             self.content,
             title="Diagnosis Result",
             subtitle="Review the prediction details and recommended next steps.",
+            kicker="Diagnosis Report",
         )
         header.grid(row=0, column=0, sticky="ew")
+        # Result area should size to content to avoid tall empty cards.
+        self.content.rowconfigure(1, weight=0)
 
-        self.result_card = Card(self.content, pad=24)
-        self.result_card.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
-        self.result_card.columnconfigure(0, weight=1)
+        result_wrapper = tk.Frame(self.content, bg=THEME["bg"])
+        result_wrapper.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        result_wrapper.columnconfigure(0, weight=1)
+        result_wrapper.rowconfigure(1, weight=0)
+
+        # Top hero banner for the result state
+        self.hero_card = Card(result_wrapper, pad=24, bg=THEME["surface_alt"])
+        self.hero_card.grid(row=0, column=0, sticky="ew")
+        self.hero_card.columnconfigure(0, weight=1)
+
+        self.hero_badge = tk.Label(
+            self.hero_card,
+            text="",
+            font=FONTS["chip"],
+            bg=THEME["chip_bg"],
+            fg=THEME["chip_fg"],
+            bd=0,
+            relief="flat",
+            highlightthickness=1,
+            highlightbackground=THEME["chip_border"],
+            padx=10,
+            pady=4,
+        )
+        self.hero_badge.pack(anchor="w", pady=(0, 8))
+
+        self.hero_title = tk.Label(
+            self.hero_card,
+            text="-",
+            font=FONTS["page_title"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+            justify="left",
+            anchor="w",
+        )
+        self.hero_title.pack(fill="x")
+
+        self.hero_subtitle = tk.Label(
+            self.hero_card,
+            text="",
+            font=FONTS["subtitle"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap"],
+            justify="left",
+            anchor="w",
+        )
+        self.hero_subtitle.pack(fill="x", pady=(6, 0))
+
+        # Success layout
+        self.success_frame = tk.Frame(result_wrapper, bg=THEME["bg"])
+        self.success_frame.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        self.success_frame.columnconfigure(0, weight=3, uniform="result")
+        self.success_frame.columnconfigure(1, weight=2, uniform="result")
+
+        self.diagnosis_card = Card(self.success_frame)
+        self.diagnosis_card.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        self.diagnosis_card.columnconfigure(0, weight=1)
 
         tk.Label(
-            self.result_card,
-            text="Result Summary",
+            self.diagnosis_card,
+            text="Detected Condition",
             font=FONTS["section_title"],
             bg=THEME["surface"],
             fg=THEME["text"],
-        ).pack(anchor="w")
+        ).pack(anchor="w", pady=(0, 6))
 
         self.disease_label = tk.Label(
-            self.result_card,
+            self.diagnosis_card,
             text="-",
-            font=FONTS["page_title"],
+            font=FONTS["display"],
             bg=THEME["surface"],
             fg=THEME["text"],
             anchor="w",
+            justify="left",
+            wraplength=LAYOUT["text_wrap_narrow"],
         )
-        self.disease_label.pack(fill="x", pady=(8, 4))
+        self.disease_label.pack(fill="x", pady=(0, 6))
 
         self.status_badge = tk.Label(
-            self.result_card,
+            self.diagnosis_card,
             text="",
-            font=FONTS["body"],
+            font=FONTS["chip"],
             bg=THEME["secondary"],
             fg=THEME["text"],
+            bd=0,
+            relief="flat",
+            highlightthickness=1,
+            highlightbackground=THEME["border"],
             padx=10,
             pady=4,
         )
         self.status_badge.pack(anchor="w", pady=(0, 12))
 
-        info_row = tk.Frame(self.result_card, bg=THEME["surface"])
-        info_row.pack(fill="x", pady=(0, 10))
-        info_row.columnconfigure(0, weight=1)
-        info_row.columnconfigure(1, weight=1)
+        tk.Label(
+            self.diagnosis_card,
+            text="Interpretation",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
 
-        self.confidence_label = tk.Label(
-            info_row,
-            text="Confidence: -",
+        self.interpretation_label = tk.Label(
+            self.diagnosis_card,
+            text="-",
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_narrow"],
+            justify="left",
             anchor="w",
         )
-        self.confidence_label.grid(row=0, column=0, sticky="w")
+        self.interpretation_label.pack(fill="x")
 
-        self.health_label = tk.Label(
-            info_row,
-            text="Health Status: -",
-            font=FONTS["body"],
-            bg=THEME["surface"],
-            fg=THEME["muted"],
-            anchor="w",
-        )
-        self.health_label.grid(row=0, column=1, sticky="w")
+        self.metrics_card = Card(self.success_frame)
+        self.metrics_card.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        self.metrics_card.columnconfigure(0, weight=1)
 
         tk.Label(
-            self.result_card,
+            self.metrics_card,
+            text="Key Metrics",
+            font=FONTS["section_title"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 8))
+
+        tk.Label(
+            self.metrics_card,
+            text="Confidence",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            anchor="w",
+        ).pack(anchor="w")
+
+        self.confidence_value = tk.Label(
+            self.metrics_card,
+            text="-",
+            font=FONTS["metric_big"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+            anchor="w",
+        )
+        self.confidence_value.pack(anchor="w", pady=(2, 10))
+
+        tk.Label(
+            self.metrics_card,
+            text="Health Status",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            anchor="w",
+        ).pack(anchor="w")
+
+        self.health_value = tk.Label(
+            self.metrics_card,
+            text="-",
+            font=FONTS["metric"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+            anchor="w",
+        )
+        self.health_value.pack(anchor="w", pady=(2, 0))
+
+        self.summary_note = tk.Label(
+            self.metrics_card,
+            text="Based on visible patterns in the uploaded image.",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap_side"],
+            justify="left",
+            anchor="w",
+        )
+        self.summary_note.pack(fill="x", anchor="w", pady=(10, 0))
+
+        self.advice_card = Card(self.success_frame)
+        self.advice_card.grid(row=1, column=0, columnspan=2, sticky="ew", pady=(16, 0))
+        self.advice_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            self.advice_card,
             text="Recommended Advice",
             font=FONTS["section_title"],
             bg=THEME["surface"],
             fg=THEME["text"],
-        ).pack(anchor="w", pady=(8, 6))
+        ).pack(anchor="w", pady=(0, 6))
 
         self.advice_label = tk.Label(
-            self.result_card,
+            self.advice_card,
             text="Advice: -",
             font=FONTS["body"],
             bg=THEME["surface"],
             fg=THEME["muted"],
             wraplength=LAYOUT["text_wrap"],
             justify="left",
+            anchor="w",
         )
         self.advice_label.pack(fill="x")
 
-        self.result_hint = tk.Label(
-            self.result_card,
+        # Fallback layout (matches the modern style)
+        self.fallback_frame = tk.Frame(result_wrapper, bg=THEME["bg"])
+        self.fallback_frame.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        self.fallback_frame.columnconfigure(0, weight=2)
+        self.fallback_frame.columnconfigure(1, weight=1)
+
+        self.fallback_summary_card = Card(self.fallback_frame, bg=THEME["warn_bg"])
+        self.fallback_summary_card.grid(row=0, column=0, sticky="new", padx=(0, 12))
+        self.fallback_summary_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            self.fallback_summary_card,
+            text="Why analysis was unavailable",
+            font=FONTS["section_title"],
+            bg=THEME["warn_bg"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
+
+        self.fallback_message = tk.Label(
+            self.fallback_summary_card,
             text="",
             font=FONTS["body"],
-            bg=THEME["surface"],
+            bg=THEME["warn_bg"],
             fg=THEME["muted"],
-            wraplength=LAYOUT["text_wrap"],
             justify="left",
+            wraplength=LAYOUT["text_wrap_narrow"],
+            anchor="w",
         )
-        self.result_hint.pack(fill="x", pady=(10, 0))
+        self.fallback_message.pack(fill="x", pady=(0, 12))
+
+        tk.Label(
+            self.fallback_summary_card,
+            text="Image review",
+            font=FONTS["section_title"],
+            bg=THEME["warn_bg"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
+
+        self.fallback_file_label = tk.Label(
+            self.fallback_summary_card,
+            text="File: -",
+            font=FONTS["body"],
+            bg=THEME["warn_bg"],
+            fg=THEME["muted"],
+            justify="left",
+            wraplength=LAYOUT["text_wrap_narrow"],
+            anchor="w",
+        )
+        self.fallback_file_label.pack(fill="x", anchor="w")
+
+        self.fallback_tips_card = Card(self.fallback_frame, bg=THEME["warn_bg"])
+        self.fallback_tips_card.grid(row=0, column=1, sticky="new", padx=(12, 0))
+        self.fallback_tips_card.columnconfigure(0, weight=1)
+
+        tk.Label(
+            self.fallback_tips_card,
+            text="How to get a better result",
+            font=FONTS["section_title"],
+            bg=THEME["warn_bg"],
+            fg=THEME["text"],
+        ).pack(anchor="w", pady=(0, 6))
+
+        self.fallback_tips = []
+        for _ in range(3):
+            tip_label = tk.Label(
+                self.fallback_tips_card,
+                text="",
+                font=FONTS["body"],
+                bg=THEME["warn_bg"],
+                fg=THEME["muted"],
+                justify="left",
+                wraplength=LAYOUT["text_wrap_side"],
+                anchor="w",
+            )
+            tip_label.pack(fill="x", anchor="w")
+            self.fallback_tips.append(tip_label)
+
+        # Hide fallback by default (success is the normal state)
+        self.fallback_frame.grid_remove()
 
         action_row = tk.Frame(self.content, bg=THEME["bg"])
         action_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
@@ -789,32 +1782,80 @@ class ResultScreen(BaseScreen):
             self.controller.selected_image_path
         )
 
-        disease_name = result["disease_name"].replace("_", " ").title()
-        is_error = result["disease_name"] == "Prediction Error"
-
-        self.disease_label.config(text=disease_name)
-        self.confidence_label.config(text=f"Confidence: {result['confidence']}")
-        self.health_label.config(text=f"Health Status: {result['health_status']}")
-        self.advice_label.config(text=result["advice"])
+        is_error = bool(result.get("is_error"))
 
         if is_error:
-            self.result_card.config(highlightbackground=THEME["error_fg"])
-            self.status_badge.config(text="Error", bg=THEME["error_bg"], fg=THEME["error_fg"])
-            self.result_hint.config(text="Check the model file path or try another image.")
+            # Show fallback UI and hide success UI
+            self.success_frame.grid_remove()
+            self.fallback_frame.grid()
+
+            self.hero_badge.config(
+                text="Analysis Unavailable",
+                bg=THEME["warn_badge_bg"],
+                fg=THEME["warn_fg"],
+            )
+            self.hero_title.config(text=result.get("title", "Analysis Unavailable"))
+            self.hero_subtitle.config(text=result.get("message", ""))
+
+            selected_path = Path(self.controller.selected_image_path) if self.controller.selected_image_path else None
+            if selected_path and selected_path.is_file():
+                self.fallback_file_label.config(text=f"File: {selected_path.name}")
+            else:
+                self.fallback_file_label.config(text="File: -")
+
+            tips = result.get("tips", [])
+            for index, tip_label in enumerate(self.fallback_tips):
+                tip_text = tips[index] if index < len(tips) else ""
+                tip_label.config(text=f"- {tip_text}" if tip_text else "")
+
         else:
-            self.result_card.config(highlightbackground=THEME["border"])
-            status = result.get("health_status", "").lower()
+            # Show success UI and hide fallback UI
+            self.fallback_frame.grid_remove()
+            self.success_frame.grid()
+
+            self.hero_badge.config(
+                text="Analysis Complete",
+                bg=THEME["chip_bg"],
+                fg=THEME["chip_fg"],
+            )
+            self.hero_title.config(text="Diagnosis Ready")
+            self.hero_subtitle.config(
+                text="Review the detected condition, confidence level, and recommended next steps."
+            )
+
+            disease_name = result["disease_name"].replace("_", " ").title()
+            self.disease_label.config(text=disease_name)
+            status_text = result.get("health_status", "")
+            confidence_text = result.get(
+                "confidence_display",
+                format_confidence(result.get("confidence_value", 0.0)),
+            )
+            self.confidence_value.config(text=confidence_text)
+            self.health_value.config(text=status_text)
+            self.advice_label.config(text=result["advice"])
+
+            status = status_text.lower()
             if "healthy" in status:
-                badge_bg = "#DFF3E3"
+                badge_bg = THEME["status_ok_bg"]
                 badge_fg = THEME["status_ok"]
                 badge_text = "Healthy"
+                interpretation = (
+                    "The model did not detect visible disease patterns on the leaf. "
+                    "Continue regular care and keep monitoring the plant."
+                )
             else:
-                badge_bg = "#FCEAD5"
+                badge_bg = THEME["status_warn_bg"]
                 badge_fg = THEME["status_warn"]
                 badge_text = "Needs Attention"
+                interpretation = (
+                    f"The model detected patterns consistent with {disease_name}. "
+                    "Review the advice below and monitor the plant closely."
+                )
 
             self.status_badge.config(text=badge_text, bg=badge_bg, fg=badge_fg)
-            self.result_hint.config(text="")
+            self.interpretation_label.config(text=interpretation)
+
+            # "What to do next" section removed per request.
 
 
 # -----------------------------
