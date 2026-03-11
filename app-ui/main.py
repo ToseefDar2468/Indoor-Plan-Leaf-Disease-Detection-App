@@ -8,6 +8,7 @@ import re
 import threading
 import time
 import tkinter as tk
+import json
 from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
@@ -40,8 +41,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 MODEL_PATH = BASE_DIR / "outputs" / "model_baseline.h5"
 DATASET_TRAIN_DIR = BASE_DIR / "dataset" / "train"
 CAPTURE_DIR = BASE_DIR / "outputs" / "captured"
+REPORTS_DIR = BASE_DIR / "outputs" / "reports"
+HISTORY_FILE = BASE_DIR / "outputs" / "scan_history.json"
 IMG_SIZE = (224, 224)
 TOP_PREDICTION_COUNT = 3
+MAX_HISTORY_ENTRIES = 50
 
 ANALYSIS_STEPS = [
     ("Preparing image...", 18),
@@ -710,6 +714,87 @@ def get_advice_for_class(disease_name: str) -> str:
     return str(profile.get("treatment", "Monitor the plant and consider basic treatment or expert advice."))
 
 
+def build_history_entry(result: dict) -> dict:
+    """Convert a result dictionary into a compact history entry."""
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    image_source = str(result.get("image_source", ""))
+    image_name = Path(image_source).name if image_source else "Unknown image"
+
+    return {
+        "id": datetime.now().strftime("%Y%m%d%H%M%S%f"),
+        "timestamp": timestamp,
+        "image_filename": image_name,
+        "predicted_class": str(result.get("display_name", result.get("disease_name", "-"))),
+        "confidence": str(result.get("confidence_display", "-")),
+        "confidence_value": float(result.get("confidence_value", 0.0)),
+        "health_status": str(result.get("health_status", "-")),
+        "top_predictions": list(result.get("top_predictions", [])),
+        "result": result,
+    }
+
+
+def build_report_text(result: dict) -> str:
+    """Create a professional text report for export."""
+    exported_at = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    image_source = str(result.get("image_source", ""))
+    image_name = Path(image_source).name if image_source else "Unknown image"
+    top_predictions = list(result.get("top_predictions", []))
+    disease_info = dict(result.get("disease_info", {}))
+    next_steps = list(result.get("next_steps", []))
+
+    lines = [
+        f"{APP_TITLE} - Diagnosis Report",
+        "=" * 64,
+        f"Exported At: {exported_at}",
+        f"Image File: {image_name}",
+        f"Predicted Class: {result.get('display_name', result.get('disease_name', '-'))}",
+        f"Confidence: {result.get('confidence_display', '-')}",
+        f"Health Status: {result.get('health_status', '-')}",
+        f"Health Score: {result.get('health_score', '-')}/100 - {result.get('health_score_label', '-')}",
+        "",
+        "Top 3 Predictions",
+        "-" * 64,
+    ]
+
+    if top_predictions:
+        for item in top_predictions:
+            lines.append(
+                f"{item.get('rank', '-')}. {item.get('display_name', '-')} - {item.get('confidence_display', '-')}"
+            )
+    else:
+        lines.append("No ranked predictions were available.")
+
+    lines.extend(
+        [
+            "",
+            "Interpretation",
+            "-" * 64,
+            str(result.get("interpretation", "-")),
+            "",
+            "Disease Information",
+            "-" * 64,
+            f"Description: {disease_info.get('description', '-')}",
+            f"Common Symptoms: {disease_info.get('symptoms', '-')}",
+            f"General Treatment: {disease_info.get('treatment', '-')}",
+            "",
+            "Recommended Advice",
+            "-" * 64,
+            str(result.get("advice", "-")),
+            "",
+            "What To Do Next",
+            "-" * 64,
+        ]
+    )
+
+    if next_steps:
+        for index, step in enumerate(next_steps, start=1):
+            lines.append(f"{index}. {step}")
+    else:
+        lines.append("No follow-up guidance was available.")
+
+    return "\n".join(lines) + "\n"
+
+
 # -----------------------------
 # UI helpers
 # -----------------------------
@@ -846,6 +931,38 @@ class SecondaryButton(tk.Button):
         )
         if width:
             self.config(width=width)
+        self.bind("<Enter>", self._on_enter)
+        self.bind("<Leave>", self._on_leave)
+
+    def _on_enter(self, _event):
+        self.config(bg=self.hover_bg)
+
+    def _on_leave(self, _event):
+        self.config(bg=self.default_bg)
+
+
+class AppBarButton(tk.Button):
+    """Compact button for navigation actions in the dark app header."""
+
+    def __init__(self, parent, text, command):
+        self.default_bg = "#172033"
+        self.hover_bg = "#22304A"
+        super().__init__(
+            parent,
+            text=text,
+            command=command,
+            font=FONTS["button_secondary"],
+            bg=self.default_bg,
+            fg=THEME["appbar_text"],
+            activebackground=self.hover_bg,
+            activeforeground=THEME["appbar_text"],
+            relief="flat",
+            bd=0,
+            highlightthickness=0,
+            padx=14,
+            pady=7,
+            cursor="hand2",
+        )
         self.bind("<Enter>", self._on_enter)
         self.bind("<Leave>", self._on_leave)
 
@@ -1140,6 +1257,8 @@ class App(tk.Tk):
         self.selected_image_path = ""
         self.prediction_result = {}
         self.current_frame_name = ""
+        self.history_entries: list[dict] = []
+        self.current_history_entry_id = ""
 
         # Shared layout: header (top), body (middle), footer (bottom).
         # Use grid to guarantee header/footer remain visible.
@@ -1200,6 +1319,11 @@ class App(tk.Tk):
         build_chip(meta_block, "Offline Ready", bg="#0B3B5F", fg="#E0F2FE").pack(
             side="right", padx=(0, 8)
         )
+        AppBarButton(
+            meta_block,
+            text="History",
+            command=lambda: self.show_frame("HistoryScreen"),
+        ).pack(side="right", padx=(0, 10))
 
         # Main body area: centered screen content lives here (between header/footer).
         self.body_area = tk.Frame(self, bg=THEME["bg"])
@@ -1264,7 +1388,14 @@ class App(tk.Tk):
         # Store frames in a dictionary for easy navigation
         self.frames = {}
         print("[UI] Initializing screens...")
-        for FrameClass in (WelcomeScreen, HomeScreen, PreviewScreen, AnalysisScreen, ResultScreen):
+        for FrameClass in (
+            WelcomeScreen,
+            HomeScreen,
+            PreviewScreen,
+            AnalysisScreen,
+            ResultScreen,
+            HistoryScreen,
+        ):
             try:
                 frame = FrameClass(parent=container, controller=self)
             except Exception as exc:
@@ -1273,6 +1404,7 @@ class App(tk.Tk):
             self.frames[FrameClass.__name__] = frame
             frame.grid(row=0, column=0, sticky="nsew")
 
+        self.load_history()
         self.show_frame("WelcomeScreen")
 
     def show_frame(self, name: str):
@@ -1313,6 +1445,88 @@ class App(tk.Tk):
             darkcolor=THEME["primary"],
             thickness=14,
         )
+
+    def load_history(self):
+        """Load persisted scan history from local JSON if available."""
+        if not HISTORY_FILE.exists():
+            self.history_entries = []
+            return
+
+        try:
+            data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                self.history_entries = data[:MAX_HISTORY_ENTRIES]
+            else:
+                self.history_entries = []
+        except Exception as exc:
+            print(f"[History] Warning: could not load history file: {exc}")
+            self.history_entries = []
+
+    def save_history(self):
+        """Persist scan history to local JSON storage."""
+        try:
+            HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
+            HISTORY_FILE.write_text(
+                json.dumps(self.history_entries[:MAX_HISTORY_ENTRIES], indent=2),
+                encoding="utf-8",
+            )
+        except Exception as exc:
+            print(f"[History] Warning: could not save history file: {exc}")
+
+    def add_history_entry(self, result: dict):
+        """Store a successful analysis in memory and on disk."""
+        if not result or bool(result.get("is_error")):
+            return
+
+        entry = build_history_entry(result)
+        self.history_entries.insert(0, entry)
+        self.history_entries = self.history_entries[:MAX_HISTORY_ENTRIES]
+        self.current_history_entry_id = entry["id"]
+        self.save_history()
+
+    def open_history_entry(self, entry_id: str):
+        """Load a previous analysis entry back into the result screen."""
+        for entry in self.history_entries:
+            if entry.get("id") == entry_id:
+                self.prediction_result = dict(entry.get("result", {}))
+                self.selected_image_path = str(
+                    self.prediction_result.get("image_source", self.selected_image_path)
+                )
+                self.current_history_entry_id = entry_id
+                self.show_frame("ResultScreen")
+                return
+        messagebox.showwarning(
+            "History Entry Missing",
+            "The selected history entry could not be opened.",
+        )
+
+    def export_current_report(self):
+        """Export the current diagnosis result to a readable text report."""
+        result = self.prediction_result or {}
+        if not result or bool(result.get("is_error")):
+            messagebox.showinfo(
+                "Export Unavailable",
+                "Only successful diagnosis results can be exported.",
+            )
+            return
+
+        try:
+            REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            image_name = Path(str(result.get("image_source", "report"))).stem or "report"
+            safe_name = re.sub(r"[^A-Za-z0-9_-]+", "_", image_name).strip("_") or "report"
+            report_path = REPORTS_DIR / f"{safe_name}_{timestamp}.txt"
+            report_path.write_text(build_report_text(result), encoding="utf-8")
+            messagebox.showinfo(
+                "Report Exported",
+                f"Diagnosis report saved successfully.\n\n{report_path}",
+            )
+        except Exception as exc:
+            print(f"[Report] Export failed: {exc}")
+            messagebox.showerror(
+                "Export Failed",
+                "The diagnosis report could not be exported. Please try again.",
+            )
 
 
 # -----------------------------
@@ -1378,6 +1592,13 @@ class WelcomeScreen(BaseScreen):
             hero,
             text="Start Diagnosis",
             command=lambda: controller.show_frame("HomeScreen"),
+            width=18,
+        ).pack(anchor="w", pady=(0, 12))
+
+        SecondaryButton(
+            hero,
+            text="View Scan History",
+            command=lambda: controller.show_frame("HistoryScreen"),
             width=18,
         ).pack(anchor="w", pady=(0, 12))
 
@@ -2277,6 +2498,8 @@ class AnalysisScreen(BaseScreen):
                 "Prediction worker did not return a result.",
                 self.controller.selected_image_path,
             )
+            self.controller.current_history_entry_id = ""
+            self.controller.add_history_entry(self.controller.prediction_result)
             self._analysis_after_id = self.after(
                 300,
                 lambda: self.controller.show_frame("ResultScreen"),
@@ -2287,6 +2510,242 @@ class AnalysisScreen(BaseScreen):
             ANALYSIS_TICK_MS,
             lambda: self._tick_analysis(token),
         )
+
+
+class HistoryScreen(BaseScreen):
+    def __init__(self, parent, controller: App):
+        super().__init__(parent, controller)
+
+        header = build_page_header(
+            self.content,
+            title="Scan History",
+            subtitle="Review recent AI diagnosis entries and reopen previous analysis reports.",
+            kicker="History",
+        )
+        header.grid(row=0, column=0, sticky="ew")
+        self.content.rowconfigure(1, weight=1)
+
+        summary_row = tk.Frame(self.content, bg=THEME["bg"])
+        summary_row.grid(row=1, column=0, sticky="ew", pady=(12, 0))
+        summary_row.columnconfigure(0, weight=1)
+        summary_row.columnconfigure(1, weight=1)
+
+        self.count_card = Card(summary_row, pad=18, bg=THEME["surface_alt"])
+        self.count_card.grid(row=0, column=0, sticky="ew", padx=(0, 10))
+        self.count_card.columnconfigure(0, weight=1)
+        tk.Label(
+            self.count_card,
+            text="Stored Entries",
+            font=FONTS["body_small"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+        ).pack(anchor="w")
+        self.history_count_label = tk.Label(
+            self.count_card,
+            text="0",
+            font=FONTS["metric_big"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+        )
+        self.history_count_label.pack(anchor="w", pady=(4, 0))
+
+        helper_card = Card(summary_row, pad=18)
+        helper_card.grid(row=0, column=1, sticky="ew", padx=(10, 0))
+        helper_card.columnconfigure(0, weight=1)
+        tk.Label(
+            helper_card,
+            text="How to use history",
+            font=FONTS["body_small"],
+            bg=THEME["surface"],
+            fg=THEME["muted"],
+        ).pack(anchor="w")
+        tk.Label(
+            helper_card,
+            text="Open any previous scan to review its diagnosis report again or export it later.",
+            font=FONTS["body"],
+            bg=THEME["surface"],
+            fg=THEME["text"],
+            wraplength=LAYOUT["text_wrap_side"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(4, 0))
+
+        history_shell = tk.Frame(self.content, bg=THEME["bg"])
+        history_shell.grid(row=2, column=0, sticky="nsew", pady=(LAYOUT["section_gap"], 0))
+        history_shell.rowconfigure(0, weight=1)
+        history_shell.columnconfigure(0, weight=1)
+        self.content.rowconfigure(2, weight=1)
+
+        self.history_canvas = tk.Canvas(
+            history_shell,
+            bg=THEME["bg"],
+            highlightthickness=0,
+            bd=0,
+            relief="flat",
+        )
+        self.history_canvas.grid(row=0, column=0, sticky="nsew")
+
+        self.history_scrollbar = tk.Scrollbar(
+            history_shell,
+            orient="vertical",
+            command=self.history_canvas.yview,
+        )
+        self.history_scrollbar.grid(row=0, column=1, sticky="ns", padx=(10, 0))
+        self.history_canvas.configure(yscrollcommand=self.history_scrollbar.set)
+
+        self.history_body = tk.Frame(self.history_canvas, bg=THEME["bg"])
+        self.history_body.columnconfigure(0, weight=1)
+        self.history_canvas_window = self.history_canvas.create_window(
+            (0, 0),
+            window=self.history_body,
+            anchor="nw",
+        )
+        self.history_body.bind("<Configure>", self._update_history_scroll_region)
+        self.history_canvas.bind("<Configure>", self._sync_history_scroll_width)
+        self.history_canvas.bind("<Enter>", self._bind_history_mousewheel)
+        self.history_canvas.bind("<Leave>", self._unbind_history_mousewheel)
+
+        self.empty_state = Card(self.history_body, pad=28, bg=THEME["surface_alt"])
+        self.empty_state.grid(row=0, column=0, sticky="ew")
+        tk.Label(
+            self.empty_state,
+            text="No scan history yet",
+            font=FONTS["section_title_large"],
+            bg=THEME["surface_alt"],
+            fg=THEME["text"],
+        ).pack(anchor="w")
+        tk.Label(
+            self.empty_state,
+            text="Run a diagnosis from the preview screen. Each successful analysis will appear here automatically.",
+            font=FONTS["body"],
+            bg=THEME["surface_alt"],
+            fg=THEME["muted"],
+            wraplength=LAYOUT["text_wrap"],
+            justify="left",
+            anchor="w",
+        ).pack(anchor="w", pady=(8, 0))
+
+        self.entries_frame = tk.Frame(self.history_body, bg=THEME["bg"])
+        self.entries_frame.grid(row=1, column=0, sticky="ew")
+        self.entries_frame.columnconfigure(0, weight=1)
+
+        action_row = tk.Frame(self.content, bg=THEME["bg"])
+        action_row.grid(row=3, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        action_row.columnconfigure(0, weight=1)
+        action_row.columnconfigure(1, weight=1)
+
+        PrimaryButton(
+            action_row,
+            text="Start New Scan",
+            command=lambda: controller.show_frame("HomeScreen"),
+        ).grid(row=0, column=0, sticky="ew", padx=(0, 8))
+
+        SecondaryButton(
+            action_row,
+            text="Back to Welcome",
+            command=lambda: controller.show_frame("WelcomeScreen"),
+        ).grid(row=0, column=1, sticky="ew", padx=(8, 0))
+
+    def on_show(self):
+        self.refresh_history()
+        self.history_canvas.yview_moveto(0.0)
+
+    def refresh_history(self):
+        """Render the latest saved analysis entries."""
+        for child in self.entries_frame.winfo_children():
+            child.destroy()
+
+        entries = list(self.controller.history_entries)
+        self.history_count_label.config(text=str(len(entries)))
+
+        if not entries:
+            self.empty_state.grid()
+            return
+
+        self.empty_state.grid_remove()
+
+        for index, entry in enumerate(entries):
+            card = Card(self.entries_frame, pad=18)
+            card.grid(row=index, column=0, sticky="ew", pady=(0, 12))
+            card.columnconfigure(0, weight=1)
+            card.columnconfigure(1, weight=0)
+
+            left = tk.Frame(card, bg=THEME["surface"])
+            left.grid(row=0, column=0, sticky="ew")
+            left.columnconfigure(0, weight=1)
+
+            tk.Label(
+                left,
+                text=str(entry.get("predicted_class", "-")),
+                font=FONTS["section_title_large"],
+                bg=THEME["surface"],
+                fg=THEME["text"],
+                wraplength=650,
+                justify="left",
+                anchor="w",
+            ).pack(anchor="w")
+
+            meta_text = (
+                f"{entry.get('timestamp', '-')} | "
+                f"{entry.get('image_filename', '-')} | "
+                f"{entry.get('confidence', '-')} | "
+                f"{entry.get('health_status', '-')}"
+            )
+            tk.Label(
+                left,
+                text=meta_text,
+                font=FONTS["body_small"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                wraplength=660,
+                justify="left",
+                anchor="w",
+            ).pack(anchor="w", pady=(6, 0))
+
+            top_predictions = list(entry.get("top_predictions", []))
+            if top_predictions:
+                summary = " | ".join(
+                    f"{item.get('rank', '-')}. {item.get('display_name', '-')} ({item.get('confidence_display', '-')})"
+                    for item in top_predictions[:TOP_PREDICTION_COUNT]
+                )
+            else:
+                summary = "Top predictions were not available for this entry."
+
+            tk.Label(
+                left,
+                text=summary,
+                font=FONTS["body"],
+                bg=THEME["surface"],
+                fg=THEME["muted"],
+                wraplength=660,
+                justify="left",
+                anchor="w",
+            ).pack(anchor="w", pady=(8, 0))
+
+            action_block = tk.Frame(card, bg=THEME["surface"])
+            action_block.grid(row=0, column=1, sticky="ne", padx=(16, 0))
+            PrimaryButton(
+                action_block,
+                text="Open Report",
+                command=lambda entry_id=entry.get("id", ""): self.controller.open_history_entry(entry_id),
+                width=14,
+            ).pack()
+
+    def _update_history_scroll_region(self, _event=None):
+        self.history_canvas.configure(scrollregion=self.history_canvas.bbox("all"))
+
+    def _sync_history_scroll_width(self, event):
+        self.history_canvas.itemconfigure(self.history_canvas_window, width=event.width)
+
+    def _bind_history_mousewheel(self, _event=None):
+        self.history_canvas.bind_all("<MouseWheel>", self._on_history_mousewheel)
+
+    def _unbind_history_mousewheel(self, _event=None):
+        self.history_canvas.unbind_all("<MouseWheel>")
+
+    def _on_history_mousewheel(self, event):
+        if self.controller.current_frame_name == self.__class__.__name__:
+            self.history_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
 
 class ResultScreen(BaseScreen):
@@ -2729,6 +3188,7 @@ class ResultScreen(BaseScreen):
         action_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
         action_row.columnconfigure(0, weight=1)
         action_row.columnconfigure(1, weight=1)
+        action_row.columnconfigure(2, weight=1)
 
         PrimaryButton(
             action_row,
@@ -2738,9 +3198,15 @@ class ResultScreen(BaseScreen):
 
         SecondaryButton(
             action_row,
+            text="Export Report",
+            command=controller.export_current_report,
+        ).grid(row=0, column=1, sticky="ew", padx=(8, 8))
+
+        SecondaryButton(
+            action_row,
             text="Back to Preview",
             command=lambda: controller.show_frame("PreviewScreen"),
-        ).grid(row=0, column=1, sticky="ew", padx=(8, 0))
+        ).grid(row=0, column=2, sticky="ew", padx=(8, 0))
 
     def on_show(self):
         """Update results when the screen becomes visible."""
