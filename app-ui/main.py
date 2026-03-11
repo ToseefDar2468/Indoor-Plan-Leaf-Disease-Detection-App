@@ -1707,13 +1707,44 @@ class PreviewScreen(BaseScreen):
             kicker="Image Review",
         )
         self.header.grid(row=0, column=0, sticky="ew")
-        # Keep preview/content rows sized to content (avoid vertical stretch).
-        for row_index in range(0, 5):
-            self.content.rowconfigure(row_index, weight=0)
+        self.content.rowconfigure(1, weight=1)
 
-        # Row 2: Large image preview container (full width)
-        preview_card = Card(self.content)
-        preview_card.grid(row=1, column=0, sticky="ew", pady=(12, 0))
+        preview_shell = tk.Frame(self.content, bg=THEME["bg"])
+        preview_shell.grid(row=1, column=0, sticky="nsew", pady=(12, 0))
+        preview_shell.rowconfigure(0, weight=1)
+        preview_shell.columnconfigure(0, weight=1)
+
+        self.preview_canvas = tk.Canvas(
+            preview_shell,
+            bg=THEME["bg"],
+            highlightthickness=0,
+            bd=0,
+            relief="flat",
+        )
+        self.preview_canvas.grid(row=0, column=0, sticky="nsew")
+
+        self.preview_scrollbar = tk.Scrollbar(
+            preview_shell,
+            orient="vertical",
+            command=self.preview_canvas.yview,
+        )
+        self.preview_scrollbar.grid(row=0, column=1, sticky="ns", padx=(10, 0))
+        self.preview_canvas.configure(yscrollcommand=self.preview_scrollbar.set)
+
+        self.preview_body = tk.Frame(self.preview_canvas, bg=THEME["bg"])
+        self.preview_body.columnconfigure(0, weight=1)
+        self.preview_canvas_window = self.preview_canvas.create_window(
+            (0, 0),
+            window=self.preview_body,
+            anchor="nw",
+        )
+        self.preview_body.bind("<Configure>", self._update_preview_scroll_region)
+        self.preview_canvas.bind("<Configure>", self._sync_preview_scroll_width)
+        self.preview_canvas.bind("<Enter>", self._bind_preview_mousewheel)
+        self.preview_canvas.bind("<Leave>", self._unbind_preview_mousewheel)
+
+        preview_card = Card(self.preview_body)
+        preview_card.grid(row=0, column=0, sticky="ew")
         preview_card.columnconfigure(0, weight=1)
 
         self.preview_box = tk.Frame(
@@ -1772,9 +1803,8 @@ class PreviewScreen(BaseScreen):
         )
         self.preview_note.pack(fill="x")
 
-        # Row 3: Image Review + Quality Checklist
-        self.info_row = tk.Frame(self.content, bg=THEME["bg"])
-        self.info_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
+        self.info_row = tk.Frame(self.preview_body, bg=THEME["bg"])
+        self.info_row.grid(row=1, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
         self.info_row.columnconfigure(0, weight=1)
         self.info_row.columnconfigure(1, weight=1)
 
@@ -1856,10 +1886,8 @@ class PreviewScreen(BaseScreen):
                 anchor="w",
             ).pack(fill="x", anchor="w", pady=(0, 4))
 
-        # Row 4: Action buttons
         self.action_row = tk.Frame(self.content, bg=THEME["bg"])
-        self.action_row.grid(row=3, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
-        # Ensure the action row has enough height so buttons don't collapse.
+        self.action_row.grid(row=2, column=0, sticky="ew", pady=(LAYOUT["section_gap"], 0))
         self.action_row.grid_rowconfigure(0, weight=1, minsize=48)
         self.action_row.columnconfigure(0, weight=1)
         self.action_row.columnconfigure(1, weight=1)
@@ -1881,6 +1909,7 @@ class PreviewScreen(BaseScreen):
 
     def on_show(self):
         """Refresh preview when the screen becomes visible."""
+        self.preview_canvas.yview_moveto(0.0)
         self._update_preview_layout()
         self.update_preview()
 
@@ -1906,18 +1935,14 @@ class PreviewScreen(BaseScreen):
         content_height = self.content.winfo_height()
         if content_height <= 1:
             return
-        # Reserve space for header, labels, info cards, and action row.
+
         reserved = (
             self.header.winfo_reqheight()
-            + self.preview_note.winfo_reqheight()
-            + self.info_row.winfo_reqheight()
             + self.action_row.winfo_reqheight()
         )
-        # Account for vertical gaps between sections.
-        gap_budget = (LAYOUT["section_gap"] * 3) + 32
+        gap_budget = (LAYOUT["section_gap"] * 2) + 24
         available = content_height - reserved - gap_budget
-        # Use safe min/max caps so preview remains important but not oversized.
-        target_height = int(max(180, min(300, available)))
+        target_height = int(max(180, min(260, available)))
         if target_height != self.preview_box.winfo_height():
             self.preview_box.config(height=target_height)
         self._refresh_preview_image()
@@ -1976,6 +2001,24 @@ class PreviewScreen(BaseScreen):
             messagebox.showinfo("No Image", "Please upload a valid image file first.")
             return
         self.controller.show_frame("AnalysisScreen")
+
+    def _update_preview_scroll_region(self, _event=None):
+        """Update preview canvas scroll bounds after content changes."""
+        self.preview_canvas.configure(scrollregion=self.preview_canvas.bbox("all"))
+
+    def _sync_preview_scroll_width(self, event):
+        """Keep the preview content width aligned with the visible canvas."""
+        self.preview_canvas.itemconfigure(self.preview_canvas_window, width=event.width)
+
+    def _bind_preview_mousewheel(self, _event=None):
+        self.preview_canvas.bind_all("<MouseWheel>", self._on_preview_mousewheel)
+
+    def _unbind_preview_mousewheel(self, _event=None):
+        self.preview_canvas.unbind_all("<MouseWheel>")
+
+    def _on_preview_mousewheel(self, event):
+        if self.controller.current_frame_name == self.__class__.__name__:
+            self.preview_canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
 
 class AnalysisScreen(BaseScreen):
