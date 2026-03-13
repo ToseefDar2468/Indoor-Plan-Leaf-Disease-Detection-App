@@ -30,7 +30,7 @@ class PreviewHeader extends StatelessWidget {
             Color(0xFFEAF5ED),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: AppShadows.card,
       ),

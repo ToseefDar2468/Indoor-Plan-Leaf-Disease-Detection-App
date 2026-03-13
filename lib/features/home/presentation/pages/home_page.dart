@@ -74,12 +74,12 @@ class _HomePageState extends State<HomePage> {
                         onScanPressed: () => _startScanFlow(context),
                       ),
                     ),
-                    const SizedBox(height: 18),
+                    const SizedBox(height: 14),
                     EntranceMotion(
                       delay: const Duration(milliseconds: 80),
-                      child: _ScanTipsCard(isCompact: isCompact),
+                      child: const _ScanTipsCard(),
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: 18),
                     FutureBuilder<List<ScanHistoryItem>>(
                       future: _recentScansFuture,
                       builder: (context, snapshot) {
@@ -488,47 +488,61 @@ class _HeroScanCta extends StatelessWidget {
 }
 
 class _ScanTipsCard extends StatelessWidget {
-  const _ScanTipsCard({
-    required this.isCompact,
-  });
-
-  final bool isCompact;
+  const _ScanTipsCard();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    const tipItems = <_TipTileData>[
+      _TipTileData(
+        icon: Icons.center_focus_strong_rounded,
+        title: 'Single leaf',
+        subtitle: 'Avoid cluttered backgrounds.',
+      ),
+      _TipTileData(
+        icon: Icons.wb_sunny_outlined,
+        title: 'Soft light',
+        subtitle: 'Natural light improves detail.',
+      ),
+      _TipTileData(
+        icon: Icons.flip_to_front_rounded,
+        title: 'Fill frame',
+        subtitle: 'Keep the symptom visible.',
+      ),
+    ];
 
     return SurfaceCard(
       color: AppColors.surfaceMuted,
-      padding: const EdgeInsets.all(18),
+      padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                width: 42,
-                height: 42,
+                width: 36,
+                height: 36,
                 decoration: BoxDecoration(
                   color: theme.colorScheme.primary.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 alignment: Alignment.center,
                 child: Icon(
                   Icons.tips_and_updates_outlined,
+                  size: 18,
                   color: theme.colorScheme.primary,
                 ),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       'Better scans, better results',
-                      style: theme.textTheme.titleMedium,
+                      style: theme.textTheme.titleSmall,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 3),
                     Text(
                       'Keep the image clean and focused.',
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -540,62 +554,77 @@ class _ScanTipsCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 14),
-          if (isCompact)
-            const Column(
-              children: [
-                _TipTile(
-                  icon: Icons.center_focus_strong_rounded,
-                  title: 'Single leaf',
-                  subtitle: 'Avoid cluttered backgrounds.',
-                ),
-                SizedBox(height: 10),
-                _TipTile(
-                  icon: Icons.wb_sunny_outlined,
-                  title: 'Soft light',
-                  subtitle: 'Natural light improves detail.',
-                ),
-                SizedBox(height: 10),
-                _TipTile(
-                  icon: Icons.flip_to_front_rounded,
-                  title: 'Fill the frame',
-                  subtitle: 'Keep the damaged area visible.',
-                ),
-              ],
-            )
-          else
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: const [
-                Expanded(
-                  child: _TipTile(
-                    icon: Icons.center_focus_strong_rounded,
-                    title: 'Single leaf',
-                    subtitle: 'Avoid cluttered backgrounds.',
+          const SizedBox(height: 10),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final useRow = constraints.maxWidth >= 380;
+
+              if (!useRow) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: tipItems
+                      .map(
+                        (item) => Padding(
+                          padding: EdgeInsets.only(
+                            bottom: item == tipItems.last ? 0 : 8,
+                          ),
+                          child: _TipTile(
+                            icon: item.icon,
+                            title: item.title,
+                            subtitle: item.subtitle,
+                          ),
+                        ),
+                      )
+                      .toList(growable: false),
+                );
+              }
+
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(
+                    child: _TipTile(
+                      icon: tipItems[0].icon,
+                      title: tipItems[0].title,
+                      subtitle: tipItems[0].subtitle,
+                    ),
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: _TipTile(
-                    icon: Icons.wb_sunny_outlined,
-                    title: 'Soft light',
-                    subtitle: 'Natural light improves detail.',
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _TipTile(
+                      icon: tipItems[1].icon,
+                      title: tipItems[1].title,
+                      subtitle: tipItems[1].subtitle,
+                    ),
                   ),
-                ),
-                SizedBox(width: 12),
-                Expanded(
-                  child: _TipTile(
-                    icon: Icons.flip_to_front_rounded,
-                    title: 'Fill frame',
-                    subtitle: 'Keep the symptom visible.',
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: _TipTile(
+                      icon: tipItems[2].icon,
+                      title: tipItems[2].title,
+                      subtitle: tipItems[2].subtitle,
+                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              );
+            },
+          ),
         ],
       ),
     );
   }
+}
+
+class _TipTileData {
+  const _TipTileData({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
 }
 
 class _TipTile extends StatelessWidget {
@@ -614,34 +643,56 @@ class _TipTile extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      constraints: const BoxConstraints(minHeight: 136),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         border: Border.all(color: theme.colorScheme.outlineVariant),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x06142018),
+            blurRadius: 8,
+            offset: Offset(0, 3),
+          ),
+        ],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Icon(
-            icon,
-            size: 18,
-            color: theme.colorScheme.primary,
+          Container(
+            width: 30,
+            height: 30,
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primary.withValues(alpha: 0.10),
+              borderRadius: BorderRadius.circular(9),
+            ),
+            alignment: Alignment.center,
+            child: Icon(
+              icon,
+              size: 16,
+              color: theme.colorScheme.primary,
+            ),
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           Text(
             title,
-            style: theme.textTheme.titleSmall,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.w700,
+            ),
             textAlign: TextAlign.center,
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 3),
           Text(
             subtitle,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
               color: AppColors.textSecondary,
+              height: 1.3,
             ),
           ),
         ],

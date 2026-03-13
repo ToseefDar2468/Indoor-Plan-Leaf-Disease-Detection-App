@@ -251,13 +251,13 @@ class _PreviewImageFrame extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(22),
+        borderRadius: BorderRadius.circular(20),
         boxShadow: AppShadows.card,
       ),
       child: Hero(
         tag: 'selected-image-${image.path}',
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(20),
           child: AspectRatio(
             aspectRatio: 1.02,
             child: Stack(

@@ -205,7 +205,7 @@ class _HistorySummaryCard extends StatelessWidget {
             Color(0xFFF8FBF8),
           ],
         ),
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(22),
         border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: AppShadows.card,
       ),

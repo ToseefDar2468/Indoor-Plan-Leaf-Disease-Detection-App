@@ -33,7 +33,7 @@ class HistoryListItem extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(22),
           child: Ink(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
@@ -44,7 +44,7 @@ class HistoryListItem extends StatelessWidget {
                   Color(0xFFF8FBF7),
                 ],
               ),
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(22),
               border: Border.all(color: theme.colorScheme.outlineVariant),
               boxShadow: AppShadows.card,
             ),

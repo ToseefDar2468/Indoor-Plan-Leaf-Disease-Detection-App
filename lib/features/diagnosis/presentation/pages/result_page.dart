@@ -218,7 +218,7 @@ class _ResultPageState extends State<ResultPage> {
                   Hero(
                     tag: 'selected-image-${image.path}',
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(22),
+                      borderRadius: BorderRadius.circular(20),
                       child: AspectRatio(
                         aspectRatio: 1.08,
                         child: Image.file(
@@ -371,6 +371,10 @@ class _ResultSummaryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final normalizedHealthStatus = result.healthStatus.trim().toLowerCase();
+    final normalizedStatusLabel = status.label.trim().toLowerCase();
+    final showHealthChip = normalizedHealthStatus.isNotEmpty &&
+        normalizedHealthStatus != normalizedStatusLabel;
 
     return SurfaceCard(
       borderRadius: AppRadii.cardLarge,
@@ -380,7 +384,7 @@ class _ResultSummaryCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(22),
+              borderRadius: BorderRadius.circular(20),
               boxShadow: AppShadows.card,
             ),
             child: Hero(
@@ -388,7 +392,7 @@ class _ResultSummaryCard extends StatelessWidget {
                   ? 'selected-image-${image!.path}'
                   : 'selected-image-missing',
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(22),
+                borderRadius: BorderRadius.circular(20),
                 child: AspectRatio(
                   aspectRatio: 1.04,
                   child: Stack(
@@ -467,12 +471,13 @@ class _ResultSummaryCard extends StatelessWidget {
             spacing: 8,
             runSpacing: 8,
             children: [
-              InfoChip(
-                label: result.healthStatus,
-                icon: Icons.favorite_outline_rounded,
-                backgroundColor: AppColors.surfaceTint,
-                foregroundColor: AppColors.textSecondary,
-              ),
+              if (showHealthChip)
+                InfoChip(
+                  label: result.healthStatus,
+                  icon: Icons.favorite_outline_rounded,
+                  backgroundColor: AppColors.surfaceTint,
+                  foregroundColor: AppColors.textSecondary,
+                ),
               InfoChip(
                 label: status.label,
                 icon: status.icon,

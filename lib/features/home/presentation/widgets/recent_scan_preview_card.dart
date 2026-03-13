@@ -29,7 +29,7 @@ class RecentScanPreviewCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(22),
           child: Ink(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -41,7 +41,7 @@ class RecentScanPreviewCard extends StatelessWidget {
                   Color(0xFFF7FBF7),
                 ],
               ),
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(22),
               border: Border.all(color: theme.colorScheme.outlineVariant),
               boxShadow: AppShadows.card,
             ),
