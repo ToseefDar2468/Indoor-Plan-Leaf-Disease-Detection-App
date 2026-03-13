@@ -22,3 +22,5 @@ Important note:
 - The Markdown file is the main source of truth.
 - The helper script creates a basic .docx file using Python standard libraries only.
 - If the project changes, update the Markdown first and then regenerate the .docx file.
+- The active documentation now describes the Flutter Android app as the main target.
+- Older desktop-focused documentation was preserved under `archive/docs_reference/`.

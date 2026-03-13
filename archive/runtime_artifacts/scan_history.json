@@ -1,0 +1,3123 @@
+[
+  {
+    "id": "20260312143437957533",
+    "timestamp": "2026-03-12 14:34:37",
+    "image_filename": "17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999998807907104,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999998807907104,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Bacterial_spot",
+        "display_name": "Tomato - Bacterial Spot",
+        "confidence": 8.501942971861354e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+        "confidence": 1.4607823839440925e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999998807907104,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999998807907104,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Bacterial_spot",
+          "display_name": "Tomato - Bacterial Spot",
+          "confidence": 8.501942971861354e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+          "confidence": 1.4607823839440925e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG"
+    }
+  },
+  {
+    "id": "20260311221153429429",
+    "timestamp": "2026-03-11 22:11:53",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311220219761042",
+    "timestamp": "2026-03-11 22:02:19",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311215936827201",
+    "timestamp": "2026-03-11 21:59:36",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311162133865833",
+    "timestamp": "2026-03-11 16:21:33",
+    "image_filename": "1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG",
+    "predicted_class": "Apple - Apple Scab",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___Late_blight",
+        "display_name": "Potato - Late Blight",
+        "confidence": 1.3229769710298989e-11,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Tomato___Leaf_Mold",
+        "display_name": "Tomato - Leaf Mold",
+        "confidence": 3.8066194619178206e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Apple_scab",
+      "display_name": "Apple - Apple Scab",
+      "predicted_index": 0,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Apple Scab. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___Late_blight",
+          "display_name": "Potato - Late Blight",
+          "confidence": 1.3229769710298989e-11,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Tomato___Leaf_Mold",
+          "display_name": "Tomato - Leaf Mold",
+          "confidence": 3.8066194619178206e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+        "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+        "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+        "next_steps": [
+          "Separate heavily affected leaves.",
+          "Keep the plant area clean and dry.",
+          "Track whether new leaves remain symptom-free."
+        ]
+      },
+      "next_steps": [
+        "Separate heavily affected leaves.",
+        "Keep the plant area clean and dry.",
+        "Track whether new leaves remain symptom-free."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG"
+    }
+  },
+  {
+    "id": "20260311161649790244",
+    "timestamp": "2026-03-11 16:16:49",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311161038401838",
+    "timestamp": "2026-03-11 16:10:38",
+    "image_filename": "17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999998807907104,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999998807907104,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Bacterial_spot",
+        "display_name": "Tomato - Bacterial Spot",
+        "confidence": 8.501942971861354e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+        "confidence": 1.4607823839440925e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999998807907104,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999998807907104,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Bacterial_spot",
+          "display_name": "Tomato - Bacterial Spot",
+          "confidence": 8.501942971861354e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+          "confidence": 1.4607823839440925e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": false,
+        "method": "Unavailable",
+        "version": 4,
+        "reason_code": "generation_failed",
+        "layer_name": "",
+        "original_path": "",
+        "overlay_path": "",
+        "message": "Visual explanation is currently unavailable for this result."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG"
+    }
+  },
+  {
+    "id": "20260311160851472250",
+    "timestamp": "2026-03-11 16:08:51",
+    "image_filename": "4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Black Rot",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "display_name": "Tomato - Septoria Leaf Spot",
+        "confidence": 5.71200191637998e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Strawberry___healthy",
+        "display_name": "Strawberry Healthy",
+        "confidence": 5.115734428413031e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Black_rot",
+      "display_name": "Apple - Black Rot",
+      "predicted_index": 1,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 28,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Black Rot. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Septoria_leaf_spot",
+          "display_name": "Tomato - Septoria Leaf Spot",
+          "confidence": 5.71200191637998e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Strawberry___healthy",
+          "display_name": "Strawberry Healthy",
+          "confidence": 5.115734428413031e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rot-style diseases often damage leaf tissue quickly and may be associated with dark lesions or decaying areas.",
+        "symptoms": "Darkened patches, tissue breakdown, circular lesions, and visible expansion of infected areas.",
+        "treatment": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+        "next_steps": [
+          "Trim infected tissue if practical.",
+          "Check watering frequency and drainage.",
+          "Monitor nearby leaves for rapid spread."
+        ]
+      },
+      "next_steps": [
+        "Trim infected tissue if practical.",
+        "Check watering frequency and drainage.",
+        "Monitor nearby leaves for rapid spread."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_160848_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_160848_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311160654757958",
+    "timestamp": "2026-03-11 16:06:54",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_160651_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_160651_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311160604176205",
+    "timestamp": "2026-03-11 16:06:04",
+    "image_filename": "4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG",
+    "predicted_class": "Apple Healthy",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9996799230575562,
+    "health_status": "Healthy",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___healthy",
+        "display_name": "Apple Healthy",
+        "confidence": 0.9996799230575562,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Soybean___healthy",
+        "display_name": "Soybean Healthy",
+        "confidence": 0.0003199417842552066,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___healthy",
+        "display_name": "Pepper Bell Healthy",
+        "confidence": 6.241584316057924e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___healthy",
+      "display_name": "Apple Healthy",
+      "predicted_index": 3,
+      "confidence_value": 0.9996799230575562,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Healthy",
+      "health_score": 97,
+      "health_score_label": "Strong",
+      "health_score_color": "#16A34A",
+      "advice": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+      "interpretation": "The AI model found the strongest match with Apple Healthy. This appears to be a high-risk result, which suggests the leaf does not show major visible disease patterns.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___healthy",
+          "display_name": "Apple Healthy",
+          "confidence": 0.9996799230575562,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Soybean___healthy",
+          "display_name": "Soybean Healthy",
+          "confidence": 0.0003199417842552066,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___healthy",
+          "display_name": "Pepper Bell Healthy",
+          "confidence": 6.241584316057924e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "The leaf does not show strong visual patterns associated with the trained disease classes.",
+        "symptoms": "Color is relatively uniform, tissue appears stable, and no major lesions or abnormal spots are visible.",
+        "treatment": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+        "next_steps": [
+          "Maintain the current care routine.",
+          "Monitor the plant over the next few days.",
+          "Retest only if new symptoms appear."
+        ]
+      },
+      "next_steps": [
+        "Maintain the current care routine.",
+        "Monitor the plant over the next few days.",
+        "Retest only if new symptoms appear."
+      ],
+      "explanation": {
+        "available": false,
+        "method": "Healthy Leaf Notice",
+        "version": 4,
+        "reason_code": "healthy_prediction",
+        "layer_name": "",
+        "detail_layer_name": "",
+        "original_path": "C:/Users/Hamza/Downloads/4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG",
+        "overlay_path": "",
+        "message": "No disease hotspot map is shown because the model predicted a healthy leaf. Attention overlays on healthy results can be misleading."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG"
+    }
+  },
+  {
+    "id": "20260311160534536358",
+    "timestamp": "2026-03-11 16:05:34",
+    "image_filename": "0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C.Rust 3762_180deg.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999910593032837,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999910593032837,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Peach___Bacterial_spot",
+        "display_name": "Peach - Bacterial Spot",
+        "confidence": 8.050873475440312e-06,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___Bacterial_spot",
+        "display_name": "Pepper Bell - Bacterial Spot",
+        "confidence": 8.440956094091234e-07,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999910593032837,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999910593032837,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Peach___Bacterial_spot",
+          "display_name": "Peach - Bacterial Spot",
+          "confidence": 8.050873475440312e-06,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___Bacterial_spot",
+          "display_name": "Pepper Bell - Bacterial Spot",
+          "confidence": 8.440956094091234e-07,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C_Rust_3762_180deg_20260311_160531_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C_Rust_3762_180deg_20260311_160531_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C.Rust 3762_180deg.JPG"
+    }
+  },
+  {
+    "id": "20260311160502585038",
+    "timestamp": "2026-03-11 16:05:02",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_160459_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_160459_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311160436851699",
+    "timestamp": "2026-03-11 16:04:36",
+    "image_filename": "0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099_new30degFlipLR.JPG",
+    "predicted_class": "Tomato - Tomato Mosaic Virus",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Tomato___Tomato_mosaic_virus",
+        "display_name": "Tomato - Tomato Mosaic Virus",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___healthy",
+        "display_name": "Potato Healthy",
+        "confidence": 4.034490189847029e-12,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___healthy",
+        "display_name": "Pepper Bell Healthy",
+        "confidence": 6.219744635776667e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Tomato___Tomato_mosaic_virus",
+      "display_name": "Tomato - Tomato Mosaic Virus",
+      "predicted_index": 36,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 22,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+      "interpretation": "The AI model matched the image most strongly with Tomato - Tomato Mosaic Virus. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Tomato___Tomato_mosaic_virus",
+          "display_name": "Tomato - Tomato Mosaic Virus",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___healthy",
+          "display_name": "Potato Healthy",
+          "confidence": 4.034490189847029e-12,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___healthy",
+          "display_name": "Pepper Bell Healthy",
+          "confidence": 6.219744635776667e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Virus-related classes often show color distortion, curling, or mosaic patterns rather than isolated fungal lesions.",
+        "symptoms": "Leaf curling, mosaic color variation, distortion, yellowing, and irregular growth.",
+        "treatment": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+        "next_steps": [
+          "Separate the plant from healthy specimens.",
+          "Inspect new leaves for distortion.",
+          "Sanitize hands and tools after handling."
+        ]
+      },
+      "next_steps": [
+        "Separate the plant from healthy specimens.",
+        "Inspect new leaves for distortion.",
+        "Sanitize hands and tools after handling."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG_2099_new30degFlipLR_20260311_160433_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG_2099_new30degFlipLR_20260311_160433_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311160420223514",
+    "timestamp": "2026-03-11 16:04:20",
+    "image_filename": "1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG",
+    "predicted_class": "Apple - Apple Scab",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___Late_blight",
+        "display_name": "Potato - Late Blight",
+        "confidence": 1.3229769710298989e-11,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Tomato___Leaf_Mold",
+        "display_name": "Tomato - Leaf Mold",
+        "confidence": 3.8066194619178206e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Apple_scab",
+      "display_name": "Apple - Apple Scab",
+      "predicted_index": 0,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Apple Scab. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___Late_blight",
+          "display_name": "Potato - Late Blight",
+          "confidence": 1.3229769710298989e-11,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Tomato___Leaf_Mold",
+          "display_name": "Tomato - Leaf Mold",
+          "confidence": 3.8066194619178206e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+        "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+        "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+        "next_steps": [
+          "Separate heavily affected leaves.",
+          "Keep the plant area clean and dry.",
+          "Track whether new leaves remain symptom-free."
+        ]
+      },
+      "next_steps": [
+        "Separate heavily affected leaves.",
+        "Keep the plant area clean and dry.",
+        "Track whether new leaves remain symptom-free."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 4,
+        "reason_code": "attention_map",
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_160417_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_160417_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG"
+    }
+  },
+  {
+    "id": "20260311155925440378",
+    "timestamp": "2026-03-11 15:59:25",
+    "image_filename": "4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG",
+    "predicted_class": "Apple Healthy",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9996799230575562,
+    "health_status": "Healthy",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___healthy",
+        "display_name": "Apple Healthy",
+        "confidence": 0.9996799230575562,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Soybean___healthy",
+        "display_name": "Soybean Healthy",
+        "confidence": 0.0003199417842552066,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___healthy",
+        "display_name": "Pepper Bell Healthy",
+        "confidence": 6.241584316057924e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___healthy",
+      "display_name": "Apple Healthy",
+      "predicted_index": 3,
+      "confidence_value": 0.9996799230575562,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Healthy",
+      "health_score": 97,
+      "health_score_label": "Strong",
+      "health_score_color": "#16A34A",
+      "advice": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+      "interpretation": "The AI model found the strongest match with Apple Healthy. This appears to be a high-risk result, which suggests the leaf does not show major visible disease patterns.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___healthy",
+          "display_name": "Apple Healthy",
+          "confidence": 0.9996799230575562,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Soybean___healthy",
+          "display_name": "Soybean Healthy",
+          "confidence": 0.0003199417842552066,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___healthy",
+          "display_name": "Pepper Bell Healthy",
+          "confidence": 6.241584316057924e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "The leaf does not show strong visual patterns associated with the trained disease classes.",
+        "symptoms": "Color is relatively uniform, tissue appears stable, and no major lesions or abnormal spots are visible.",
+        "treatment": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+        "next_steps": [
+          "Maintain the current care routine.",
+          "Monitor the plant over the next few days.",
+          "Retest only if new symptoms appear."
+        ]
+      },
+      "next_steps": [
+        "Maintain the current care routine.",
+        "Monitor the plant over the next few days.",
+        "Retest only if new symptoms appear."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 3,
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL_5921_20260311_155922_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL_5921_20260311_155922_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/4c4358f8-03ad-4d68-be74-d769ab728ef1___RS_HL 5921.JPG"
+    }
+  },
+  {
+    "id": "20260311155828412114",
+    "timestamp": "2026-03-11 15:58:28",
+    "image_filename": "1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG",
+    "predicted_class": "Apple - Apple Scab",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___Late_blight",
+        "display_name": "Potato - Late Blight",
+        "confidence": 1.3229769710298989e-11,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Tomato___Leaf_Mold",
+        "display_name": "Tomato - Leaf Mold",
+        "confidence": 3.8066194619178206e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Apple_scab",
+      "display_name": "Apple - Apple Scab",
+      "predicted_index": 0,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Apple Scab. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___Late_blight",
+          "display_name": "Potato - Late Blight",
+          "confidence": 1.3229769710298989e-11,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Tomato___Leaf_Mold",
+          "display_name": "Tomato - Leaf Mold",
+          "confidence": 3.8066194619178206e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+        "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+        "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+        "next_steps": [
+          "Separate heavily affected leaves.",
+          "Keep the plant area clean and dry.",
+          "Track whether new leaves remain symptom-free."
+        ]
+      },
+      "next_steps": [
+        "Separate heavily affected leaves.",
+        "Keep the plant area clean and dry.",
+        "Track whether new leaves remain symptom-free."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 3,
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_155825_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_155825_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG"
+    }
+  },
+  {
+    "id": "20260311155748175239",
+    "timestamp": "2026-03-11 15:57:48",
+    "image_filename": "4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Black Rot",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "display_name": "Tomato - Septoria Leaf Spot",
+        "confidence": 5.71200191637998e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Strawberry___healthy",
+        "display_name": "Strawberry Healthy",
+        "confidence": 5.115734428413031e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Black_rot",
+      "display_name": "Apple - Black Rot",
+      "predicted_index": 1,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 28,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Black Rot. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Septoria_leaf_spot",
+          "display_name": "Tomato - Septoria Leaf Spot",
+          "confidence": 5.71200191637998e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Strawberry___healthy",
+          "display_name": "Strawberry Healthy",
+          "confidence": 5.115734428413031e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rot-style diseases often damage leaf tissue quickly and may be associated with dark lesions or decaying areas.",
+        "symptoms": "Darkened patches, tissue breakdown, circular lesions, and visible expansion of infected areas.",
+        "treatment": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+        "next_steps": [
+          "Trim infected tissue if practical.",
+          "Check watering frequency and drainage.",
+          "Monitor nearby leaves for rapid spread."
+        ]
+      },
+      "next_steps": [
+        "Trim infected tissue if practical.",
+        "Check watering frequency and drainage.",
+        "Monitor nearby leaves for rapid spread."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Refined Grad-CAM Attention Map",
+        "version": 3,
+        "layer_name": "conv2d_2",
+        "detail_layer_name": "conv2d_1",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_155745_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_155745_gradcam.png",
+        "message": "This attention map highlights image regions that influenced the model most during prediction. It is not exact lesion segmentation."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311154904129944",
+    "timestamp": "2026-03-11 15:49:04",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_154901_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_154901_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311154845882409",
+    "timestamp": "2026-03-11 15:48:45",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_154843_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_154843_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311154349154784",
+    "timestamp": "2026-03-11 15:43:49",
+    "image_filename": "17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999998807907104,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999998807907104,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Bacterial_spot",
+        "display_name": "Tomato - Bacterial Spot",
+        "confidence": 8.501942971861354e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+        "confidence": 1.4607823839440925e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999998807907104,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999998807907104,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Bacterial_spot",
+          "display_name": "Tomato - Bacterial Spot",
+          "confidence": 8.501942971861354e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+          "confidence": 1.4607823839440925e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C_Rust_3776_newGRR_20260311_154345_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C_Rust_3776_newGRR_20260311_154345_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG"
+    }
+  },
+  {
+    "id": "20260311152500543750",
+    "timestamp": "2026-03-11 15:25:00",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_152457_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_152457_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311152050918461",
+    "timestamp": "2026-03-11 15:20:50",
+    "image_filename": "17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999998807907104,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999998807907104,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Bacterial_spot",
+        "display_name": "Tomato - Bacterial Spot",
+        "confidence": 8.501942971861354e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+        "confidence": 1.4607823839440925e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999998807907104,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999998807907104,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Bacterial_spot",
+          "display_name": "Tomato - Bacterial Spot",
+          "confidence": 8.501942971861354e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+          "confidence": 1.4607823839440925e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C_Rust_3776_newGRR_20260311_152047_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C_Rust_3776_newGRR_20260311_152047_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG"
+    }
+  },
+  {
+    "id": "20260311152031822682",
+    "timestamp": "2026-03-11 15:20:31",
+    "image_filename": "4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Black Rot",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Septoria_leaf_spot",
+        "display_name": "Tomato - Septoria Leaf Spot",
+        "confidence": 5.71200191637998e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Strawberry___healthy",
+        "display_name": "Strawberry Healthy",
+        "confidence": 5.115734428413031e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Black_rot",
+      "display_name": "Apple - Black Rot",
+      "predicted_index": 1,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 28,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Black Rot. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Septoria_leaf_spot",
+          "display_name": "Tomato - Septoria Leaf Spot",
+          "confidence": 5.71200191637998e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Strawberry___healthy",
+          "display_name": "Strawberry Healthy",
+          "confidence": 5.115734428413031e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rot-style diseases often damage leaf tissue quickly and may be associated with dark lesions or decaying areas.",
+        "symptoms": "Darkened patches, tissue breakdown, circular lesions, and visible expansion of infected areas.",
+        "treatment": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+        "next_steps": [
+          "Trim infected tissue if practical.",
+          "Check watering frequency and drainage.",
+          "Monitor nearby leaves for rapid spread."
+        ]
+      },
+      "next_steps": [
+        "Trim infected tissue if practical.",
+        "Check watering frequency and drainage.",
+        "Monitor nearby leaves for rapid spread."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_152028_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE_S_3020_new30degFlipLR_20260311_152028_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/4c42eeae-508c-4ccd-b2d8-b720808bc28c___JR_FrgE.S 3020_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311152016097359",
+    "timestamp": "2026-03-11 15:20:16",
+    "image_filename": "0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099_new30degFlipLR.JPG",
+    "predicted_class": "Tomato - Tomato Mosaic Virus",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Tomato___Tomato_mosaic_virus",
+        "display_name": "Tomato - Tomato Mosaic Virus",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___healthy",
+        "display_name": "Potato Healthy",
+        "confidence": 4.034490189847029e-12,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___healthy",
+        "display_name": "Pepper Bell Healthy",
+        "confidence": 6.219744635776667e-14,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Tomato___Tomato_mosaic_virus",
+      "display_name": "Tomato - Tomato Mosaic Virus",
+      "predicted_index": 36,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 22,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+      "interpretation": "The AI model matched the image most strongly with Tomato - Tomato Mosaic Virus. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Tomato___Tomato_mosaic_virus",
+          "display_name": "Tomato - Tomato Mosaic Virus",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___healthy",
+          "display_name": "Potato Healthy",
+          "confidence": 4.034490189847029e-12,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___healthy",
+          "display_name": "Pepper Bell Healthy",
+          "confidence": 6.219744635776667e-14,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Virus-related classes often show color distortion, curling, or mosaic patterns rather than isolated fungal lesions.",
+        "symptoms": "Leaf curling, mosaic color variation, distortion, yellowing, and irregular growth.",
+        "treatment": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+        "next_steps": [
+          "Separate the plant from healthy specimens.",
+          "Inspect new leaves for distortion.",
+          "Sanitize hands and tools after handling."
+        ]
+      },
+      "next_steps": [
+        "Separate the plant from healthy specimens.",
+        "Inspect new leaves for distortion.",
+        "Sanitize hands and tools after handling."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG_2099_new30degFlipLR_20260311_152012_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG_2099_new30degFlipLR_20260311_152012_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/0ce34f26-3bd6-420e-ba31-0373b465f267___PSU_CG 2099_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311151955083617",
+    "timestamp": "2026-03-11 15:19:55",
+    "image_filename": "0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C.Rust 3762_180deg.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999910593032837,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999910593032837,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Peach___Bacterial_spot",
+        "display_name": "Peach - Bacterial Spot",
+        "confidence": 8.050873475440312e-06,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Pepper,_bell___Bacterial_spot",
+        "display_name": "Pepper Bell - Bacterial Spot",
+        "confidence": 8.440956094091234e-07,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 0.9999910593032837,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999910593032837,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Peach___Bacterial_spot",
+          "display_name": "Peach - Bacterial Spot",
+          "confidence": 8.050873475440312e-06,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Pepper,_bell___Bacterial_spot",
+          "display_name": "Pepper Bell - Bacterial Spot",
+          "confidence": 8.440956094091234e-07,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "version": 2,
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C_Rust_3762_180deg_20260311_151952_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C_Rust_3762_180deg_20260311_151952_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/0cd24b0c-0a9d-483f-8734-5c08988e029f___FREC_C.Rust 3762_180deg.JPG"
+    }
+  },
+  {
+    "id": "20260311151155922354",
+    "timestamp": "2026-03-11 15:11:55",
+    "image_filename": "1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG",
+    "predicted_class": "Apple - Apple Scab",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Potato___Late_blight",
+        "display_name": "Potato - Late Blight",
+        "confidence": 1.3229769710298989e-11,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Tomato___Leaf_Mold",
+        "display_name": "Tomato - Leaf Mold",
+        "confidence": 3.8066194619178206e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Apple_scab",
+      "display_name": "Apple - Apple Scab",
+      "predicted_index": 0,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Apple Scab. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Potato___Late_blight",
+          "display_name": "Potato - Late Blight",
+          "confidence": 1.3229769710298989e-11,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Tomato___Leaf_Mold",
+          "display_name": "Tomato - Leaf Mold",
+          "confidence": 3.8066194619178206e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+        "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+        "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+        "next_steps": [
+          "Separate heavily affected leaves.",
+          "Keep the plant area clean and dry.",
+          "Track whether new leaves remain symptom-free."
+        ]
+      },
+      "next_steps": [
+        "Separate heavily affected leaves.",
+        "Keep the plant area clean and dry.",
+        "Track whether new leaves remain symptom-free."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_151152_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab_3450_270deg_20260311_151152_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/1a41bab0-45e0-4dda-a798-9bf4a998f1b6___FREC_Scab 3450_270deg.JPG"
+    }
+  },
+  {
+    "id": "20260311151109108897",
+    "timestamp": "2026-03-11 15:11:09",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "predicted_index": 2,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_151105_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C_Rust_9830_new30degFlipLR_20260311_151105_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311151027851989",
+    "timestamp": "2026-03-11 15:10:27",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "predicted_index": 5,
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "explanation": {
+        "available": true,
+        "method": "Grad-CAM",
+        "layer_name": "conv2d_2",
+        "original_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_151024_original.png",
+        "overlay_path": "D:\\personal\\indoor-plant-disease-detection\\outputs\\explanations\\67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd_M_5009_20260311_151024_gradcam.png",
+        "message": "Highlighted areas represent regions the model focused on most during prediction."
+      },
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311145824153035",
+    "timestamp": "2026-03-11 14:58:24",
+    "image_filename": "17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "99.9% (High)",
+    "confidence_value": 0.9999998807907104,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 0.9999998807907104,
+        "confidence_display": "99.9%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Tomato___Bacterial_spot",
+        "display_name": "Tomato - Bacterial Spot",
+        "confidence": 8.501942971861354e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+        "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+        "confidence": 1.4607823839440925e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "confidence_value": 0.9999998807907104,
+      "confidence_display": "99.9% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 37,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 0.9999998807907104,
+          "confidence_display": "99.9%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Tomato___Bacterial_spot",
+          "display_name": "Tomato - Bacterial Spot",
+          "confidence": 8.501942971861354e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+          "display_name": "Corn Maize - Cercospora Leaf Spot Gray Leaf Spot",
+          "confidence": 1.4607823839440925e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/17b9f64c-4660-424f-9c8e-d9a49654e512___FREC_C.Rust 3776_newGRR.JPG"
+    }
+  },
+  {
+    "id": "20260311145723782025",
+    "timestamp": "2026-03-11 14:57:23",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  },
+  {
+    "id": "20260311145144161695",
+    "timestamp": "2026-03-11 14:51:44",
+    "image_filename": "20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG",
+    "predicted_class": "Apple - Cedar Apple Rust",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Apple___Cedar_apple_rust",
+        "display_name": "Apple - Cedar Apple Rust",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Apple___Black_rot",
+        "display_name": "Apple - Black Rot",
+        "confidence": 5.061369279246719e-08,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Apple___Apple_scab",
+        "display_name": "Apple - Apple Scab",
+        "confidence": 2.333486959216202e-09,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Apple___Cedar_apple_rust",
+      "display_name": "Apple - Cedar Apple Rust",
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 36,
+      "health_score_label": "Critical",
+      "health_score_color": "#DC2626",
+      "advice": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+      "interpretation": "The AI model matched the image most strongly with Apple - Cedar Apple Rust. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Apple___Cedar_apple_rust",
+          "display_name": "Apple - Cedar Apple Rust",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Apple___Black_rot",
+          "display_name": "Apple - Black Rot",
+          "confidence": 5.061369279246719e-08,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Apple___Apple_scab",
+          "display_name": "Apple - Apple Scab",
+          "confidence": 2.333486959216202e-09,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+        "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+        "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+        "next_steps": [
+          "Inspect both sides of the leaf.",
+          "Dispose of infected foliage safely.",
+          "Reduce moisture sitting on leaves."
+        ]
+      },
+      "next_steps": [
+        "Inspect both sides of the leaf.",
+        "Dispose of infected foliage safely.",
+        "Reduce moisture sitting on leaves."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/20ef08f2-96ae-4148-942c-3d7708cd94d8___FREC_C.Rust 9830_new30degFlipLR.JPG"
+    }
+  },
+  {
+    "id": "20260311145057862611",
+    "timestamp": "2026-03-11 14:50:57",
+    "image_filename": "67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG",
+    "predicted_class": "Cherry Including Sour - Powdery Mildew",
+    "confidence": "100.0% (High)",
+    "confidence_value": 1.0,
+    "health_status": "Needs Attention",
+    "top_predictions": [
+      {
+        "rank": 1,
+        "class_name": "Cherry_(including_sour)___Powdery_mildew",
+        "display_name": "Cherry Including Sour - Powdery Mildew",
+        "confidence": 1.0,
+        "confidence_display": "100.0%",
+        "level": "High"
+      },
+      {
+        "rank": 2,
+        "class_name": "Squash___Powdery_mildew",
+        "display_name": "Squash - Powdery Mildew",
+        "confidence": 1.9715850588415684e-13,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      },
+      {
+        "rank": 3,
+        "class_name": "Peach___healthy",
+        "display_name": "Peach Healthy",
+        "confidence": 2.535201043995398e-19,
+        "confidence_display": "0.0%",
+        "level": "Low"
+      }
+    ],
+    "result": {
+      "is_error": false,
+      "disease_name": "Cherry_(including_sour)___Powdery_mildew",
+      "display_name": "Cherry Including Sour - Powdery Mildew",
+      "confidence_value": 1.0,
+      "confidence_display": "100.0% (High)",
+      "health_status": "Needs Attention",
+      "health_score": 46,
+      "health_score_label": "At Risk",
+      "health_score_color": "#F97316",
+      "advice": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+      "interpretation": "The AI model matched the image most strongly with Cherry Including Sour - Powdery Mildew. This is a high-confidence diagnosis based on learned visual patterns such as spots, lesions, discoloration, or texture changes.",
+      "top_predictions": [
+        {
+          "rank": 1,
+          "class_name": "Cherry_(including_sour)___Powdery_mildew",
+          "display_name": "Cherry Including Sour - Powdery Mildew",
+          "confidence": 1.0,
+          "confidence_display": "100.0%",
+          "level": "High"
+        },
+        {
+          "rank": 2,
+          "class_name": "Squash___Powdery_mildew",
+          "display_name": "Squash - Powdery Mildew",
+          "confidence": 1.9715850588415684e-13,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        },
+        {
+          "rank": 3,
+          "class_name": "Peach___healthy",
+          "display_name": "Peach Healthy",
+          "confidence": 2.535201043995398e-19,
+          "confidence_display": "0.0%",
+          "level": "Low"
+        }
+      ],
+      "disease_info": {
+        "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+        "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+        "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+        "next_steps": [
+          "Trim visibly infected leaves.",
+          "Increase spacing and airflow around the plant.",
+          "Avoid wetting the leaf surface repeatedly."
+        ]
+      },
+      "next_steps": [
+        "Trim visibly infected leaves.",
+        "Increase spacing and airflow around the plant.",
+        "Avoid wetting the leaf surface repeatedly."
+      ],
+      "image_source": "C:/Users/Hamza/Downloads/67671558-ae51-4cb1-9a17-06b46bce2059___FREC_Pwd.M 5009.JPG"
+    }
+  }
+]

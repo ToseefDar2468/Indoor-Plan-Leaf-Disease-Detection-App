@@ -628,10 +628,7 @@ def predict_disease(image_path: str) -> dict:
         model = load_model()
 
         # Load and preprocess the image
-        image = Image.open(image_path).convert("RGB")
-        image = image.resize(IMG_SIZE)
-        image_array = np.asarray(image, dtype=np.float32) / 255.0
-        image_array = np.expand_dims(image_array, axis=0)  # (1, 224, 224, 3)
+        _, image_array = load_image_for_inference(image_path)
 
         # Run prediction
         preds = model.predict(image_array, verbose=0)
@@ -688,6 +685,7 @@ def predict_disease(image_path: str) -> dict:
             "is_error": False,
             "disease_name": disease_name,
             "display_name": format_class_name(disease_name),
+            "predicted_index": pred_index,
             # Keep the raw numeric confidence for logic and debugging
             "confidence_value": confidence,
             # Use a professional, user-friendly display string in the UI
@@ -793,6 +791,15 @@ def build_report_text(result: dict) -> str:
         lines.append("No follow-up guidance was available.")
 
     return "\n".join(lines) + "\n"
+
+
+def load_image_for_inference(image_path: str) -> tuple[Image.Image, np.ndarray]:
+    """Load an RGB image and prepare a normalized model input batch."""
+    image = Image.open(image_path).convert("RGB")
+    resized = image.resize(IMG_SIZE)
+    image_array = np.asarray(resized, dtype=np.float32) / 255.0
+    image_batch = np.expand_dims(image_array, axis=0)
+    return image, image_batch
 
 
 # -----------------------------
@@ -1588,19 +1595,24 @@ class WelcomeScreen(BaseScreen):
         build_chip(chip_row, "Camera + upload").pack(side="left", padx=(0, 8))
         build_chip(chip_row, "Private by design").pack(side="left")
 
+        action_row = tk.Frame(hero, bg=THEME["hero_bg"])
+        action_row.pack(anchor="w", pady=(0, 12))
+        action_row.columnconfigure(0, weight=0)
+        action_row.columnconfigure(1, weight=0)
+
         PrimaryButton(
-            hero,
+            action_row,
             text="Start Diagnosis",
             command=lambda: controller.show_frame("HomeScreen"),
             width=18,
-        ).pack(anchor="w", pady=(0, 12))
+        ).grid(row=0, column=0, padx=(0, 10), sticky="w")
 
         SecondaryButton(
-            hero,
+            action_row,
             text="View Scan History",
             command=lambda: controller.show_frame("HistoryScreen"),
             width=18,
-        ).pack(anchor="w", pady=(0, 12))
+        ).grid(row=0, column=1, sticky="w")
 
         tk.Label(
             hero,

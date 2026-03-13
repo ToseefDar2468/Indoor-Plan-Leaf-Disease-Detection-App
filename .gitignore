@@ -2,6 +2,14 @@
 __pycache__/
 *.pyc
 
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.idea/
+.packages
+build/
+
 # Dataset
 dataset/
 

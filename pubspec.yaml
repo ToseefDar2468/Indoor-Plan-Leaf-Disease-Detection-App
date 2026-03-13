@@ -1,0 +1,29 @@
+name: indoor_plant_disease_detection_app
+description: Flutter Android migration target for the indoor plant disease detection project.
+publish_to: "none"
+
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.4.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_litert: ^2.0.3
+  google_fonts: ^8.0.2
+  image_picker: ^1.2.1
+  path: ^1.9.1
+  shared_preferences: ^2.5.4
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/ml/model_optimized.tflite
+    - assets/ml/labels.json
+    - assets/data/disease_profiles.json

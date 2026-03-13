@@ -1,0 +1,34 @@
+Indoor Plant Disease Detection - Diagnosis Report
+================================================================
+Exported At: 2026-03-11 14:43:55
+Image File: 00bce074-967b-4d50-967a-31fdaa35e688___RS_HL 0223_flipTB.JPG
+Predicted Class: Tomato Healthy
+Confidence: 99.9% (High)
+Health Status: Healthy
+Health Score: 97/100 - Strong
+
+Top 3 Predictions
+----------------------------------------------------------------
+1. Tomato Healthy - 99.9%
+2. Apple Healthy - 0.0%
+3. Potato - Late Blight - 0.0%
+
+Interpretation
+----------------------------------------------------------------
+The AI model found the strongest match with Tomato Healthy. This appears to be a high-risk result, which suggests the leaf does not show major visible disease patterns.
+
+Disease Information
+----------------------------------------------------------------
+Description: The leaf does not show strong visual patterns associated with the trained disease classes.
+Common Symptoms: Color is relatively uniform, tissue appears stable, and no major lesions or abnormal spots are visible.
+General Treatment: Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.
+
+Recommended Advice
+----------------------------------------------------------------
+Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.
+
+What To Do Next
+----------------------------------------------------------------
+1. Maintain the current care routine.
+2. Monitor the plant over the next few days.
+3. Retest only if new symptoms appear.

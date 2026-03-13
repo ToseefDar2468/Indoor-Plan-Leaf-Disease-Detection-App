@@ -1,0 +1,142 @@
+{
+  "default_detected_class": {
+    "description": "The model detected a trained disease class, but a detailed knowledge entry has not been added for this exact label yet.",
+    "symptoms": "Look for unusual spots, discoloration, texture changes, curling, or damaged tissue on the leaf surface.",
+    "treatment": "Keep the plant under observation, isolate it if symptoms spread, and consider follow-up review with clearer images.",
+    "nextSteps": [
+      "Retake a clear close-up image if needed.",
+      "Watch for symptom changes on nearby leaves.",
+      "Use routine plant care and monitoring."
+    ]
+  },
+  "healthy": {
+    "description": "The leaf does not show strong visual patterns associated with the trained disease classes.",
+    "symptoms": "Color is relatively uniform, tissue appears stable, and no major lesions or abnormal spots are visible.",
+    "treatment": "Continue balanced watering, airflow, and routine monitoring to keep the plant in good condition.",
+    "nextSteps": [
+      "Maintain the current care routine.",
+      "Monitor the plant over the next few days.",
+      "Retest only if new symptoms appear."
+    ]
+  },
+  "powdery_mildew": {
+    "description": "Powdery mildew is a fungal issue that creates a dusty white coating on leaf surfaces and weakens leaf function over time.",
+    "symptoms": "White powder-like patches, dull leaf surface, mild curling, and gradual spread across nearby leaves.",
+    "treatment": "Remove infected leaves, improve airflow, reduce excess humidity, and isolate the plant if symptoms spread.",
+    "nextSteps": [
+      "Trim visibly infected leaves.",
+      "Increase spacing and airflow around the plant.",
+      "Avoid wetting the leaf surface repeatedly."
+    ]
+  },
+  "rust": {
+    "description": "Rust diseases often appear as orange, brown, or rusty pustules and can reduce photosynthesis when left untreated.",
+    "symptoms": "Rust-colored spots, powdery pustules, yellowing around lesions, and leaf weakening.",
+    "treatment": "Remove affected leaves, avoid overhead watering, and keep the foliage dry and well ventilated.",
+    "nextSteps": [
+      "Inspect both sides of the leaf.",
+      "Dispose of infected foliage safely.",
+      "Reduce moisture sitting on leaves."
+    ]
+  },
+  "apple_scab": {
+    "description": "Scab causes dark, irregular lesions that can spread and reduce leaf quality and overall plant vigor.",
+    "symptoms": "Olive to dark spots, rough lesion texture, and expanding blotches on the leaf surface.",
+    "treatment": "Remove infected material, improve cleanliness around the plant, and monitor new growth carefully.",
+    "nextSteps": [
+      "Separate heavily affected leaves.",
+      "Keep the plant area clean and dry.",
+      "Track whether new leaves remain symptom-free."
+    ]
+  },
+  "black_rot": {
+    "description": "Rot-style diseases often damage leaf tissue quickly and may be associated with dark lesions or decaying areas.",
+    "symptoms": "Darkened patches, tissue breakdown, circular lesions, and visible expansion of infected areas.",
+    "treatment": "Remove affected leaves early, improve airflow, and reduce prolonged wet conditions around the plant.",
+    "nextSteps": [
+      "Trim infected tissue if practical.",
+      "Check watering frequency and drainage.",
+      "Monitor nearby leaves for rapid spread."
+    ]
+  },
+  "bacterial_spot": {
+    "description": "Bacterial spot produces water-soaked or dark lesions that can enlarge and merge into larger damaged regions.",
+    "symptoms": "Small dark spots, yellow halos, wet-looking lesions, and leaf surface damage.",
+    "treatment": "Remove infected leaves, avoid splashing water, and improve sanitation around the plant.",
+    "nextSteps": [
+      "Limit direct water splash on foliage.",
+      "Isolate the plant if multiple leaves are affected.",
+      "Disinfect tools after pruning."
+    ]
+  },
+  "blight": {
+    "description": "Blight refers to aggressive tissue damage that can spread rapidly and significantly reduce plant health.",
+    "symptoms": "Large brown lesions, yellowing, drying patches, and fast decline of affected leaf areas.",
+    "treatment": "Remove infected leaves promptly, improve environmental conditions, and watch for rapid progression.",
+    "nextSteps": [
+      "Inspect surrounding leaves immediately.",
+      "Reduce overcrowding and trapped humidity.",
+      "Retake a clear image if symptoms worsen."
+    ]
+  },
+  "leaf_mold": {
+    "description": "Leaf mold appears in humid environments and often affects the underside of leaves before major visible decline.",
+    "symptoms": "Yellow patches, fuzzy or mold-like growth, and uneven discoloration on leaf surfaces.",
+    "treatment": "Lower humidity around the plant, improve airflow, and remove the most affected leaves.",
+    "nextSteps": [
+      "Increase ventilation in the growing area.",
+      "Avoid overcrowding between plants.",
+      "Check the underside of other leaves."
+    ]
+  },
+  "septoria": {
+    "description": "Septoria leaf spot causes many small lesions that can spread across the foliage and weaken the plant.",
+    "symptoms": "Numerous small circular spots, gray-brown centers, and yellowing around damaged areas.",
+    "treatment": "Remove heavily infected leaves and keep foliage dry to reduce further spread.",
+    "nextSteps": [
+      "Prune the most damaged leaves first.",
+      "Improve light and airflow around the plant.",
+      "Check if lesions are multiplying quickly."
+    ]
+  },
+  "spider_mites": {
+    "description": "Spider mite damage can mimic disease by causing stippling, discoloration, and surface weakening.",
+    "symptoms": "Fine speckling, pale patches, webbing in severe cases, and leaf dullness.",
+    "treatment": "Inspect the underside of leaves, isolate the plant, and improve routine monitoring for pests.",
+    "nextSteps": [
+      "Inspect leaf undersides closely.",
+      "Clean surrounding surfaces.",
+      "Repeat diagnosis after follow-up treatment."
+    ]
+  },
+  "target_spot": {
+    "description": "Target spot typically forms concentric lesions and makes leaves appear patchy and stressed.",
+    "symptoms": "Circular lesions with ring-like patterns, browning, and localized tissue collapse.",
+    "treatment": "Remove affected leaves, keep foliage dry, and monitor whether the spot pattern continues to expand.",
+    "nextSteps": [
+      "Photograph the leaf again after 2 to 3 days.",
+      "Watch for ring-like spot expansion.",
+      "Avoid prolonged leaf wetness."
+    ]
+  },
+  "mosaic_virus": {
+    "description": "Virus-related classes often show color distortion, curling, or mosaic patterns rather than isolated fungal lesions.",
+    "symptoms": "Leaf curling, mosaic color variation, distortion, yellowing, and irregular growth.",
+    "treatment": "Isolate the plant, monitor new growth carefully, and avoid spreading the issue through tools or close contact.",
+    "nextSteps": [
+      "Separate the plant from healthy specimens.",
+      "Inspect new leaves for distortion.",
+      "Sanitize hands and tools after handling."
+    ]
+  },
+  "greening": {
+    "description": "Greening-type symptoms are associated with discoloration and long-term plant decline.",
+    "symptoms": "Uneven yellowing, blotchy patterns, and gradual reduction in leaf vitality.",
+    "treatment": "Monitor closely, isolate if needed, and document changes in new growth over time.",
+    "nextSteps": [
+      "Track symptom progression on new leaves.",
+      "Avoid moving the plant near healthy plants.",
+      "Retest with another clear leaf image."
+    ]
+  }
+}
