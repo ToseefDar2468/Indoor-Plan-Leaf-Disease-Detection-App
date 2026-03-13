@@ -16,7 +16,7 @@ import '../../../history/data/repositories/history_repository.dart';
 import '../../../history/domain/models/scan_history_item.dart';
 import '../../../scan/data/image_picker_service.dart';
 import '../../../scan/domain/models/selected_image.dart';
-import '../widgets/home_quick_option_card.dart';
+import '../../../scan/presentation/widgets/image_source_sheet.dart';
 import '../widgets/recent_scan_preview_card.dart';
 
 class HomePage extends StatefulWidget {
@@ -71,65 +71,12 @@ class _HomePageState extends State<HomePage> {
                     EntranceMotion(
                       child: _HomeHeroCard(
                         isCompact: isCompact,
-                        onScanPressed: () => _handleCameraCapture(context),
+                        onScanPressed: () => _startScanFlow(context),
                       ),
                     ),
                     const SizedBox(height: 18),
                     EntranceMotion(
-                      delay: const Duration(milliseconds: 70),
-                      child: _SectionLabel(
-                        title: 'Choose an input',
-                        subtitle:
-                            'Start a fresh capture or review a saved leaf photo.',
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    EntranceMotion(
-                      delay: const Duration(milliseconds: 110),
-                      child: isCompact
-                          ? Column(
-                              children: [
-                                HomeQuickOptionCard(
-                                  title: 'Use camera',
-                                  subtitle: 'Best for a new clear scan',
-                                  icon: Icons.photo_camera_outlined,
-                                  onTap: () => _handleCameraCapture(context),
-                                ),
-                                const SizedBox(height: 12),
-                                HomeQuickOptionCard(
-                                  title: 'Pick from gallery',
-                                  subtitle: 'Analyze an existing image',
-                                  icon: Icons.photo_library_outlined,
-                                  onTap: () => _handleGallerySelection(context),
-                                ),
-                              ],
-                            )
-                          : Row(
-                              children: [
-                                Expanded(
-                                  child: HomeQuickOptionCard(
-                                    title: 'Use camera',
-                                    subtitle: 'Best for a new clear scan',
-                                    icon: Icons.photo_camera_outlined,
-                                    onTap: () => _handleCameraCapture(context),
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: HomeQuickOptionCard(
-                                    title: 'Pick from gallery',
-                                    subtitle: 'Analyze an existing image',
-                                    icon: Icons.photo_library_outlined,
-                                    onTap: () =>
-                                        _handleGallerySelection(context),
-                                  ),
-                                ),
-                              ],
-                            ),
-                    ),
-                    const SizedBox(height: 18),
-                    EntranceMotion(
-                      delay: const Duration(milliseconds: 150),
+                      delay: const Duration(milliseconds: 80),
                       child: _ScanTipsCard(isCompact: isCompact),
                     ),
                     const SizedBox(height: 22),
@@ -175,8 +122,7 @@ class _HomePageState extends State<HomePage> {
                                   message:
                                       'Results you save after diagnosis will show up here for quick access.',
                                   actionLabel: 'Start scanning',
-                                  onPressed: () =>
-                                      _handleCameraCapture(context),
+                                  onPressed: () => _startScanFlow(context),
                                 ),
                               ],
                             ),
@@ -291,6 +237,27 @@ class _HomePageState extends State<HomePage> {
     }
 
     _refreshRecentScans();
+  }
+
+  Future<void> _startScanFlow(BuildContext context) async {
+    final selectedSource = await showModalBottomSheet<ImageSourceChoice>(
+      context: context,
+      useSafeArea: true,
+      isScrollControlled: true,
+      showDragHandle: false,
+      builder: (_) => const ImageSourceSheet(),
+    );
+
+    if (!context.mounted || selectedSource == null) {
+      return;
+    }
+
+    switch (selectedSource) {
+      case ImageSourceChoice.camera:
+        await _handleCameraCapture(context);
+      case ImageSourceChoice.gallery:
+        await _handleGallerySelection(context);
+    }
   }
 
   Future<void> _openRecentScan(
@@ -439,7 +406,7 @@ class _HomeHeroCard extends StatelessWidget {
                 ],
                 const SizedBox(height: 18),
                 PrimaryButton(
-                  label: 'Start new scan',
+                  label: 'Scan Plant',
                   icon: Icons.document_scanner_outlined,
                   onPressed: onScanPressed,
                 ),
@@ -537,38 +504,6 @@ class _HeroStatPill extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _SectionLabel extends StatelessWidget {
-  const _SectionLabel({
-    required this.title,
-    required this.subtitle,
-  });
-
-  final String title;
-  final String subtitle;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: theme.textTheme.titleLarge,
-        ),
-        const SizedBox(height: 4),
-        Text(
-          subtitle,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: AppColors.textSecondary,
-          ),
-        ),
-      ],
     );
   }
 }

@@ -18,7 +18,6 @@ import '../../data/repositories/diagnosis_repository.dart';
 import '../../domain/models/diagnosis_result.dart';
 import '../widgets/analysis_loading_view.dart';
 import '../widgets/fallback_card.dart';
-import '../widgets/top_predictions_list.dart';
 import '../widgets/treatment_card.dart';
 
 class ResultPage extends StatefulWidget {
@@ -124,10 +123,9 @@ class _ResultPageState extends State<ResultPage> {
     final status = _derivePredictionStatus(result);
     final screenWidth = MediaQuery.sizeOf(context).width;
     final horizontalPadding = screenWidth < 390 ? 16.0 : 24.0;
-    final topPredictions = result.topPredictions
-        .where((prediction) => prediction.displayName != result.displayName)
-        .take(3)
-        .toList(growable: false);
+    final shortSummary = _toShortText(_buildShortExplanation(result),
+        maxSentences: 2, maxLength: 132);
+    final careTips = _buildCareTips(result).take(3).toList(growable: false);
 
     return ListView(
       key: const ValueKey('success'),
@@ -138,49 +136,19 @@ class _ResultPageState extends State<ResultPage> {
             image: image,
             result: result,
             status: status,
+            summary: shortSummary,
           ),
         ),
         const SizedBox(height: 16),
         EntranceMotion(
           delay: const Duration(milliseconds: 70),
-          child: _InsightGrid(
-            explanation: _buildShortExplanation(result),
-            advice:
-                _toShortText(result.advice, maxSentences: 2, maxLength: 165),
+          child: _CompactCareCard(
+            tips: careTips,
           ),
         ),
-        const SizedBox(height: 16),
-        EntranceMotion(
-          delay: const Duration(milliseconds: 120),
-          child: _CarePlanCard(
-            tips: _buildCareTips(result),
-          ),
-        ),
-        if (topPredictions.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          EntranceMotion(
-            delay: const Duration(milliseconds: 160),
-            child: TopPredictionsList(items: topPredictions),
-          ),
-        ],
-        if (result.profile?.treatment.trim().isNotEmpty ?? false) ...[
-          const SizedBox(height: 16),
-          EntranceMotion(
-            delay: const Duration(milliseconds: 200),
-            child: TreatmentCard(
-              title: 'Treatment notes',
-              icon: Icons.local_hospital_outlined,
-              body: _toShortText(
-                result.profile!.treatment,
-                maxSentences: 3,
-                maxLength: 220,
-              ),
-            ),
-          ),
-        ],
         const SizedBox(height: 18),
         EntranceMotion(
-          delay: const Duration(milliseconds: 230),
+          delay: const Duration(milliseconds: 120),
           child: SurfaceCard(
             color: AppColors.surfaceMuted,
             padding: const EdgeInsets.all(18),
@@ -188,13 +156,13 @@ class _ResultPageState extends State<ResultPage> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
-                  'Next actions',
+                  'Actions',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   widget.allowSave
-                      ? 'Save this diagnosis or start another scan.'
+                      ? 'Save this result or run a new scan.'
                       : 'Start another scan when you are ready.',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: AppColors.textSecondary,
@@ -392,11 +360,13 @@ class _ResultSummaryCard extends StatelessWidget {
     required this.image,
     required this.result,
     required this.status,
+    required this.summary,
   });
 
   final SelectedImage? image;
   final DiagnosisResult result;
   final _PredictionStatusData status;
+  final String summary;
 
   @override
   Widget build(BuildContext context) {
@@ -404,131 +374,132 @@ class _ResultSummaryCard extends StatelessWidget {
 
     return SurfaceCard(
       borderRadius: AppRadii.cardLarge,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (image != null) ...[
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(30),
-                boxShadow: AppShadows.card,
-              ),
-              child: Hero(
-                tag: 'selected-image-${image!.path}',
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(30),
-                  child: AspectRatio(
-                    aspectRatio: 1.06,
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: AppShadows.card,
+            ),
+            child: Hero(
+              tag: image != null
+                  ? 'selected-image-${image!.path}'
+                  : 'selected-image-missing',
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(28),
+                child: AspectRatio(
+                  aspectRatio: 1.04,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (image != null)
                         Image.file(
                           File(image!.path),
                           fit: BoxFit.cover,
-                        ),
+                        )
+                      else
                         DecoratedBox(
+                          decoration: const BoxDecoration(
+                            gradient: AppGradients.softHero,
+                          ),
+                          child: Icon(
+                            Icons.image_search_rounded,
+                            size: 42,
+                            color: theme.colorScheme.primary,
+                          ),
+                        ),
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Colors.black.withValues(alpha: 0.06),
+                              Colors.black.withValues(alpha: 0.48),
+                            ],
+                          ),
+                        ),
+                      ),
+                      Positioned(
+                        left: 12,
+                        top: 12,
+                        child: _PredictionStatusBadge(data: status),
+                      ),
+                      Positioned(
+                        right: 12,
+                        top: 12,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 9,
+                          ),
                           decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [
-                                Colors.black.withValues(alpha: 0.04),
-                                Colors.black.withValues(alpha: 0.30),
-                              ],
+                            color: Colors.white.withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          child: Text(
+                            formatConfidencePercent(result.confidence),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: theme.colorScheme.primary,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                         ),
-                        Positioned(
-                          left: 14,
-                          top: 14,
-                          child: _PredictionStatusBadge(data: status),
-                        ),
-                      ],
-                    ),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-            const SizedBox(height: 16),
-          ],
+          ),
+          const SizedBox(height: 16),
+          Text(
+            result.displayName,
+            style: theme.textTheme.headlineMedium?.copyWith(
+              color: AppColors.textPrimary,
+              height: 1.05,
+            ),
+          ),
+          const SizedBox(height: 8),
           Wrap(
             spacing: 8,
             runSpacing: 8,
             children: [
-              InfoChip(
-                label: formatConfidencePercent(result.confidence),
-                icon: Icons.analytics_outlined,
-              ),
               InfoChip(
                 label: result.healthStatus,
                 icon: Icons.favorite_outline_rounded,
                 backgroundColor: AppColors.surfaceTint,
                 foregroundColor: AppColors.textSecondary,
               ),
+              InfoChip(
+                label: status.label,
+                icon: status.icon,
+                backgroundColor: status.backgroundColor,
+                foregroundColor: status.foregroundColor,
+              ),
             ],
           ),
-          const SizedBox(height: 14),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final isCompact = constraints.maxWidth < 400;
-
-              if (isCompact) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      result.displayName,
-                      style: theme.textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      'Primary AI diagnosis',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: AppColors.textSecondary,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    _ConfidenceOrb(confidence: result.confidence),
-                  ],
-                );
-              }
-
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          result.displayName,
-                          style: theme.textTheme.headlineSmall,
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Primary AI diagnosis',
-                          style: theme.textTheme.bodySmall?.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  _ConfidenceOrb(confidence: result.confidence),
-                ],
-              );
-            },
+          const SizedBox(height: 10),
+          Text(
+            summary,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: AppColors.textSecondary,
+            ),
           ),
+          const SizedBox(height: 12),
+          _ConfidenceBand(confidence: result.confidence),
         ],
       ),
     );
   }
 }
 
-class _ConfidenceOrb extends StatelessWidget {
-  const _ConfidenceOrb({
+class _ConfidenceBand extends StatelessWidget {
+  const _ConfidenceBand({
     required this.confidence,
   });
 
@@ -540,40 +511,30 @@ class _ConfidenceOrb extends StatelessWidget {
 
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: confidence.clamp(0.0, 1.0)),
-      duration: const Duration(milliseconds: 760),
+      duration: const Duration(milliseconds: 700),
       curve: Curves.easeOutCubic,
       builder: (context, animatedValue, _) {
         return Container(
-          width: 116,
-          height: 116,
-          padding: const EdgeInsets.all(10),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: [
-                Color(0xFFF8FBF8),
-                Color(0xFFEAF5ED),
-              ],
+            color: AppColors.surfaceMuted,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: theme.colorScheme.outlineVariant,
             ),
-            borderRadius: BorderRadius.circular(28),
-            border: Border.all(color: theme.colorScheme.outlineVariant),
           ),
-          child: Stack(
-            alignment: Alignment.center,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 84,
-                height: 84,
-                child: CircularProgressIndicator(
-                  value: animatedValue,
-                  strokeWidth: 7,
-                  backgroundColor: AppColors.secondarySoft,
-                ),
-              ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
+              Row(
                 children: [
+                  Text(
+                    'Confidence',
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
+                  const Spacer(),
                   Text(
                     formatConfidencePercent(animatedValue),
                     style: theme.textTheme.titleMedium?.copyWith(
@@ -581,14 +542,16 @@ class _ConfidenceOrb extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                     ),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'confidence',
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
                 ],
+              ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: LinearProgressIndicator(
+                  value: animatedValue,
+                  minHeight: 8,
+                  backgroundColor: AppColors.secondarySoft,
+                ),
               ),
             ],
           ),
@@ -598,108 +561,8 @@ class _ConfidenceOrb extends StatelessWidget {
   }
 }
 
-class _InsightGrid extends StatelessWidget {
-  const _InsightGrid({
-    required this.explanation,
-    required this.advice,
-  });
-
-  final String explanation;
-  final String advice;
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final isCompact = constraints.maxWidth < 420;
-
-        final firstCard = _InsightCard(
-          icon: Icons.psychology_alt_outlined,
-          title: 'Why this result',
-          body: explanation,
-        );
-        final secondCard = _InsightCard(
-          icon: Icons.spa_outlined,
-          title: 'Immediate guidance',
-          body: advice,
-        );
-
-        if (isCompact) {
-          return Column(
-            children: [
-              firstCard,
-              const SizedBox(height: 12),
-              secondCard,
-            ],
-          );
-        }
-
-        return Row(
-          children: [
-            Expanded(child: firstCard),
-            const SizedBox(width: 12),
-            Expanded(child: secondCard),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _InsightCard extends StatelessWidget {
-  const _InsightCard({
-    required this.icon,
-    required this.title,
-    required this.body,
-  });
-
-  final IconData icon;
-  final String title;
-  final String body;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return SurfaceCard(
-      color: AppColors.surfaceMuted,
-      padding: const EdgeInsets.all(18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 40,
-            height: 40,
-            decoration: BoxDecoration(
-              color: theme.colorScheme.primary.withValues(alpha: 0.08),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            alignment: Alignment.center,
-            child: Icon(
-              icon,
-              color: theme.colorScheme.primary,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            title,
-            style: theme.textTheme.titleMedium,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            body,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _CarePlanCard extends StatelessWidget {
-  const _CarePlanCard({
+class _CompactCareCard extends StatelessWidget {
+  const _CompactCareCard({
     required this.tips,
   });
 
@@ -715,25 +578,26 @@ class _CarePlanCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            'Care plan',
-            style: theme.textTheme.titleLarge,
+          Row(
+            children: [
+              Text(
+                'Treatment & care',
+                style: theme.textTheme.titleMedium,
+              ),
+              const Spacer(),
+              const InfoChip(
+                label: 'Quick steps',
+                icon: Icons.spa_outlined,
+              ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(
-            'Short next steps based on the diagnosis.',
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: AppColors.textSecondary,
-            ),
-          ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           ...tips.asMap().entries.map(
                 (entry) => Padding(
                   padding: EdgeInsets.only(
                     bottom: entry.key == tips.length - 1 ? 0 : 10,
                   ),
-                  child: _CareTipRow(
-                    index: entry.key + 1,
+                  child: _CareTipLine(
                     text: entry.value,
                   ),
                 ),
@@ -744,13 +608,11 @@ class _CarePlanCard extends StatelessWidget {
   }
 }
 
-class _CareTipRow extends StatelessWidget {
-  const _CareTipRow({
-    required this.index,
+class _CareTipLine extends StatelessWidget {
+  const _CareTipLine({
     required this.text,
   });
 
-  final int index;
   final String text;
 
   @override
@@ -768,19 +630,17 @@ class _CareTipRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
-            width: 28,
-            height: 28,
+            width: 24,
+            height: 24,
             decoration: BoxDecoration(
               color: theme.colorScheme.primary.withValues(alpha: 0.10),
               shape: BoxShape.circle,
             ),
             alignment: Alignment.center,
-            child: Text(
-              '$index',
-              style: theme.textTheme.labelMedium?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w800,
-              ),
+            child: Icon(
+              Icons.check_rounded,
+              size: 14,
+              color: theme.colorScheme.primary,
             ),
           ),
           const SizedBox(width: 12),
