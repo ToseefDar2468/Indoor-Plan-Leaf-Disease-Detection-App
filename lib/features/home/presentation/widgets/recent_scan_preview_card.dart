@@ -29,7 +29,7 @@ class RecentScanPreviewCard extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(24),
           child: Ink(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
@@ -41,7 +41,7 @@ class RecentScanPreviewCard extends StatelessWidget {
                   Color(0xFFF7FBF7),
                 ],
               ),
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(24),
               border: Border.all(color: theme.colorScheme.outlineVariant),
               boxShadow: AppShadows.card,
             ),
@@ -55,7 +55,7 @@ class RecentScanPreviewCard extends StatelessWidget {
                     Stack(
                       children: [
                         ClipRRect(
-                          borderRadius: BorderRadius.circular(24),
+                          borderRadius: BorderRadius.circular(18),
                           child: SizedBox(
                             width: isCompact ? 78 : 92,
                             height: isCompact ? 92 : 108,
@@ -87,7 +87,7 @@ class RecentScanPreviewCard extends StatelessWidget {
                             ),
                             decoration: BoxDecoration(
                               color: Colors.black.withValues(alpha: 0.34),
-                              borderRadius: BorderRadius.circular(14),
+                              borderRadius: BorderRadius.circular(12),
                             ),
                             child: Text(
                               _formatTimestamp(item.timestamp),
@@ -154,7 +154,7 @@ class RecentScanPreviewCard extends StatelessWidget {
                                 height: 34,
                                 decoration: BoxDecoration(
                                   color: AppColors.primaryWash,
-                                  borderRadius: BorderRadius.circular(14),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: Icon(
                                   Icons.arrow_forward_rounded,

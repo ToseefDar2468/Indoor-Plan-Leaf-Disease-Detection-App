@@ -326,7 +326,8 @@ class _HomeHeroCard extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         gradient: AppGradients.hero,
-        borderRadius: BorderRadius.circular(34),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
         boxShadow: [
           ...AppShadows.card,
           ...AppShadows.glow,
@@ -338,8 +339,8 @@ class _HomeHeroCard extends StatelessWidget {
             top: -30,
             right: -26,
             child: Container(
-              width: 150,
-              height: 150,
+              width: 128,
+              height: 128,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
@@ -350,8 +351,8 @@ class _HomeHeroCard extends StatelessWidget {
             bottom: -54,
             left: -28,
             child: Container(
-              width: 170,
-              height: 170,
+              width: 148,
+              height: 148,
               decoration: BoxDecoration(
                 color: Colors.white.withValues(alpha: 0.06),
                 shape: BoxShape.circle,
@@ -404,30 +405,14 @@ class _HomeHeroCard extends StatelessWidget {
                   const SizedBox(height: 14),
                   const _HeroLeafMark(compact: true),
                 ],
-                const SizedBox(height: 18),
-                PrimaryButton(
-                  label: 'Scan Plant',
-                  icon: Icons.document_scanner_outlined,
-                  onPressed: onScanPressed,
-                ),
-                const SizedBox(height: 16),
-                Wrap(
-                  spacing: 10,
-                  runSpacing: 10,
-                  children: const [
-                    _HeroStatPill(
-                      value: 'Fast',
-                      label: 'Results',
-                    ),
-                    _HeroStatPill(
-                      value: '1 photo',
-                      label: 'Needed',
-                    ),
-                    _HeroStatPill(
-                      value: 'Guided',
-                      label: 'Care tips',
-                    ),
-                  ],
+                const SizedBox(height: 22),
+                _HeroScanCta(onPressed: onScanPressed),
+                const SizedBox(height: 12),
+                Text(
+                  'One clear image is enough for a fast result.',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: Colors.white.withValues(alpha: 0.78),
+                  ),
                 ),
               ],
             ),
@@ -452,7 +437,7 @@ class _HeroLeafMark extends StatelessWidget {
       height: size,
       decoration: BoxDecoration(
         color: Colors.white.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(compact ? 20 : 26),
+        borderRadius: BorderRadius.circular(compact ? 16 : 20),
         border: Border.all(color: Colors.white.withValues(alpha: 0.14)),
       ),
       alignment: Alignment.center,
@@ -465,44 +450,38 @@ class _HeroLeafMark extends StatelessWidget {
   }
 }
 
-class _HeroStatPill extends StatelessWidget {
-  const _HeroStatPill({
-    required this.value,
-    required this.label,
+class _HeroScanCta extends StatelessWidget {
+  const _HeroScanCta({
+    required this.onPressed,
   });
 
-  final String value;
-  final String label;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.10),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.16)),
       ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            value,
-            style: theme.textTheme.titleSmall?.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.w800,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x33000000),
+              blurRadius: 18,
+              offset: Offset(0, 8),
             ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: Colors.white.withValues(alpha: 0.78),
-            ),
-          ),
-        ],
+          ],
+        ),
+        child: PrimaryButton(
+          label: 'Scan Plant',
+          icon: Icons.document_scanner_outlined,
+          onPressed: onPressed,
+        ),
       ),
     );
   }
@@ -562,55 +541,57 @@ class _ScanTipsCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 14),
-          isCompact
-              ? Column(
-                  children: const [
-                    _TipTile(
-                      icon: Icons.center_focus_strong_rounded,
-                      title: 'Single leaf',
-                      subtitle: 'Avoid cluttered backgrounds.',
-                    ),
-                    SizedBox(height: 10),
-                    _TipTile(
-                      icon: Icons.wb_sunny_outlined,
-                      title: 'Soft light',
-                      subtitle: 'Natural light improves detail.',
-                    ),
-                    SizedBox(height: 10),
-                    _TipTile(
-                      icon: Icons.flip_to_front_rounded,
-                      title: 'Fill the frame',
-                      subtitle: 'Keep the damaged area visible.',
-                    ),
-                  ],
-                )
-              : const Row(
-                  children: [
-                    Expanded(
-                      child: _TipTile(
-                        icon: Icons.center_focus_strong_rounded,
-                        title: 'Single leaf',
-                        subtitle: 'Avoid cluttered backgrounds.',
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: _TipTile(
-                        icon: Icons.wb_sunny_outlined,
-                        title: 'Soft light',
-                        subtitle: 'Natural light improves detail.',
-                      ),
-                    ),
-                    SizedBox(width: 10),
-                    Expanded(
-                      child: _TipTile(
-                        icon: Icons.flip_to_front_rounded,
-                        title: 'Fill frame',
-                        subtitle: 'Keep the symptom visible.',
-                      ),
-                    ),
-                  ],
+          if (isCompact)
+            const Column(
+              children: [
+                _TipTile(
+                  icon: Icons.center_focus_strong_rounded,
+                  title: 'Single leaf',
+                  subtitle: 'Avoid cluttered backgrounds.',
                 ),
+                SizedBox(height: 10),
+                _TipTile(
+                  icon: Icons.wb_sunny_outlined,
+                  title: 'Soft light',
+                  subtitle: 'Natural light improves detail.',
+                ),
+                SizedBox(height: 10),
+                _TipTile(
+                  icon: Icons.flip_to_front_rounded,
+                  title: 'Fill the frame',
+                  subtitle: 'Keep the damaged area visible.',
+                ),
+              ],
+            )
+          else
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: const [
+                Expanded(
+                  child: _TipTile(
+                    icon: Icons.center_focus_strong_rounded,
+                    title: 'Single leaf',
+                    subtitle: 'Avoid cluttered backgrounds.',
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: _TipTile(
+                    icon: Icons.wb_sunny_outlined,
+                    title: 'Soft light',
+                    subtitle: 'Natural light improves detail.',
+                  ),
+                ),
+                SizedBox(width: 12),
+                Expanded(
+                  child: _TipTile(
+                    icon: Icons.flip_to_front_rounded,
+                    title: 'Fill frame',
+                    subtitle: 'Keep the symptom visible.',
+                  ),
+                ),
+              ],
+            ),
         ],
       ),
     );
@@ -633,14 +614,16 @@ class _TipTile extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      padding: const EdgeInsets.all(14),
+      constraints: const BoxConstraints(minHeight: 136),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Icon(
             icon,
@@ -651,10 +634,12 @@ class _TipTile extends StatelessWidget {
           Text(
             title,
             style: theme.textTheme.titleSmall,
+            textAlign: TextAlign.center,
           ),
           const SizedBox(height: 4),
           Text(
             subtitle,
+            textAlign: TextAlign.center,
             style: theme.textTheme.bodySmall?.copyWith(
               color: AppColors.textSecondary,
             ),

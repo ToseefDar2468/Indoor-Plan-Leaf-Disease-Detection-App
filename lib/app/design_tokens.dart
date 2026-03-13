@@ -105,11 +105,11 @@ class AppSpacing {
 class AppRadii {
   const AppRadii._();
 
-  static const double sm = 12;
-  static const double md = 16;
-  static const double lg = 22;
-  static const double xl = 28;
-  static const double xxl = 36;
+  static const double sm = 10;
+  static const double md = 14;
+  static const double lg = 18;
+  static const double xl = 22;
+  static const double xxl = 26;
   static const double pill = 999;
 
   static const BorderRadius input = BorderRadius.all(Radius.circular(md));
@@ -126,24 +126,24 @@ class AppShadows {
   static const List<BoxShadow> soft = [
     BoxShadow(
       color: Color(0x0A142018),
-      blurRadius: 18,
-      offset: Offset(0, 8),
+      blurRadius: 14,
+      offset: Offset(0, 6),
     ),
   ];
 
   static const List<BoxShadow> card = [
     BoxShadow(
-      color: Color(0x12142018),
-      blurRadius: 28,
-      offset: Offset(0, 16),
+      color: Color(0x10142018),
+      blurRadius: 22,
+      offset: Offset(0, 10),
     ),
   ];
 
   static const List<BoxShadow> glow = [
     BoxShadow(
-      color: Color(0x1C8BB89B),
-      blurRadius: 36,
-      offset: Offset(0, 16),
+      color: Color(0x148BB89B),
+      blurRadius: 28,
+      offset: Offset(0, 12),
     ),
   ];
 }

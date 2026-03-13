@@ -33,7 +33,7 @@ class HistoryListItem extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          borderRadius: BorderRadius.circular(30),
+          borderRadius: BorderRadius.circular(24),
           child: Ink(
             decoration: BoxDecoration(
               gradient: const LinearGradient(
@@ -44,7 +44,7 @@ class HistoryListItem extends StatelessWidget {
                   Color(0xFFF8FBF7),
                 ],
               ),
-              borderRadius: BorderRadius.circular(30),
+              borderRadius: BorderRadius.circular(24),
               border: Border.all(color: theme.colorScheme.outlineVariant),
               boxShadow: AppShadows.card,
             ),
@@ -58,7 +58,7 @@ class HistoryListItem extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
+                        borderRadius: BorderRadius.circular(18),
                         child: SizedBox(
                           width: isCompact ? 80 : 92,
                           height: isCompact ? 96 : 108,
@@ -103,7 +103,7 @@ class HistoryListItem extends StatelessWidget {
                                   height: 34,
                                   decoration: BoxDecoration(
                                     color: AppColors.primaryWash,
-                                    borderRadius: BorderRadius.circular(14),
+                                    borderRadius: BorderRadius.circular(12),
                                   ),
                                   child: Icon(
                                     Icons.arrow_forward_rounded,

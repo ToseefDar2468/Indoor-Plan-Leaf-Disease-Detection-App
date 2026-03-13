@@ -30,7 +30,7 @@ class PreviewHeader extends StatelessWidget {
             Color(0xFFEAF5ED),
           ],
         ),
-        borderRadius: BorderRadius.circular(30),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: AppShadows.card,
       ),
@@ -56,7 +56,7 @@ class PreviewHeader extends StatelessWidget {
                           Colors.white,
                         ],
                       ),
-                      borderRadius: BorderRadius.circular(18),
+                      borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,
                     child: Icon(

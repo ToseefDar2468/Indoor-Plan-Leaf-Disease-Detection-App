@@ -218,7 +218,7 @@ class _ResultPageState extends State<ResultPage> {
                   Hero(
                     tag: 'selected-image-${image.path}',
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(28),
+                      borderRadius: BorderRadius.circular(22),
                       child: AspectRatio(
                         aspectRatio: 1.08,
                         child: Image.file(
@@ -380,7 +380,7 @@ class _ResultSummaryCard extends StatelessWidget {
         children: [
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(22),
               boxShadow: AppShadows.card,
             ),
             child: Hero(
@@ -388,7 +388,7 @@ class _ResultSummaryCard extends StatelessWidget {
                   ? 'selected-image-${image!.path}'
                   : 'selected-image-missing',
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(28),
+                borderRadius: BorderRadius.circular(22),
                 child: AspectRatio(
                   aspectRatio: 1.04,
                   child: Stack(
@@ -437,7 +437,7 @@ class _ResultSummaryCard extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.92),
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
                             formatConfidencePercent(result.confidence),
@@ -518,7 +518,7 @@ class _ConfidenceBand extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           decoration: BoxDecoration(
             color: AppColors.surfaceMuted,
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: theme.colorScheme.outlineVariant,
             ),
@@ -623,7 +623,7 @@ class _CareTipLine extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(16),
         border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Row(

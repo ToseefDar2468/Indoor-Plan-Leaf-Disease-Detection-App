@@ -172,7 +172,7 @@ class _HistoryPageState extends State<HistoryPage> {
     final day = timestamp.day.toString().padLeft(2, '0');
     final hour = timestamp.hour.toString().padLeft(2, '0');
     final minute = timestamp.minute.toString().padLeft(2, '0');
-    return '$month $day · $hour:$minute';
+    return '$month $day - $hour:$minute';
   }
 
   String _formatConfidence(double confidence) {
@@ -205,7 +205,7 @@ class _HistorySummaryCard extends StatelessWidget {
             Color(0xFFF8FBF8),
           ],
         ),
-        borderRadius: BorderRadius.circular(32),
+        borderRadius: BorderRadius.circular(24),
         border: Border.all(color: theme.colorScheme.outlineVariant),
         boxShadow: AppShadows.card,
       ),
@@ -296,7 +296,7 @@ class _EmptyHistoryState extends StatelessWidget {
                   Color(0xFFF8FBF8),
                 ],
               ),
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(20),
             ),
             alignment: Alignment.center,
             child: Icon(
