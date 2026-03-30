@@ -25,7 +25,8 @@ class HistoryListItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final showImage = imagePath != null && File(imagePath!).existsSync();
+    final hasLocalImage = _hasLocalImage(imagePath);
+    final hasNetworkImage = !hasLocalImage && _hasNetworkImage(imagePath);
 
     return PressableScale(
       enabled: onTap != null,
@@ -62,21 +63,21 @@ class HistoryListItem extends StatelessWidget {
                         child: SizedBox(
                           width: isCompact ? 80 : 92,
                           height: isCompact ? 96 : 108,
-                          child: showImage
+                          child: hasLocalImage
                               ? Image.file(
                                   File(imagePath!),
                                   fit: BoxFit.cover,
                                 )
-                              : DecoratedBox(
-                                  decoration: const BoxDecoration(
-                                    gradient: AppGradients.softHero,
-                                  ),
-                                  child: Icon(
-                                    Icons.local_florist_rounded,
-                                    color: theme.colorScheme.primary,
-                                    size: 34,
-                                  ),
-                                ),
+                              : hasNetworkImage
+                                  ? Image.network(
+                                      imagePath!,
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return _buildFallbackThumbnail(theme);
+                                      },
+                                    )
+                                  : _buildFallbackThumbnail(theme),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -97,20 +98,22 @@ class HistoryListItem extends StatelessWidget {
                                     ),
                                   ),
                                 ),
-                                const SizedBox(width: 12),
-                                Container(
-                                  width: 34,
-                                  height: 34,
-                                  decoration: BoxDecoration(
-                                    color: AppColors.primaryWash,
-                                    borderRadius: BorderRadius.circular(12),
+                                if (onTap != null) ...[
+                                  const SizedBox(width: 12),
+                                  Container(
+                                    width: 34,
+                                    height: 34,
+                                    decoration: BoxDecoration(
+                                      color: AppColors.primaryWash,
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 18,
+                                      color: theme.colorScheme.primary,
+                                    ),
                                   ),
-                                  child: Icon(
-                                    Icons.arrow_forward_rounded,
-                                    size: 18,
-                                    color: theme.colorScheme.primary,
-                                  ),
-                                ),
+                                ],
                               ],
                             ),
                             const SizedBox(height: 10),
@@ -147,6 +150,40 @@ class HistoryListItem extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+
+  bool _hasLocalImage(String? value) {
+    if (value == null || value.isEmpty) {
+      return false;
+    }
+
+    return File(value).existsSync();
+  }
+
+  bool _hasNetworkImage(String? value) {
+    if (value == null || value.isEmpty) {
+      return false;
+    }
+
+    final uri = Uri.tryParse(value);
+    if (uri == null || !uri.hasScheme) {
+      return false;
+    }
+
+    return uri.scheme == 'http' || uri.scheme == 'https';
+  }
+
+  Widget _buildFallbackThumbnail(ThemeData theme) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        gradient: AppGradients.softHero,
+      ),
+      child: Icon(
+        Icons.local_florist_rounded,
+        color: theme.colorScheme.primary,
+        size: 34,
       ),
     );
   }

@@ -32,7 +32,7 @@ class _HistoryPageState extends State<HistoryPage> {
   @override
   void initState() {
     super.initState();
-    _historyFuture = _historyRepository.getHistory();
+    _historyFuture = _historyRepository.getHistoryForCurrentUser();
   }
 
   @override
@@ -96,7 +96,9 @@ class _HistoryPageState extends State<HistoryPage> {
                                 _formatConfidence(entry.value.confidence),
                             timestampText:
                                 _formatTimestamp(entry.value.timestamp),
-                            onTap: () => _openHistoryItem(context, entry.value),
+                            onTap: _canOpenHistoryItem(entry.value)
+                                ? () => _openHistoryItem(context, entry.value)
+                                : null,
                           ),
                         ),
                       ),
@@ -109,6 +111,15 @@ class _HistoryPageState extends State<HistoryPage> {
   }
 
   String itemTitle(ScanHistoryItem item) => item.predictedLabel;
+
+  bool _canOpenHistoryItem(ScanHistoryItem item) {
+    final imagePath = item.imagePath;
+    if (imagePath == null || imagePath.isEmpty) {
+      return false;
+    }
+
+    return File(imagePath).existsSync();
+  }
 
   Future<void> _openHistoryItem(
     BuildContext context,

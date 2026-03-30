@@ -88,7 +88,7 @@ class HistoryRemoteDataSource {
           ? diseaseName
           : 'Unknown',
       confidence: confidence is num ? confidence.toDouble() : 0.0,
-      timestamp: parsedTimestamp ?? DateTime.now(),
+      timestamp: (parsedTimestamp ?? DateTime.now()).toLocal(),
     );
   }
 

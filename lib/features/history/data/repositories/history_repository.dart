@@ -26,6 +26,19 @@ class HistoryRepository {
     return List<ScanHistoryItem>.unmodifiable(sortedItems);
   }
 
+  Future<List<ScanHistoryItem>> getHistoryForCurrentUser() async {
+    final user = _authRepository.currentUser;
+
+    if (_authRepository.isAuthEnabled && user != null) {
+      final items = await _remoteDataSource.loadHistoryForUser(user.id);
+      final sortedItems = [...items]
+        ..sort((left, right) => right.timestamp.compareTo(left.timestamp));
+      return List<ScanHistoryItem>.unmodifiable(sortedItems);
+    }
+
+    return getHistory();
+  }
+
   Future<void> saveResult({
     required String imagePath,
     required DiagnosisResult result,
