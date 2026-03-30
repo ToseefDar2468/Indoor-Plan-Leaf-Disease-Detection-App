@@ -11,6 +11,8 @@ import '../../../../shared/widgets/entrance_motion.dart';
 import '../../../../shared/widgets/info_chip.dart';
 import '../../../../shared/widgets/primary_button.dart';
 import '../../../../shared/widgets/surface_card.dart';
+import '../../../auth/data/repositories/auth_repository.dart';
+import '../../../auth/presentation/utils/auth_error_message.dart';
 import '../../../diagnosis/presentation/pages/result_page.dart';
 import '../../../history/data/repositories/history_repository.dart';
 import '../../../history/domain/models/scan_history_item.dart';
@@ -33,6 +35,7 @@ class _HomePageState extends State<HomePage> {
   static final ImagePickerService _imagePickerService = ImagePickerService();
 
   final HistoryRepository _historyRepository = HistoryRepository();
+  final AuthRepository _authRepository = AuthRepository();
   late Future<List<ScanHistoryItem>> _recentScansFuture;
 
   @override
@@ -54,6 +57,12 @@ class _HomePageState extends State<HomePage> {
           onPressed: () => _openHistory(context),
           icon: const Icon(Icons.history_rounded),
         ),
+        if (_authRepository.isAuthEnabled)
+          IconButton(
+            tooltip: 'Logout',
+            onPressed: () => _handleLogout(context),
+            icon: const Icon(Icons.logout_rounded),
+          ),
       ],
       body: SingleChildScrollView(
         padding:
@@ -332,6 +341,34 @@ class _HomePageState extends State<HomePage> {
     }
 
     _refreshRecentScans();
+  }
+
+  Future<void> _handleLogout(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+
+    try {
+      await _authRepository.signOut();
+
+      if (!context.mounted) {
+        return;
+      }
+
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text('Logged out successfully.')),
+        );
+    } catch (error) {
+      if (!context.mounted) {
+        return;
+      }
+
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(getAuthErrorMessage(error))),
+        );
+    }
   }
 
   void _showMessage(BuildContext context, String message) {

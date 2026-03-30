@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 
+import '../features/auth/presentation/pages/auth_gate_page.dart';
+import '../features/auth/presentation/pages/auth_page.dart';
 import '../features/diagnosis/presentation/pages/result_page.dart';
 import '../features/history/presentation/pages/history_page.dart';
-import '../features/home/presentation/pages/home_page.dart';
 import '../features/scan/domain/models/selected_image.dart';
 import '../features/scan/presentation/pages/image_preview_page.dart';
 
 class AppRouter {
   static const home = '/';
+  static const auth = '/auth';
   static const preview = '/preview';
   static const result = '/result';
   static const history = '/history';
@@ -39,11 +41,16 @@ class AppRouter {
           settings: settings,
           builder: (_) => const HistoryPage(),
         );
+      case auth:
+        return _buildRoute(
+          settings: settings,
+          builder: (_) => const AuthPage(),
+        );
       case home:
       default:
         return _buildRoute(
           settings: settings,
-          builder: (_) => const HomePage(),
+          builder: (_) => const AuthGatePage(),
         );
     }
   }
