@@ -63,6 +63,7 @@ class AuthRepository {
 }
 
 class SignUpResult {
+  
   const SignUpResult({
     required this.needsEmailConfirmation,
   });
