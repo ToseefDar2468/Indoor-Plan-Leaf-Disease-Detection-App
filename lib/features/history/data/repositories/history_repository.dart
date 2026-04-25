@@ -4,19 +4,24 @@ import '../../../auth/data/repositories/auth_repository.dart';
 import '../../../diagnosis/domain/models/diagnosis_result.dart';
 import '../../data/datasources/history_local_datasource.dart';
 import '../datasources/history_remote_datasource.dart';
+import '../datasources/history_storage_datasource.dart';
 import '../../domain/models/scan_history_item.dart';
 
 class HistoryRepository {
   HistoryRepository({
     HistoryLocalDataSource? localDataSource,
     HistoryRemoteDataSource? remoteDataSource,
+    HistoryStorageDataSource? storageDataSource,
     AuthRepository? authRepository,
   })  : _localDataSource = localDataSource ?? const HistoryLocalDataSource(),
         _remoteDataSource = remoteDataSource ?? const HistoryRemoteDataSource(),
+        _storageDataSource =
+            storageDataSource ?? const HistoryStorageDataSource(),
         _authRepository = authRepository ?? AuthRepository();
 
   final HistoryLocalDataSource _localDataSource;
   final HistoryRemoteDataSource _remoteDataSource;
+  final HistoryStorageDataSource _storageDataSource;
   final AuthRepository _authRepository;
 
   Future<List<ScanHistoryItem>> getHistory() async {
@@ -77,14 +82,47 @@ class HistoryRepository {
       return;
     }
 
+    final resolvedImageUrl = await _resolveImageUrl(
+      userId: user.id,
+      item: item,
+      preferredImageUrl: imageUrl,
+    );
+
     try {
       await _remoteDataSource.saveHistoryItem(
         userId: user.id,
         item: item,
-        imageUrl: imageUrl,
+        imageUrl: resolvedImageUrl,
       );
     } catch (error) {
       debugPrint('Remote history save failed: $error');
+    }
+  }
+
+  Future<String?> _resolveImageUrl({
+    required String userId,
+    required ScanHistoryItem item,
+    String? preferredImageUrl,
+  }) async {
+    final trimmedPreferredImageUrl = preferredImageUrl?.trim();
+    if (trimmedPreferredImageUrl != null && trimmedPreferredImageUrl.isNotEmpty) {
+      return trimmedPreferredImageUrl;
+    }
+
+    final localImagePath = item.imagePath;
+    if (localImagePath == null || localImagePath.trim().isEmpty) {
+      return null;
+    }
+
+    try {
+      return await _storageDataSource.uploadScanImage(
+        userId: userId,
+        localImagePath: localImagePath,
+        timestamp: item.timestamp,
+      );
+    } catch (error) {
+      debugPrint('Image upload failed: $error');
+      return null;
     }
   }
 }
